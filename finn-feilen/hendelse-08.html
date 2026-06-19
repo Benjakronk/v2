@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Hendelser 08 – En hendelse mangler!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1a1000;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #2a1e00;
+      border: 2px solid #ffb300;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #ffb300; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #120d00;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ffe082;
+    }
+    .seksjon {
+      background: #2a1e00;
+      border: 1px solid #3a2e00;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #ffb300; margin-top: 0; }
+    .kort {
+      background: #3e2800;
+      border: 2px solid #f57f17;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: inline-block;
+      cursor: pointer;
+      margin-top: 8px;
+      font-size: 1rem;
+      min-width: 180px;
+      text-align: center;
+      user-select: none;
+    }
+    .svar {
+      margin-top: 14px;
+      font-size: 1rem;
+      color: #ffe082;
+      min-height: 48px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Hendelser 08 – En hendelse mangler!</h2>
+    <p>
+      Et element kan ha flere hendelser på én gang.
+      Det første kortet har både <code>onmouseover</code> og <code>onclick</code> – prøv begge!
+      Det andre kortet har bare <code>onclick</code> – hover fungerer ikke.
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Legg til <code>onmouseover="hoverKort2()"</code>
+      på det andre kortet i HTML – i tillegg til <code>onclick</code> som allerede er der.
+    </p>
+    <p>💡 Et element kan ha så mange hendelser du vil. Skriv dem bare etter hverandre i HTML-taggen.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅ – hold musen over, og klikk</h3>
+    <div class="kort"
+      onmouseover="hoverKort1()"
+      onclick="klikketKort1()">
+      🃏 Kort 1
+    </div>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧 – legg til hover</h3>
+    <!-- FEIL: onmouseover mangler -->
+    <div class="kort"
+      onclick="klikketKort2()">
+      🃏 Kort 2
+    </div>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    function hoverKort1() {
+      document.getElementById("svar1").innerText = "👁️ Du holder over kortet...";
+    }
+    function klikketKort1() {
+      document.getElementById("svar1").innerText = "🃏 Du snudde kortet! Det er et ESS!";
+    }
+
+    function hoverKort2() {
+      document.getElementById("svar2").innerText = "👁️ Du holder over kortet...";
+    }
+    function klikketKort2() {
+      document.getElementById("svar2").innerText = "🃏 Du snudde kortet! Det er en JOKER!";
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Hendelser 08 – En hendelse mangler!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1a1000;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #2a1e00;
+      border: 2px solid #ffb300;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #ffb300; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #120d00;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ffe082;
+    }
+    .seksjon {
+      background: #2a1e00;
+      border: 1px solid #3a2e00;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #ffb300; margin-top: 0; }
+    .kort {
+      background: #3e2800;
+      border: 2px solid #f57f17;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: inline-block;
+      cursor: pointer;
+      margin-top: 8px;
+      font-size: 1rem;
+      min-width: 180px;
+      text-align: center;
+      user-select: none;
+    }
+    .svar {
+      margin-top: 14px;
+      font-size: 1rem;
+      color: #ffe082;
+      min-height: 48px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Hendelser 08 – En hendelse mangler!</h2>
+    <p>
+      Et element kan ha flere hendelser på én gang.
+      Det første kortet har både <code>onmouseover</code> og <code>onclick</code> – prøv begge!
+      Det andre kortet har bare <code>onclick</code> – hover fungerer ikke.
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Legg til <code>onmouseover="hoverKort2()"</code>
+      på det andre kortet i HTML – i tillegg til <code>onclick</code> som allerede er der.
+    </p>
+    <p>💡 Et element kan ha så mange hendelser du vil. Skriv dem bare etter hverandre i HTML-taggen.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅ – hold musen over, og klikk</h3>
+    <div class="kort"
+      onmouseover="hoverKort1()"
+      onclick="klikketKort1()">
+      🃏 Kort 1
+    </div>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧 – legg til hover</h3>
+    <!-- FEIL: onmouseover mangler -->
+    <div class="kort"
+      onclick="klikketKort2()">
+      🃏 Kort 2
+    </div>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    function hoverKort1() {
+      document.getElementById("svar1").innerText = "👁️ Du holder over kortet...";
+    }
+    function klikketKort1() {
+      document.getElementById("svar1").innerText = "🃏 Du snudde kortet! Det er et ESS!";
+    }
+
+    function hoverKort2() {
+      document.getElementById("svar2").innerText = "👁️ Du holder over kortet...";
+    }
+    function klikketKort2() {
+      document.getElementById("svar2").innerText = "🃏 Du snudde kortet! Det er en JOKER!";
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg fant og fikset feilen i «Hendelser 08 – En hendelse mangler!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='hendelse_08';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

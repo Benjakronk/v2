@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Navn-input ved game over</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 1: Navn-input ved game over</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage en HTML-overlay som vises på toppen av lerretet</li>
+                    <li>Vise/skjule den med CSS</li>
+                    <li>Be om navn — uten å bruke stygge <code>prompt()</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hvorfor ikke bare <code>prompt()</code>?</h3>
+            <p><code>prompt("Navn?")</code> gir en stygg systemdialog som skiller seg ut fra spillet. Vi vil ha noe som ser ut som spillet — lilla-mørk, retro-stil, integrert.</p>
+
+            <h3>HTML for overlay</h3>
+            <p>I <code>invaders-frontend/index.html</code>, etter <code>&lt;canvas&gt;</code>:</p>
+            <div class="code-example">&lt;div id="navnOverlay" class="skjult"&gt;
+    &lt;div class="overlay-boks"&gt;
+        &lt;h2&gt;Game Over!&lt;/h2&gt;
+        &lt;p&gt;Poeng: &lt;span id="overlayPoeng"&gt;0&lt;/span&gt;&lt;/p&gt;
+        &lt;label&gt;Skriv inn navnet ditt:&lt;/label&gt;
+        &lt;input id="navnInput" maxlength="12" placeholder="ANNA"&gt;
+        &lt;button id="lagreKnapp"&gt;Lagre&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</div>
+
+            <h3>CSS for overlay</h3>
+            <p>I <code>style.css</code>:</p>
+            <div class="code-example">#navnOverlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+#navnOverlay.skjult {
+    display: none;
+}
+
+.overlay-boks {
+    background: #2d0a4e;
+    color: white;
+    padding: 30px 40px;
+    border: 2px solid #d946ef;
+    border-radius: 10px;
+    text-align: center;
+    font-family: monospace;
+}
+
+.overlay-boks h2 {
+    color: #d946ef;
+    margin-bottom: 10px;
+}
+
+.overlay-boks input {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    margin: 15px 0;
+    background: #0a0420;
+    color: #34d399;
+    border: 1px solid #6b2cb8;
+    font-family: monospace;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+.overlay-boks button {
+    padding: 8px 20px;
+    background: #d946ef;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 16px;
+}</div>
+
+            <h3>Vis/skjul fra game.js</h3>
+            <div class="code-example">const navnOverlay = document.getElementById("navnOverlay");
+const overlayPoeng = document.getElementById("overlayPoeng");
+const navnInput = document.getElementById("navnInput");
+const lagreKnapp = document.getElementById("lagreKnapp");
+
+function visNavnOverlay() {
+    overlayPoeng.textContent = poeng;
+    navnInput.value = "";
+    navnOverlay.classList.remove("skjult");
+    navnInput.focus();
+}
+
+function skjulNavnOverlay() {
+    navnOverlay.classList.add("skjult");
+}</div>
+
+            <h3>Trigge ved game over</h3>
+            <p>I koden som setter <code>tilstand = "over"</code>: kall også <code>visNavnOverlay()</code>.</p>
+
+            <h3>Lagre-knappen (foreløpig)</h3>
+            <p>I denne leksjonen lagrer vi <em>ingenting</em> — vi bare skjuler overlayen og setter et navn-felt på spilleren. Selve POST-en kommer i neste leksjon.</p>
+            <div class="code-example">lagreKnapp.addEventListener("click", () =&gt; {
+    const navn = navnInput.value.trim().toUpperCase();
+    if (!navn) return;
+    console.log("Skal sende:", navn, poeng);
+    skjulNavnOverlay();
+});</div>
+
+            <h3>Gjør at Enter også fungerer</h3>
+            <div class="code-example">navnInput.addEventListener("keydown", e =&gt; {
+    if (e.key === "Enter") lagreKnapp.click();
+});</div>
+
+            <div class="tip notification-box">
+                Vi bruker <code>maxlength="12"</code> og <code>toUpperCase()</code> for å gi det et autentisk arkade-feel — alle scores er korte, store bokstaver.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg HTML for overlayen i <code>index.html</code>.</li>
+                    <li>Legg CSS-en i <code>style.css</code>.</li>
+                    <li>Skriv <code>visNavnOverlay</code> og <code>skjulNavnOverlay</code>.</li>
+                    <li>Trigge overlay ved game over.</li>
+                    <li>Lagre-knappen logger til konsollen og lukker overlayen.</li>
+                    <li>Test at Enter også fungerer.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Se kodeblokken over — alt er der.</p>
+                    <p>Trigging i tilstandsovergangen:</p>
+                    <div class="code-example">// I sjekkSpillerTreff når liv blir 0:
+if (spiller.liv &lt;= 0) {
+    tilstand = "over";
+    visNavnOverlay();
+}</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Overlay vises ved game over.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Den ser pen ut og passer med spillet.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Navn-input får fokus automatisk.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Enter lagrer (logger).</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Maks 12 tegn, store bokstaver.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har et flott navn-input!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul5_les1_navn_input';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

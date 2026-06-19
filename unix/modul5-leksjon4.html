@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Mini-prosjekt rydd-skole.sh</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 4: Mini-prosjekt — <code>rydd-skole.sh</code></h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål (capstone)</h2>
+                <ul>
+                    <li>Sette sammen alt du har lært til ett ferdig skript</li>
+                    <li>Lese argumenter med <code>getopts</code></li>
+                    <li>Sortere filer i kategorier basert på filendelse</li>
+                    <li>Logge til fil og rapportere på slutten</li>
+                    <li>Støtte <code>--dry-run</code> for å teste trygt</li>
+                </ul>
+            </div>
+
+            <h2>Oppdraget</h2>
+            <p>Hjemmemappa <code>~/Skole</code> har gradvis blitt en søppelkasse: skoleoppgaver, screenshots, nedlastede installasjonsfiler, alt blandet. Du skal lage et skript som rydder opp.</p>
+
+            <p>Skriptet heter <strong><code>rydd-skole.sh</code></strong> og bruker alt fra Modul 0–5:</p>
+            <ul>
+                <li><strong>Modul 0–1:</strong> stier, hjemmemappa <code>~</code></li>
+                <li><strong>Modul 2:</strong> <code>mkdir -p</code>, <code>mv</code></li>
+                <li><strong>Modul 3:</strong> pipelines, <code>find</code>, telling</li>
+                <li><strong>Modul 4:</strong> variabler, if/else, løkker, skript med shebang og <code>set -euo pipefail</code></li>
+                <li><strong>Modul 5:</strong> <code>find -mtime</code>, <code>du</code></li>
+            </ul>
+
+            <h2>Spesifikasjon</h2>
+
+            <h3>Standard-mappe</h3>
+            <p>Skriptet skal som standard rydde i <code>~/Skole</code> (vi kjenner målgruppa). Du skal kunne overstyre det med en flagg.</p>
+
+            <h3>Argumenter (<code>getopts</code>)</h3>
+            <table class="demo-table">
+                <thead><tr><th>Flagg</th><th>Default</th><th>Betyr</th></tr></thead>
+                <tbody>
+                    <tr><td><code>-d MAPPE</code></td><td><code>~/Skole</code></td><td>Hvilken mappe som skal ryddes</td></tr>
+                    <tr><td><code>-n DAGER</code></td><td><code>30</code></td><td>Bare filer eldre enn dette røres</td></tr>
+                    <tr><td><code>--dry-run</code></td><td>(av)</td><td>Vis hva som <em>ville</em> blitt gjort, ikke gjør det</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Kategorier</h3>
+            <table class="demo-table">
+                <thead><tr><th>Filendelse</th><th>Mappe</th></tr></thead>
+                <tbody>
+                    <tr><td><code>.jpg .jpeg .png .gif</code></td><td><code>Bilder/</code></td></tr>
+                    <tr><td><code>.pdf .docx .txt</code></td><td><code>Dokumenter/</code></td></tr>
+                    <tr><td><code>.exe .dmg .pkg .zip .tar.gz</code></td><td><code>Installasjon/</code></td></tr>
+                    <tr><td>resten</td><td>la stå</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Krav til skriptet</h3>
+            <ol>
+                <li>Bruk shebang og <code>set -euo pipefail</code>.</li>
+                <li>Lag undermappene med <code>mkdir -p</code> kun hvis de mangler.</li>
+                <li>Logg til <code>&lt;mappe&gt;/opprydding-logg.txt</code> med dato + filnavn + målmappe.</li>
+                <li>På slutten: skriv ut «Flyttet N filer (TOTAL_STR størrelse) til ...».</li>
+                <li>Bruk <code>du -ch ... | tail -1</code> eller <code>awk</code> til å regne ut totalstørrelse.</li>
+                <li>Hvis <code>--dry-run</code> er på: skriv ut «[DRY-RUN] mv FIL → MÅLMAPPE» men ikke flytt noe.</li>
+            </ol>
+
+            <div class="warning-box notification-box">
+                Ikke test direkte i ekte <code>~/Skole</code>! Lag en testmappe <code>~/Desktop/test-skole/</code> først:
+                <div class="code-example">mkdir -p ~/Desktop/test-skole
+cd ~/Desktop/test-skole
+touch tegning.jpg ferie.png oppgave.pdf rapport.docx notater.txt setup.dmg pakke.zip ukjent.dat
+
+# Gi de fleste en gammel «sist endret»-tid (ellers blir de ikke rørt med -n 30)
+touch -t 202401011200 *.jpg *.png *.pdf *.dmg *.zip
+ls -lt</div>
+            </div>
+
+            <h3>Pekepinner</h3>
+            <ul>
+                <li>Bruk <code>find $MAPPE -maxdepth 1 -type f -mtime +$DAGER</code> for å hente kandidatene.</li>
+                <li>Bruk en <code>case</code>-blokk på filendelsen, f.eks.:
+                    <div class="code-example">case "$fil" in
+    *.jpg|*.jpeg|*.png|*.gif) mål="Bilder" ;;
+    *.pdf|*.docx|*.txt)       mål="Dokumenter" ;;
+    *.exe|*.dmg|*.pkg|*.zip|*.tar.gz) mål="Installasjon" ;;
+    *) continue ;;
+esac</div>
+                </li>
+                <li>Bruk <code>ext=${fil##*.}</code> for å hente bare endelsen om du vil ha en lookup-tabell i stedet.</li>
+                <li>Skriv til logg: <code>echo "$(date '+%F %T')  $fil → $mål" &gt;&gt; "$logg"</code>.</li>
+            </ul>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Bygg <code>rydd-skole.sh</code></h3>
+                <ol>
+                    <li>Lag testmappa som beskrevet over.</li>
+                    <li>Lag <code>rydd-skole.sh</code> som oppfyller spec-en.</li>
+                    <li>Test først med <code>./rydd-skole.sh -d ~/Desktop/test-skole --dry-run</code>.</li>
+                    <li>Når du er sikker: kjør uten <code>--dry-run</code>.</li>
+                    <li>Sjekk at <code>opprydding-logg.txt</code> dukket opp og inneholder fornuftige linjer.</li>
+                    <li>Endre <code>-n 0</code> for å rydde alt, uavhengig av alder.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> cat &gt; rydd-skole.sh &lt;&lt;'EOF'
+#!/bin/bash
+set -euo pipefail
+
+mappe="$HOME/Skole"
+dager=30
+dry_run=0
+
+# Manuell parsing for å støtte både -d/-n og --dry-run
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -d) mappe="$2"; shift 2 ;;
+        -n) dager="$2"; shift 2 ;;
+        --dry-run) dry_run=1; shift ;;
+        *) echo "Ukjent flagg: $1"; exit 1 ;;
+    esac
+done
+
+if [[ ! -d "$mappe" ]]; then
+    echo "Mappa $mappe finnes ikke" &gt;&amp;2
+    exit 1
+fi
+
+# Sørg for at undermappene finnes
+for kat in Bilder Dokumenter Installasjon; do
+    mkdir -p "$mappe/$kat"
+done
+
+logg="$mappe/opprydding-logg.txt"
+antall=0
+totalbytes=0
+
+while IFS= read -r -d '' fil; do
+    case "${fil,,}" in
+        *.jpg|*.jpeg|*.png|*.gif)               kat="Bilder" ;;
+        *.pdf|*.docx|*.txt)                     kat="Dokumenter" ;;
+        *.exe|*.dmg|*.pkg|*.zip|*.tar.gz)       kat="Installasjon" ;;
+        *) continue ;;
+    esac
+
+    str=$(wc -c &lt; "$fil")
+    totalbytes=$((totalbytes + str))
+    antall=$((antall + 1))
+
+    if [[ $dry_run -eq 1 ]]; then
+        echo "[DRY-RUN] mv $fil → $mappe/$kat/"
+    else
+        mv "$fil" "$mappe/$kat/"
+        echo "$(date '+%F %T')  ${fil##*/} → $kat" &gt;&gt; "$logg"
+    fi
+done &lt; &lt;(find "$mappe" -maxdepth 1 -type f -mtime +"$dager" -print0)
+
+# Pen totalstørrelse
+if (( totalbytes &gt; 1024*1024 )); then
+    str=$(awk -v b=$totalbytes 'BEGIN{printf "%.1f MB", b/1024/1024}')
+elif (( totalbytes &gt; 1024 )); then
+    str=$(awk -v b=$totalbytes 'BEGIN{printf "%.1f KB", b/1024}')
+else
+    str="$totalbytes B"
+fi
+
+echo "Flyttet $antall filer ($str) i $mappe"
+[[ $dry_run -eq 1 ]] &amp;&amp; echo "(dry-run — ingen filer ble faktisk flyttet)"
+EOF
+<span class="unix-prompt">elev@laptop:~$</span> chmod +x rydd-skole.sh
+<span class="unix-prompt">elev@laptop:~$</span> ./rydd-skole.sh -d ~/Desktop/test-skole -n 0 --dry-run
+<span class="unix-output">[DRY-RUN] mv /home/elev/Desktop/test-skole/tegning.jpg → /home/elev/Desktop/test-skole/Bilder/
+[DRY-RUN] mv /home/elev/Desktop/test-skole/ferie.png → /home/elev/Desktop/test-skole/Bilder/
+[DRY-RUN] mv /home/elev/Desktop/test-skole/oppgave.pdf → /home/elev/Desktop/test-skole/Dokumenter/
+...
+Flyttet 7 filer (24.0 KB) i /home/elev/Desktop/test-skole
+(dry-run — ingen filer ble faktisk flyttet)</span>
+<span class="unix-prompt">elev@laptop:~$</span> ./rydd-skole.sh -d ~/Desktop/test-skole -n 0
+<span class="unix-output">Flyttet 7 filer (24.0 KB) i /home/elev/Desktop/test-skole</span>
+<span class="unix-prompt">elev@laptop:~$</span> ls ~/Desktop/test-skole
+<span class="unix-output">Bilder  Dokumenter  Installasjon  opprydding-logg.txt  ukjent.dat</span>
+<span class="unix-prompt">elev@laptop:~$</span> cat ~/Desktop/test-skole/opprydding-logg.txt
+<span class="unix-output">2026-05-06 14:21:00  tegning.jpg → Bilder
+2026-05-06 14:21:00  ferie.png → Bilder
+...</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Legg til kategorier <code>Video/</code> (<code>.mp4 .mov</code>) og <code>Lyd/</code> (<code>.mp3 .wav .m4a</code>).</li>
+                    <li>Legg til en <code>--slett</code>-modus for filer eldre enn N dager (i stedet for å flytte).</li>
+                    <li>Sett opp skriptet til å kjøre automatisk hver dag — på Linux med <code>cron</code> (<code>crontab -e</code>), på macOS med <code>launchd</code> (eller <code>cron</code>, det fungerer fortsatt).</li>
+                    <li>Vis status med farger: grønn for «flyttet», gul for «hoppet over» (ANSI-koder).</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste — capstone</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Skriptet mitt har shebang og <code>set -euo pipefail</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Det aksepterer <code>-d</code>, <code>-n</code> og <code>--dry-run</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Filer havner i riktig kategori-mappe.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Det skriver en logg-fil med dato.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Det rapporterer antall flyttede filer + total størrelse.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check6"> Jeg har testet med <code>--dry-run</code> før jeg kjørte uten.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check7"> Jeg har fullført hele kurset! 🎓</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer — du har fullført hele Terminal-kurset!</strong> Du behersker nå navigering, filhåndtering, pipelines, scripting og systemadministrasjon i Linux/macOS-terminalen. Du har også lagd ditt eget produksjonsskript. Veien videre: lær <code>git</code>, <code>ssh</code>, <code>tmux</code>, og kanskje en større tekst-editor som <code>vim</code> eller <code>neovim</code>. Stå på!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul5_les4_prosjekt';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

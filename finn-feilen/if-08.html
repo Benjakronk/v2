@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Vilkår 08 – Feil variabel sjekkes!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d1b2a;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #112233;
+      border: 2px solid #f9a825;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #f9a825; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #0a1520;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ffd54f;
+    }
+    .seksjon {
+      background: #112233;
+      border: 1px solid #334;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #f9a825; margin-top: 0; }
+    input[type="text"] {
+      padding: 8px 12px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #445;
+      background: #0a1520;
+      color: #eee;
+      width: 200px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    button {
+      background-color: #f9a825;
+      color: #0d1b2a;
+      border: none;
+      padding: 9px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+    .svar {
+      margin-top: 14px;
+      font-size: 1.05rem;
+      min-height: 28px;
+    }
+    label { font-size: 0.9rem; color: #aaa; margin-bottom: 4px; display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Vilkår 08 – Feil variabel sjekkes!</h2>
+    <p>
+      Innloggingssystemet sjekker om brukernavn og passord er riktige.
+      Brukernavn: <strong>admin</strong> &nbsp;|&nbsp; Passord: <strong>1234</strong>.
+      Det første eksempelet fungerer. I det andre skjer det ingenting når du klikker «Logg inn» –
+      ingen melding kommer, uansett hva du skriver! (Åpne konsollen, så ser du en feilmelding.)
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn <code>if</code>-setningen i <code>loggInnFeil()</code>.
+      Den sjekker feil variabel i betingelsen (en skrivefeil i et variabelnavn). Finn og rett opp feilen.
+    </p>
+    <p>💡 Se nøye på variabelnavnene i <code>if</code>-setningen og sammenlign med hva som er deklarert.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅</h3>
+    <label>Brukernavn:</label>
+    <input type="text" id="bruker1" placeholder="admin">
+    <label>Passord:</label>
+    <input type="text" id="passord1" placeholder="1234">
+    <button onclick="loggInnRiktig()">Logg inn</button>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <label>Brukernavn:</label>
+    <input type="text" id="bruker2" placeholder="admin">
+    <label>Passord:</label>
+    <input type="text" id="passord2" placeholder="1234">
+    <button onclick="loggInnFeil()">Logg inn</button>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    // Riktig – sjekker begge riktige variabler
+    function loggInnRiktig() {
+      let bruker = document.getElementById("bruker1").value;
+      let passord = document.getElementById("passord1").value;
+      if (bruker == "admin" && passord == "1234") {
+        document.getElementById("svar1").style.color = "#a5d6a7";
+        document.getElementById("svar1").innerText = "✅ Innlogget! Velkommen, admin.";
+      } else {
+        document.getElementById("svar1").style.color = "#ef9a9a";
+        document.getElementById("svar1").innerText = "❌ Feil brukernavn eller passord.";
+      }
+    }
+
+    // FEIL: if-setningen sjekker feil variabel!
+    function loggInnFeil() {
+      let bruker = document.getElementById("bruker2").value;
+      let passord = document.getElementById("passord2").value;
+      if (bruker == "admin" && pasord == "1234") {
+        document.getElementById("svar2").style.color = "#a5d6a7";
+        document.getElementById("svar2").innerText = "✅ Innlogget! Velkommen, admin.";
+      } else {
+        document.getElementById("svar2").style.color = "#ef9a9a";
+        document.getElementById("svar2").innerText = "❌ Feil brukernavn eller passord.";
+      }
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Vilkår 08 – Feil variabel sjekkes!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d1b2a;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #112233;
+      border: 2px solid #f9a825;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #f9a825; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #0a1520;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ffd54f;
+    }
+    .seksjon {
+      background: #112233;
+      border: 1px solid #334;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #f9a825; margin-top: 0; }
+    input[type="text"] {
+      padding: 8px 12px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #445;
+      background: #0a1520;
+      color: #eee;
+      width: 200px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    button {
+      background-color: #f9a825;
+      color: #0d1b2a;
+      border: none;
+      padding: 9px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+    .svar {
+      margin-top: 14px;
+      font-size: 1.05rem;
+      min-height: 28px;
+    }
+    label { font-size: 0.9rem; color: #aaa; margin-bottom: 4px; display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Vilkår 08 – Feil variabel sjekkes!</h2>
+    <p>
+      Innloggingssystemet sjekker om brukernavn og passord er riktige.
+      Brukernavn: <strong>admin</strong> &nbsp;|&nbsp; Passord: <strong>1234</strong>.
+      Det første eksempelet fungerer. I det andre skjer det ingenting når du klikker «Logg inn» –
+      ingen melding kommer, uansett hva du skriver! (Åpne konsollen, så ser du en feilmelding.)
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn <code>if</code>-setningen i <code>loggInnFeil()</code>.
+      Den sjekker feil variabel i betingelsen (en skrivefeil i et variabelnavn). Finn og rett opp feilen.
+    </p>
+    <p>💡 Se nøye på variabelnavnene i <code>if</code>-setningen og sammenlign med hva som er deklarert.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅</h3>
+    <label>Brukernavn:</label>
+    <input type="text" id="bruker1" placeholder="admin">
+    <label>Passord:</label>
+    <input type="text" id="passord1" placeholder="1234">
+    <button onclick="loggInnRiktig()">Logg inn</button>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <label>Brukernavn:</label>
+    <input type="text" id="bruker2" placeholder="admin">
+    <label>Passord:</label>
+    <input type="text" id="passord2" placeholder="1234">
+    <button onclick="loggInnFeil()">Logg inn</button>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    // Riktig – sjekker begge riktige variabler
+    function loggInnRiktig() {
+      let bruker = document.getElementById("bruker1").value;
+      let passord = document.getElementById("passord1").value;
+      if (bruker == "admin" && passord == "1234") {
+        document.getElementById("svar1").style.color = "#a5d6a7";
+        document.getElementById("svar1").innerText = "✅ Innlogget! Velkommen, admin.";
+      } else {
+        document.getElementById("svar1").style.color = "#ef9a9a";
+        document.getElementById("svar1").innerText = "❌ Feil brukernavn eller passord.";
+      }
+    }
+
+    // FEIL: if-setningen sjekker feil variabel!
+    function loggInnFeil() {
+      let bruker = document.getElementById("bruker2").value;
+      let passord = document.getElementById("passord2").value;
+      if (bruker == "admin" && pasord == "1234") {
+        document.getElementById("svar2").style.color = "#a5d6a7";
+        document.getElementById("svar2").innerText = "✅ Innlogget! Velkommen, admin.";
+      } else {
+        document.getElementById("svar2").style.color = "#ef9a9a";
+        document.getElementById("svar2").innerText = "❌ Feil brukernavn eller passord.";
+      }
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg fant og fikset feilen i «Vilkår 08 – Feil variabel sjekkes!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='if_08';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

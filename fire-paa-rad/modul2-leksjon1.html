@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Reager på klikk (events)</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 1: Reager på klikk (events)</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hva en <em>event</em> (hendelse) er, og bruke <code>addEventListener("click", ...)</code></li>
+                    <li>Vite hva event-objektet <code>e</code> er, og hva <code>e.target</code> betyr</li>
+                    <li>Forstå <strong>event delegation</strong>: én lytter på brettet i stedet for 42 på cellene</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Nå har vi et brett på skjermen — men det er helt dødt. Klikker du på en celle, skjer ingenting. I denne modulen skal vi gjøre brettet levende. Det første steget er å få JavaScript til å <strong>reagere på klikk</strong>.</p>
+
+            <h3>Hva er en event?</h3>
+            <p>En <strong>event</strong> (norsk: hendelse) er noe som skjer i nettleseren mens siden er åpen: brukeren klikker, beveger musa, trykker på en tast, eller skriver i et felt. JavaScript kan «lytte» etter slike hendelser og kjøre kode når de skjer.</p>
+            <p>Vi setter opp en lytter med <code>addEventListener</code>. Den tar to ting: <strong>hvilken</strong> hendelse vi venter på (f.eks. <code>"click"</code>), og <strong>hva</strong> som skal skje (en funksjon som kjøres når hendelsen inntreffer).</p>
+            <div class="code-example">const knapp = document.getElementById("minKnapp");
+
+knapp.addEventListener("click", () =&gt; {
+    console.log("Noen klikket på knappen!");
+});</div>
+            <p>Funksjonen <code>() =&gt; { ... }</code> kalles en <em>callback</em> — vi gir den ikke et navn, vi bare leverer den til <code>addEventListener</code>, som lover å kjøre den hver gang noen klikker. Vi kaller den altså ikke selv; nettleseren gjør det for oss på rett tidspunkt.</p>
+            <div class="tip notification-box">
+                <code>() =&gt; { ... }</code> er en <strong>pilfunksjon</strong> — en kort måte å skrive en funksjon på. <code>() =&gt; { ... }</code> betyr omtrent det samme som <code>function () { ... }</code>. Vi bruker pilfunksjoner som callbacks fordi de er korte.
+            </div>
+
+            <h3>Event-objektet <code>e</code></h3>
+            <p>Når hendelsen skjer, sender nettleseren med et <strong>event-objekt</strong> til callbacken vår. Det er vanlig å kalle det <code>e</code> (for «event»). Dette objektet inneholder alt om hendelsen: hvor musa var, hvilken tast som ble trykket, og — viktigst for oss — <strong>hvilket element som faktisk ble klikket på</strong>.</p>
+            <div class="code-example">brettEl.addEventListener("click", (e) =&gt; {
+    console.log("Hendelsen er:", e);
+    console.log("Elementet jeg klikket på:", e.target);
+});</div>
+            <p>Den nyttigste delen er <code>e.target</code>. Det er <strong>akkurat det elementet musepekeren traff</strong> da du klikket. Klikker du midt på en celle, er <code>e.target</code> den cellen. Klikker du i kanten utenfor cellene, er <code>e.target</code> et annet element — det skal vi håndtere i neste leksjon.</p>
+
+            <h3>Problemet: 42 celler</h3>
+            <p>Brettet vårt har 6 rader × 7 kolonner = <strong>42 celler</strong>. Vi vil reagere når brukeren klikker på en av dem. Den naive måten er å sette en lytter på <em>hver eneste celle</em>:</p>
+            <div class="code-example">// Naiv måte — IKKE slik vi gjør det
+const alleCeller = document.querySelectorAll(".celle");
+for (const celle of alleCeller) {
+    celle.addEventListener("click", () =&gt; { /* ... */ });
+}</div>
+            <p>Det virker, men det er 42 lyttere. Og hver gang vi tegner brettet på nytt (det gjør vi etter hvert trekk!), lager <code>tegnBrett()</code> helt nye celler — så vi måtte satt opp alle 42 lytterne på nytt. Det er rotete og lett å glemme.</p>
+
+            <h3>Løsningen: event delegation</h3>
+            <p>Det finnes et triks som heter <strong>event delegation</strong> («delegering av hendelser»). Klikk «bobler oppover»: når du klikker på en celle, teller det også som et klikk på cellens <em>forelder</em> — altså <code>brettEl</code>, som inneholder alle cellene.</p>
+            <p>Så i stedet for 42 lyttere setter vi <strong>én eneste lytter på brettet</strong>. Når et klikk skjer, ser vi på <code>e.target</code> for å finne ut nøyaktig hvilken celle som ble truffet.</p>
+            <div class="code-example">brettEl.addEventListener("click", (e) =&gt; {
+    console.log("Du klikket på", e.target);
+});</div>
+            <p>Én lytter, alltid på plass — selv om <code>tegnBrett()</code> bytter ut alle cellene, fordi lytteren sitter på <code>brettEl</code>, som aldri byttes ut. Dette er mønsteret vi bygger resten av modulen på.</p>
+            <div class="checkpoint notification-box">
+                Tenk på det som én vakt ved døra til hele brettet, i stedet for én vakt i hver av de 42 rutene. Vakta ved døra spør bare: «hvilken rute kom klikket fra?»
+            </div>
+
+            <div class="exercise">
+                <h3>Liten øvelse: hvorfor én lytter?</h3>
+                <p>Forklar med egne ord: hvorfor er det bedre å sette én lytter på <code>brettEl</code> enn 42 lyttere på cellene — særlig når vi tenker på at <code>tegnBrett()</code> lager nye celler hver gang?</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>Cellene blir laget på nytt hver gang <code>tegnBrett()</code> kjører (den setter <code>brettEl.innerHTML = ""</code> og bygger 42 nye celler). Lyttere som satt på de gamle cellene forsvinner sammen med dem, så vi måtte satt opp alle 42 på nytt etter hvert trekk. <code>brettEl</code> derimot byttes <em>aldri</em> ut — derfor holder det med én lytter der, som vi setter opp én gang. Færre lyttere er også raskere og enklere å lese.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <p>I <code>spill.js</code>, etter at <code>brettEl</code> er definert og brettet tegnes nederst:</p>
+                <ol>
+                    <li>Legg til denne klikk-lytteren:
+                    <div class="code-example">brettEl.addEventListener("click", (e) =&gt; {
+    console.log("Du klikket på", e.target);
+});</div></li>
+                    <li>Åpne spillet i nettleseren, og åpne <strong>konsollen</strong> (høyreklikk → «Undersøk» / «Inspect» → fanen «Console»).</li>
+                    <li>Klikk på forskjellige celler. Se hva som skrives ut i konsollen — det skal være selve <code>&lt;div class="celle"&gt;</code>-elementet du traff.</li>
+                    <li>Klikk også i det blå området <em>mellom</em> cellene (padding/gap). Hva skrives ut da? Legg merke til at <code>e.target</code> ikke alltid er en celle.</li>
+                </ol>
+                <div class="tip notification-box">
+                    Får du ikke opp konsollen? I de fleste nettlesere åpner <strong>F12</strong> utviklerverktøyene. Velg fanen «Console» / «Konsoll».
+                </div>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">// ===== Klikk på brettet =====
+brettEl.addEventListener("click", (e) =&gt; {
+    console.log("Du klikket på", e.target);
+});</div>
+                    <p>Når du klikker midt på en celle, viser konsollen <code>&lt;div class="celle"&gt;</code> (kanskje med <code>rod</code> eller <code>gul</code> hvis cellen var farget). Klikker du i det blå området mellom cellene, viser den i stedet <code>&lt;div id="brett"&gt;</code> — selve brettet, ikke en celle. Det er nettopp denne forskjellen vi må passe på i neste leksjon, så vi ikke tror noen klikket på en kolonne når de bommet.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet hva en event (hendelse) er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan bruke <code>addEventListener("click", ...)</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet at <code>e.target</code> er elementet som ble klikket på.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg forstår hvorfor vi setter én lytter på brettet i stedet for 42 på cellene.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Klikk-lytteren skriver ut <code>e.target</code> i konsollen.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Bra!</strong> Brettet svarer på klikk. Nå skal vi finne ut <em>hvilken kolonne</em> som ble truffet.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul2_les1_klikk';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Konsoll 09 – Ingen feil, men feil svar!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d1b0d;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #122012;
+      border: 2px solid #69f04a;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 640px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #69f04a; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #0a150a;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #b9f6ca;
+    }
+    .konsoll-bilde {
+      background: #1e1e1e;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      max-width: 580px;
+      width: 100%;
+      margin: 14px 0;
+    }
+    .konsoll-bilde .log  { color: #a5d6a7; }
+    .konsoll-bilde .graa { color: #888; font-size: 0.8rem; }
+    .seksjon {
+      background: #122012;
+      border: 1px solid #2a3a2a;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #69f04a; margin-top: 0; }
+    button {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .svar {
+      margin-top: 14px;
+      font-size: 1.2rem;
+      min-height: 28px;
+      color: #ffcc80;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Konsoll 09 – Ingen feil, men feil svar!</h2>
+    <p>
+      Noen ganger krasjer ikke koden – men den gjør likevel noe feil.
+      Da er <code>console.log()</code> det beste verktøyet du har.
+    </p>
+    <p>
+      Kalkulatoren skal gange to tall. Den første fungerer: 4 × 6 = 24.
+      Den andre viser feil svar – men konsollen viser ingen rød feilmelding!
+    </p>
+    <p>Klikk begge knappene og se i konsollen. Du ser dette:</p>
+
+    <div class="konsoll-bilde">
+      <span class="log">Regner ut: 4 × 6</span><br>
+      <span class="log">Svar: 24</span><br>
+      <span class="graa">konsoll-09.html:55</span><br>
+      <br>
+      <span class="log">Regner ut: 7 × 3</span><br>
+      <span class="log">Svar: 10</span><br>
+      <span class="graa">konsoll-09.html:63</span>
+    </div>
+
+    <p>
+      <code>console.log</code> avslører at svaret er <strong>10</strong> – ikke 21!
+      Det betyr at funksjonen bruker feil operator.
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn <code>regnFeil()</code> i JavaScript.
+      Se på utregningen og finn hvilken operator som er feil. Rett opp.
+    </p>
+    <p>💡 Konsollen rød = kode krasjer. Konsollen grønn = kode kjører, men du kan bruke <code>console.log</code> til å sjekke hva som faktisk skjer.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅ – 4 × 6</h3>
+    <button onclick="regnRiktig()">Regn ut</button>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧 – 7 × 3 (skal bli 21)</h3>
+    <button onclick="regnFeil()">Regn ut</button>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    // Riktig – ganger med *
+    function regnRiktig() {
+      let a = 4;
+      let b = 6;
+      let svar = a * b;
+      console.log("Regner ut: " + a + " × " + b);
+      console.log("Svar:", svar);
+      document.getElementById("svar1").innerText = a + " × " + b + " = " + svar;
+    }
+
+    // FEIL: Bruker + i stedet for * !
+    function regnFeil() {
+      let a = 7;
+      let b = 3;
+      let svar = a + b;
+      console.log("Regner ut: " + a + " × " + b);
+      console.log("Svar:", svar);
+      document.getElementById("svar2").innerText = a + " × " + b + " = " + svar;
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Konsoll 09 – Ingen feil, men feil svar!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d1b0d;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #122012;
+      border: 2px solid #69f04a;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 640px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #69f04a; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #0a150a;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #b9f6ca;
+    }
+    .konsoll-bilde {
+      background: #1e1e1e;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      max-width: 580px;
+      width: 100%;
+      margin: 14px 0;
+    }
+    .konsoll-bilde .log  { color: #a5d6a7; }
+    .konsoll-bilde .graa { color: #888; font-size: 0.8rem; }
+    .seksjon {
+      background: #122012;
+      border: 1px solid #2a3a2a;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #69f04a; margin-top: 0; }
+    button {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .svar {
+      margin-top: 14px;
+      font-size: 1.2rem;
+      min-height: 28px;
+      color: #ffcc80;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Konsoll 09 – Ingen feil, men feil svar!</h2>
+    <p>
+      Noen ganger krasjer ikke koden – men den gjør likevel noe feil.
+      Da er <code>console.log()</code> det beste verktøyet du har.
+    </p>
+    <p>
+      Kalkulatoren skal gange to tall. Den første fungerer: 4 × 6 = 24.
+      Den andre viser feil svar – men konsollen viser ingen rød feilmelding!
+    </p>
+    <p>Klikk begge knappene og se i konsollen. Du ser dette:</p>
+
+    <div class="konsoll-bilde">
+      <span class="log">Regner ut: 4 × 6</span><br>
+      <span class="log">Svar: 24</span><br>
+      <span class="graa">konsoll-09.html:55</span><br>
+      <br>
+      <span class="log">Regner ut: 7 × 3</span><br>
+      <span class="log">Svar: 10</span><br>
+      <span class="graa">konsoll-09.html:63</span>
+    </div>
+
+    <p>
+      <code>console.log</code> avslører at svaret er <strong>10</strong> – ikke 21!
+      Det betyr at funksjonen bruker feil operator.
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn <code>regnFeil()</code> i JavaScript.
+      Se på utregningen og finn hvilken operator som er feil. Rett opp.
+    </p>
+    <p>💡 Konsollen rød = kode krasjer. Konsollen grønn = kode kjører, men du kan bruke <code>console.log</code> til å sjekke hva som faktisk skjer.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅ – 4 × 6</h3>
+    <button onclick="regnRiktig()">Regn ut</button>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧 – 7 × 3 (skal bli 21)</h3>
+    <button onclick="regnFeil()">Regn ut</button>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    // Riktig – ganger med *
+    function regnRiktig() {
+      let a = 4;
+      let b = 6;
+      let svar = a * b;
+      console.log("Regner ut: " + a + " × " + b);
+      console.log("Svar:", svar);
+      document.getElementById("svar1").innerText = a + " × " + b + " = " + svar;
+    }
+
+    // FEIL: Bruker + i stedet for * !
+    function regnFeil() {
+      let a = 7;
+      let b = 3;
+      let svar = a + b;
+      console.log("Regner ut: " + a + " × " + b);
+      console.log("Svar:", svar);
+      document.getElementById("svar2").innerText = a + " × " + b + " = " + svar;
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg fant og fikset feilen i «Konsoll 09 – Ingen feil, men feil svar!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='konsoll_09';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

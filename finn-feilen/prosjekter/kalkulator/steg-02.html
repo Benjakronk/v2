@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator – Steg 02</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0a0f0a; color: #e2e8f0; }
+    /* OPPGAVEBOKS */
+    .oppgave-boks { background: #0d1f0d; border-bottom: 3px solid #4ade80; padding: 16px 24px; }
+    .oppgave-boks .steg { font-size: 0.75rem; color: #16a34a; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 3px; }
+    .oppgave-boks h2 { color: #4ade80; margin: 0 0 8px; font-size: 1.05rem; }
+    .oppgave-boks p { margin: 4px 0; line-height: 1.6; font-size: 0.9rem; color: #86efac; }
+    .oppgave-boks code { background: #052e16; padding: 1px 5px; border-radius: 3px; font-family: 'Courier New', monospace; color: #4ade80; font-size: 0.87em; }
+    .hint { background: #052e16; border-left: 3px solid #16a34a; padding: 7px 11px; margin-top: 7px; border-radius: 3px; font-size: 0.85rem; color: #86efac; }
+    /* FREMDRIFT */
+    .fremdrift { height: 3px; background: #1a2e1a; overflow: hidden; }
+    .fremdrift-bar { height: 100%; background: linear-gradient(90deg, #16a34a, #4ade80); }
+    /* APP */
+    .app { max-width: 360px; margin: 20px auto; padding: 0 16px 40px; }
+    .kalkulator {
+      background: #111;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #1a2a1a;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    /* DISPLAY */
+    .display {
+      background: #0a0f0a;
+      padding: 20px 20px 12px;
+      text-align: right;
+      border-bottom: 1px solid #1a2a1a;
+    }
+    .display .uttrykk {
+      font-size: 0.82rem;
+      color: #4b5563;
+      min-height: 18px;
+      margin-bottom: 4px;
+      font-family: 'Courier New', monospace;
+    }
+    .display .tall {
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: #f0fdf4;
+      font-family: 'Courier New', monospace;
+      letter-spacing: -1px;
+      min-height: 52px;
+      word-break: break-all;
+    }
+    /* KNAPPEGRID */
+    .knapper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: #1a2a1a;
+    }
+    .knapp {
+      background: #1c1c1c;
+      color: #e2e8f0;
+      border: none;
+      padding: 0;
+      height: 72px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .knapp:hover  { background: #2a2a2a; }
+    .knapp:active { background: #383838; }
+    .knapp.lys    { background: #2a2a2a; color: #d1d5db; }
+    .knapp.lys:hover { background: #383838; }
+    .knapp.operator { background: #1a3020; color: #4ade80; font-weight: bold; }
+    .knapp.operator:hover { background: #234028; }
+    .knapp.lik    { background: #16a34a; color: white; font-size: 1.5rem; }
+    .knapp.lik:hover { background: #15803d; }
+    .knapp.bred   { grid-column: span 2; }
+    /* HISTORIKK */
+    .historikk-seksjon {
+      background: #0d1a0d;
+      border-top: 1px solid #1a2a1a;
+      padding: 14px 18px;
+      margin-top: 0;
+    }
+    .historikk-seksjon h3 { font-size: 0.75rem; color: #16a34a; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .historikk-liste { list-style: none; padding: 0; max-height: 140px; overflow-y: auto; }
+    .historikk-liste li { font-family: 'Courier New', monospace; font-size: 0.85rem; color: #6b7280; padding: 4px 0; border-bottom: 1px solid #1a2a1a; }
+    .historikk-liste li:last-child { border-bottom: none; color: #86efac; }
+    /* MINNE-INDIKATOR */
+    .minne-ind { font-size: 0.75rem; color: #4b5563; margin-top: 4px; min-height: 16px; }
+    .minne-ind.aktiv { color: #4ade80; }
+    /* MELDING */
+    .melding { padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; margin-top: 10px; display: none; }
+    .melding.feil    { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; display: block; }
+    .melding.suksess { background: #14532d; color: #86efac; border: 1px solid #22c55e; display: block; }
+
+  </style>
+</head>
+<body>
+<div class="oppgave-boks">
+  <div class="steg">Steg 2 av 30</div>
+  <h2>🔧 Displayfargen settes ikke!</h2>
+  <p>Displayet skal ha grønn tekst satt fra JavaScript. Men fargen er ugyldig – et tall brukes i stedet for en CSS-streng.</p>
+  <div class="hint">💡 CSS-farger må alltid være strenger: <code>"#4ade80"</code>, aldri bare et tall.</div>
+</div>
+<div class="fremdrift"><div class="fremdrift-bar" style="width:7%"></div></div>
+<div class="app">
+  <div class="kalkulator">
+    <div class="display">
+      <div class="uttrykk" id="uttrykk"></div>
+      <div class="tall" id="display">0</div>
+    </div>
+    <div class="knapper">
+      <button class="knapp bred">0</button>
+      <button class="knapp">.</button>
+      <button class="knapp lik">=</button>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById("display").innerText = "0";
+
+// Riktig – uttrykkfeltet får gråfarge som streng
+document.getElementById("uttrykk").style.color = "#4b5563";
+
+// FEIL: Tall er ikke en gyldig CSS-farge!
+document.getElementById("display").style.color = 0x4ade80;
+</script>
+</body>
+</html>

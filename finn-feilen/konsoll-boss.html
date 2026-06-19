@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Konsoll 11 – BOSS: Tre feil!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #080c08;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #0c140c;
+      border: 2px solid #69f04a;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 640px;
+      width: 100%;
+      margin-bottom: 32px;
+      box-shadow: 0 0 28px rgba(105,240,74,0.15);
+    }
+    .oppgave-boks h2 { color: #69f04a; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.7; }
+    .oppgave-boks ul { line-height: 2.2; }
+    code {
+      background: #0a150a;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #b9f6ca;
+    }
+    h1 { color: #69f04a; font-size: 2rem; margin-bottom: 4px; }
+    .undertittel { color: #556655; margin-bottom: 28px; }
+
+    .panel {
+      background: #0c140c;
+      border: 1px solid #1a2a1a;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 580px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+    .panel h3 { color: #69f04a; margin-top: 0; }
+    .panel p   { margin: 4px 0 12px; font-size: 0.95rem; color: #888; }
+
+    button {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 6px 6px 0 0;
+    }
+    .svar {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      min-height: 28px;
+      color: #a5d6a7;
+    }
+    .konsoll-bilde {
+      background: #1e1e1e;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      max-width: 600px;
+      width: 100%;
+      margin: 14px 0;
+    }
+    .konsoll-bilde .feil { color: #ef9a9a; }
+    .konsoll-bilde .log  { color: #a5d6a7; }
+    .konsoll-bilde .graa { color: #888; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>☠️ Konsoll 11 – BOSS: Tre feil!</h2>
+    <p>
+      Siden har tre paneler. Klikk alle tre knappene og les konsollen nøye.
+      Du skal finne og fikse <strong>tre feil</strong>.
+    </p>
+    <ul>
+      <li>🐛 <strong>Panel 1:</strong> En <code>ReferenceError</code> – feil variabelnavn</li>
+      <li>🐛 <strong>Panel 2:</strong> En <code>TypeError</code> – feil element-ID</li>
+      <li>🐛 <strong>Panel 3:</strong> Ingen rød feil – men <code>console.log</code> avslører feil svar</li>
+    </ul>
+    <p>Konsollen viser disse meldingene når du klikker:</p>
+
+    <div class="konsoll-bilde">
+      <span class="feil">❌ Uncaught ReferenceError: spilleNavn is not defined</span><br>
+      <span class="graa">&nbsp;&nbsp;&nbsp;at visSpiller (konsoll-11-boss.html:72)</span><br>
+      <br>
+      <span class="feil">❌ Uncaught TypeError: Cannot set properties of null (setting 'innerText')</span><br>
+      <span class="graa">&nbsp;&nbsp;&nbsp;at visTittel (konsoll-11-boss.html:78)</span><br>
+      <br>
+      <span class="log">Dager igjen: 170</span><br>
+      <span class="graa">&nbsp;&nbsp;&nbsp;konsoll-11-boss.html:86</span>
+    </div>
+
+    <p>💡 Les linjenummer i konsollen. Gå til den linjen. Les feilmeldingen og forstå hva den sier.</p>
+  </div>
+
+  <h1>🛸 Romoppdrag</h1>
+  <p class="undertittel">Kontroller alle systemer</p>
+
+  <!-- PANEL 1: ReferenceError – feil variabelnavn -->
+  <div class="panel">
+    <h3>👨‍🚀 Panel 1 – Spillernavn</h3>
+    <p>Skal vise spillerens navn</p>
+    <button onclick="visSpiller()">Vis spiller</button>
+    <div id="spiller-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 2: TypeError null – feil ID -->
+  <div class="panel">
+    <h3>🏅 Panel 2 – Tittel</h3>
+    <p>Skal vise spillerens tittel</p>
+    <button onclick="visTittel()">Vis tittel</button>
+    <div id="tittel-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 3: Ingen feil, men feil logikk – bruker + i stedet for - -->
+  <div class="panel">
+    <h3>📅 Panel 3 – Nedtelling</h3>
+    <p>Skal vise antall dager til avreise (startdato 100, allerede gått 70 dager)</p>
+    <button onclick="visDager()">Vis dager igjen</button>
+    <div id="dager-ut" class="svar"></div>
+  </div>
+
+  <script>
+    let spillerNavn = "Kira Nova";
+    let spillerTittel = "Kommandør";
+    let startDager = 100;
+    let datoPassert = 70;
+
+    // PANEL 1 – FEIL: feil variabelnavn
+    function visSpiller() {
+      document.getElementById("spiller-ut").innerText = "👨‍🚀 " + spilleNavn;
+    }
+
+    // PANEL 2 – FEIL: feil element-ID
+    function visTittel() {
+      document.getElementById("tittel-UT").innerText = "🏅 " + spillerTittel;
+    }
+
+    // PANEL 3 – FEIL: bruker + i stedet for - (ingen rød feil, men feil svar!)
+    function visDager() {
+      let dagerIgjen = startDager + datoPassert;
+      console.log("Dager igjen:", dagerIgjen);
+      document.getElementById("dager-ut").innerText = "📅 Dager til avreise: " + dagerIgjen;
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Konsoll 11 – BOSS: Tre feil!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #080c08;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #0c140c;
+      border: 2px solid #69f04a;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 640px;
+      width: 100%;
+      margin-bottom: 32px;
+      box-shadow: 0 0 28px rgba(105,240,74,0.15);
+    }
+    .oppgave-boks h2 { color: #69f04a; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.7; }
+    .oppgave-boks ul { line-height: 2.2; }
+    code {
+      background: #0a150a;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #b9f6ca;
+    }
+    h1 { color: #69f04a; font-size: 2rem; margin-bottom: 4px; }
+    .undertittel { color: #556655; margin-bottom: 28px; }
+
+    .panel {
+      background: #0c140c;
+      border: 1px solid #1a2a1a;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 580px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+    .panel h3 { color: #69f04a; margin-top: 0; }
+    .panel p   { margin: 4px 0 12px; font-size: 0.95rem; color: #888; }
+
+    button {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 6px 6px 0 0;
+    }
+    .svar {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      min-height: 28px;
+      color: #a5d6a7;
+    }
+    .konsoll-bilde {
+      background: #1e1e1e;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      max-width: 600px;
+      width: 100%;
+      margin: 14px 0;
+    }
+    .konsoll-bilde .feil { color: #ef9a9a; }
+    .konsoll-bilde .log  { color: #a5d6a7; }
+    .konsoll-bilde .graa { color: #888; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>☠️ Konsoll 11 – BOSS: Tre feil!</h2>
+    <p>
+      Siden har tre paneler. Klikk alle tre knappene og les konsollen nøye.
+      Du skal finne og fikse <strong>tre feil</strong>.
+    </p>
+    <ul>
+      <li>🐛 <strong>Panel 1:</strong> En <code>ReferenceError</code> – feil variabelnavn</li>
+      <li>🐛 <strong>Panel 2:</strong> En <code>TypeError</code> – feil element-ID</li>
+      <li>🐛 <strong>Panel 3:</strong> Ingen rød feil – men <code>console.log</code> avslører feil svar</li>
+    </ul>
+    <p>Konsollen viser disse meldingene når du klikker:</p>
+
+    <div class="konsoll-bilde">
+      <span class="feil">❌ Uncaught ReferenceError: spilleNavn is not defined</span><br>
+      <span class="graa">&nbsp;&nbsp;&nbsp;at visSpiller (konsoll-11-boss.html:72)</span><br>
+      <br>
+      <span class="feil">❌ Uncaught TypeError: Cannot set properties of null (setting 'innerText')</span><br>
+      <span class="graa">&nbsp;&nbsp;&nbsp;at visTittel (konsoll-11-boss.html:78)</span><br>
+      <br>
+      <span class="log">Dager igjen: 170</span><br>
+      <span class="graa">&nbsp;&nbsp;&nbsp;konsoll-11-boss.html:86</span>
+    </div>
+
+    <p>💡 Les linjenummer i konsollen. Gå til den linjen. Les feilmeldingen og forstå hva den sier.</p>
+  </div>
+
+  <h1>🛸 Romoppdrag</h1>
+  <p class="undertittel">Kontroller alle systemer</p>
+
+  <!-- PANEL 1: ReferenceError – feil variabelnavn -->
+  <div class="panel">
+    <h3>👨‍🚀 Panel 1 – Spillernavn</h3>
+    <p>Skal vise spillerens navn</p>
+    <button onclick="visSpiller()">Vis spiller</button>
+    <div id="spiller-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 2: TypeError null – feil ID -->
+  <div class="panel">
+    <h3>🏅 Panel 2 – Tittel</h3>
+    <p>Skal vise spillerens tittel</p>
+    <button onclick="visTittel()">Vis tittel</button>
+    <div id="tittel-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 3: Ingen feil, men feil logikk – bruker + i stedet for - -->
+  <div class="panel">
+    <h3>📅 Panel 3 – Nedtelling</h3>
+    <p>Skal vise antall dager til avreise (startdato 100, allerede gått 70 dager)</p>
+    <button onclick="visDager()">Vis dager igjen</button>
+    <div id="dager-ut" class="svar"></div>
+  </div>
+
+  <script>
+    let spillerNavn = "Kira Nova";
+    let spillerTittel = "Kommandør";
+    let startDager = 100;
+    let datoPassert = 70;
+
+    // PANEL 1 – FEIL: feil variabelnavn
+    function visSpiller() {
+      document.getElementById("spiller-ut").innerText = "👨‍🚀 " + spilleNavn;
+    }
+
+    // PANEL 2 – FEIL: feil element-ID
+    function visTittel() {
+      document.getElementById("tittel-UT").innerText = "🏅 " + spillerTittel;
+    }
+
+    // PANEL 3 – FEIL: bruker + i stedet for - (ingen rød feil, men feil svar!)
+    function visDager() {
+      let dagerIgjen = startDager + datoPassert;
+      console.log("Dager igjen:", dagerIgjen);
+      document.getElementById("dager-ut").innerText = "📅 Dager til avreise: " + dagerIgjen;
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg klarte boss-utfordringen «Konsoll 11 – BOSS: Tre feil!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='konsoll_boss';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

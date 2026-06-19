@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: Flere routes</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 3: Flere routes</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage flere routes i samme app</li>
+                    <li>Bruke <code>debug=True</code> for automatisk omstart</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>En app kan ha mange routes</h3>
+            <p>Du legger bare på flere <code>@app.route(...)</code>-blokker:</p>
+            <div class="code-example">from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def hjem():
+    return "Velkommen til Skapet mitt!"
+
+@app.route("/om")
+def om():
+    return "Dette er en webapp for å holde orden på bokskapet."
+
+@app.route("/hjelp")
+def hjelp():
+    return "Klikk rundt — eller spør læreren."</div>
+
+            <h3>Test alle tre</h3>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> flask run</div>
+            <ul>
+                <li><code>http://127.0.0.1:5000/</code></li>
+                <li><code>http://127.0.0.1:5000/om</code></li>
+                <li><code>http://127.0.0.1:5000/hjelp</code></li>
+            </ul>
+
+            <h3>Slipp å starte serveren på nytt hver gang</h3>
+            <p>Hver gang du endrer koden, må serveren startes på nytt for å se endringen — med mindre du slår på <strong>debug-modus</strong>. Da overvåker Flask filene og restarter automatisk.</p>
+            <p>Sett en miljøvariabel før du kjører:</p>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> $env:FLASK_DEBUG = "1"
+<span class="prompt">(venv) PS&gt;</span> flask run</div>
+            <p>(Husker du <code>$env:</code> fra PowerShell-kurset?)</p>
+
+            <p>Eller — legg det inn i <code>app.py</code> nederst og kjør med <code>python app.py</code>:</p>
+            <div class="code-example">if __name__ == "__main__":
+    app.run(debug=True)</div>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> python app.py</div>
+
+            <div class="warning-box notification-box">
+                Bruk <strong>kun</strong> debug-modus under utvikling. Aldri når en ekte server er på internett — det viser stack-traces til alle som ber om en feil-URL.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg til to nye routes i <code>app.py</code>: <code>/om</code> og <code>/hjelp</code>.</li>
+                    <li>Slå på debug-modus.</li>
+                    <li>Test alle tre URL-ene i nettleseren.</li>
+                    <li>Endre teksten i en av dem mens serveren kjører — den skal restarte automatisk.</li>
+                    <li>Legg til en fjerde route: <code>/forfatter</code>, som returnerer ditt eget navn.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def hjem():
+    return "Velkommen til Skapet mitt!"
+
+@app.route("/om")
+def om():
+    return "Dette er en webapp for å holde orden på bokskapet."
+
+@app.route("/hjelp")
+def hjelp():
+    return "Klikk rundt — eller spør læreren."
+
+@app.route("/forfatter")
+def forfatter():
+    return "Skapet mitt er laget av Anna."
+
+if __name__ == "__main__":
+    app.run(debug=True)</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har laget tre eller flere routes i samme app.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har slått på debug-modus.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har endret koden mens serveren kjører og sett at den restartet.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har lagt til en route med mitt eget innhold.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul1_les3_routes';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

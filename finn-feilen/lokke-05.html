@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Løkke 05 – Feil variabelnavn!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0f2027;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #1a2e3b;
+      border: 2px solid #00bcd4;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #00bcd4; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #0d1f2b;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+    .seksjon {
+      background: #1a2e3b;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #00bcd4; margin-top: 0; }
+    button {
+      background-color: #00897b;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    #byer1, #byer2 {
+      margin-top: 12px;
+      font-size: 1rem;
+      line-height: 2;
+      color: #80cbc4;
+      min-height: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Løkke 05 – Feil variabelnavn i løkken!</h2>
+    <p>
+      Nettsiden skal vise en liste over norske byer.
+      Den første løkken fungerer og viser alle byene.
+      Den andre viser ingenting – konsollen viser en feilmelding!
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn variabelnavnet som brukes inne i løkken i <code>visByerFeil()</code>.
+      Det refererer til feil array. Rett opp navnet slik at det stemmer med det som faktisk er deklarert.
+    </p>
+    <p>💡 Arrayen heter <code>norskeByer</code>. Hva heter den i løkken?</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅</h3>
+    <button onclick="visByerRiktig()">Vis byer</button>
+    <div id="byer1"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <button onclick="visByerFeil()">Vis byer</button>
+    <div id="byer2"></div>
+  </div>
+
+  <script>
+    let norskeByer = ["Oslo", "Bergen", "Trondheim", "Stavanger", "Tromsø"];
+
+    // Riktig – bruker riktig variabelnavn
+    function visByerRiktig() {
+      let tekst = "";
+      for (let i = 0; i < norskeByer.length; i++) {
+        tekst += "📍 " + norskeByer[i] + "\n";
+      }
+      document.getElementById("byer1").innerText = tekst;
+    }
+
+    // FEIL: Feil variabelnavn inne i løkken!
+    function visByerFeil() {
+      let tekst = "";
+      for (let i = 0; i < norskeByer.length; i++) {
+        tekst += "📍 " + norskeBy[i] + "\n";
+      }
+      document.getElementById("byer2").innerText = tekst;
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Løkke 05 – Feil variabelnavn!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0f2027;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #1a2e3b;
+      border: 2px solid #00bcd4;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #00bcd4; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #0d1f2b;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+    .seksjon {
+      background: #1a2e3b;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #00bcd4; margin-top: 0; }
+    button {
+      background-color: #00897b;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    #byer1, #byer2 {
+      margin-top: 12px;
+      font-size: 1rem;
+      line-height: 2;
+      color: #80cbc4;
+      min-height: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Løkke 05 – Feil variabelnavn i løkken!</h2>
+    <p>
+      Nettsiden skal vise en liste over norske byer.
+      Den første løkken fungerer og viser alle byene.
+      Den andre viser ingenting – konsollen viser en feilmelding!
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn variabelnavnet som brukes inne i løkken i <code>visByerFeil()</code>.
+      Det refererer til feil array. Rett opp navnet slik at det stemmer med det som faktisk er deklarert.
+    </p>
+    <p>💡 Arrayen heter <code>norskeByer</code>. Hva heter den i løkken?</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅</h3>
+    <button onclick="visByerRiktig()">Vis byer</button>
+    <div id="byer1"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <button onclick="visByerFeil()">Vis byer</button>
+    <div id="byer2"></div>
+  </div>
+
+  <script>
+    let norskeByer = ["Oslo", "Bergen", "Trondheim", "Stavanger", "Tromsø"];
+
+    // Riktig – bruker riktig variabelnavn
+    function visByerRiktig() {
+      let tekst = "";
+      for (let i = 0; i < norskeByer.length; i++) {
+        tekst += "📍 " + norskeByer[i] + "\n";
+      }
+      document.getElementById("byer1").innerText = tekst;
+    }
+
+    // FEIL: Feil variabelnavn inne i løkken!
+    function visByerFeil() {
+      let tekst = "";
+      for (let i = 0; i < norskeByer.length; i++) {
+        tekst += "📍 " + norskeBy[i] + "\n";
+      }
+      document.getElementById("byer2").innerText = tekst;
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg fant og fikset feilen i «Løkke 05 – Feil variabelnavn!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='lokke_05';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

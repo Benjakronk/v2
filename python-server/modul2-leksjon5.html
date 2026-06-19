@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: fetch() henter og viser data</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 5: fetch() henter og viser data</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå <code>fetch()</code> sin promise-kjede</li>
+                    <li>Bygge HTML-elementer dynamisk fra data</li>
+                    <li>Bruke <code>async/await</code> som et alternativ til <code>.then()</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er <code>fetch()</code>?</h3>
+            <p><code>fetch()</code> er JavaScripts måte å sende en HTTP-forespørsel. Den returnerer en <strong>promise</strong> — et løfte om at svaret kommer.</p>
+            <div class="code-example">fetch("http://127.0.0.1:5000/ting")
+    .then(svar =&gt; svar.json())   // gjør om svaret til JSON
+    .then(data =&gt; {
+        console.log(data);        // her er listen
+    });</div>
+
+            <h3>Vis data i HTML</h3>
+            <p>I stedet for å bare logge — bygg HTML-elementer:</p>
+            <div class="code-example">&lt;ul id="ting-liste"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+    fetch("http://127.0.0.1:5000/ting")
+        .then(r =&gt; r.json())
+        .then(data =&gt; {
+            const ul = document.getElementById("ting-liste");
+            data.forEach(ting =&gt; {
+                const li = document.createElement("li");
+                li.textContent = ting.navn + " (" + ting.kategori + ")";
+                ul.appendChild(li);
+            });
+        });
+&lt;/script&gt;</div>
+
+            <h3>async/await — moderne alternativ</h3>
+            <p>Det samme, men kanskje lettere å lese:</p>
+            <div class="code-example">&lt;script&gt;
+    async function lastTing() {
+        const r = await fetch("http://127.0.0.1:5000/ting");
+        const data = await r.json();
+        const ul = document.getElementById("ting-liste");
+        data.forEach(ting =&gt; {
+            const li = document.createElement("li");
+            li.textContent = ting.navn + " (" + ting.kategori + ")";
+            ul.appendChild(li);
+        });
+    }
+    lastTing();
+&lt;/script&gt;</div>
+            <p><code>await</code> betyr «vent på at promiset blir ferdig før du fortsetter». Bare lov inni en <code>async</code>-funksjon.</p>
+
+            <div class="tip notification-box">
+                Begge stilene fungerer. Vi bruker <code>async/await</code> i resten av kurset fordi det blir lettere å lese når vi skal ha mange forespørsler.
+            </div>
+
+            <h3>Kjør og se</h3>
+            <ol>
+                <li>Server kjører.</li>
+                <li>Last <code>index.html</code>.</li>
+                <li>Du ser en liste med tingene fra serveren — bygd opp i nettleseren <em>etter</em> at siden lastet.</li>
+            </ol>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Oppdater <code>index.html</code> så den har en tom <code>&lt;ul&gt;</code>.</li>
+                    <li>Bruk <code>fetch()</code> (gjerne med <code>async/await</code>) til å hente <code>/ting</code>-data.</li>
+                    <li>For hver ting i listen, legg til et <code>&lt;li&gt;</code> med både navn og kategori.</li>
+                    <li>Stilre litt — gi siden en bakgrunnsfarge eller tittel etter eget ønske.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">&lt;!DOCTYPE html&gt;
+&lt;html lang="no"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Skapet mitt&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+        li { padding: 4px 0; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Skapet mitt&lt;/h1&gt;
+    &lt;ul id="ting-liste"&gt;&lt;/ul&gt;
+
+    &lt;script&gt;
+        async function lastTing() {
+            const r = await fetch("http://127.0.0.1:5000/ting");
+            const data = await r.json();
+            const ul = document.getElementById("ting-liste");
+            data.forEach(ting =&gt; {
+                const li = document.createElement("li");
+                li.textContent = `${ting.navn} (${ting.kategori})`;
+                ul.appendChild(li);
+            });
+        }
+        lastTing();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+                </div>
+            </div>
+
+            <div class="checkpoint notification-box">
+                Du har akkurat bygd den minste mulige fullstack-appen: backend, frontend, og data som flyter mellom dem. Resten av kurset er å bytte ut den hardkodede listen med en ekte database.
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har brukt <code>fetch()</code> til å hente JSON.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har bygd <code>&lt;li&gt;</code>-elementer dynamisk fra data.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>async/await</code> minst én gang.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Listen vises på siden når jeg laster den.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført Modul 2!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul2_les5_fetch';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

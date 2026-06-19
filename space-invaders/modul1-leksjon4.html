@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: Skyt kuler</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 4: Skyt kuler</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Holde en liste med flere kuler i en array</li>
+                    <li>Lage en ny kule når mellomrom trykkes</li>
+                    <li>Oppdatere og tegne hver kule i hver ramme</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Mange kuler — derfor en array</h3>
+            <p>Det kan være flere kuler i lufta samtidig. Hver kule er sitt eget objekt. Vi har en array som inneholder alle:</p>
+            <div class="code-example">const kuler = [];   // tom til vi skyter</div>
+
+            <h3>Lage en kule når mellomrom trykkes</h3>
+            <p>Mellomromstasten har <code>e.key === " "</code>. Vi sjekker den i <code>oppdaterSpiller</code>:</p>
+            <div class="code-example">if (taster[" "]) {
+    kuler.push({
+        x: spiller.x + spiller.bredde / 2 - 2,  // sentrert over skipet
+        y: spiller.y,
+        bredde: 4,
+        høyde: 12,
+        fart: 7
+    });
+}</div>
+            <p>Kula starter på toppen av skipet og er smal og rektangulær. Vi gir den en <code>fart</code> så vi senere lett kan endre hvor raskt kuler beveger seg.</p>
+
+            <h3>Tegne kulene</h3>
+            <div class="code-example">function tegnKuler() {
+    ctx.fillStyle = "white";
+    for (const k of kuler) {
+        ctx.fillRect(k.x, k.y, k.bredde, k.høyde);
+    }
+}</div>
+
+            <h3>Flytte kulene</h3>
+            <p>Hver ramme trekker vi <code>fart</code> fra <code>y</code> så de glir oppover (husk: y øker nedover).</p>
+            <div class="code-example">function oppdaterKuler() {
+    for (const k of kuler) {
+        k.y -= k.fart;
+    }
+}</div>
+
+            <h3>Sett alt sammen i spillSteg</h3>
+            <div class="code-example">function spillSteg() {
+    ctx.clearRect(0, 0, lerret.width, lerret.height);
+
+    oppdaterSpiller();
+    oppdaterKuler();
+
+    tegnSpiller();
+    tegnKuler();
+
+    requestAnimationFrame(spillSteg);
+}</div>
+
+            <h3>Test</h3>
+            <p>Last siden, klikk på lerretet, beveg deg, og trykk mellomrom. Du skal se kuler stige opp.</p>
+
+            <div class="warning-box notification-box">
+                Hvis du holder mellomrom inne får du <em>veldig</em> mange kuler — nesten en kule per ramme. Det fikser vi i neste leksjon med en cooldown.
+            </div>
+
+            <h3>Hvorfor ikke <code>kuler.forEach</code>?</h3>
+            <p>Begge funker. <code>for...of</code> er litt enklere å lese for nybegynnere og fungerer bedre når du senere skal slette elementer underveis. Velg den du foretrekker.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag <code>kuler</code>-arrayen.</li>
+                    <li>Legg til <code>kuler.push(...)</code> i <code>oppdaterSpiller</code> når mellomrom er nede.</li>
+                    <li>Skriv <code>oppdaterKuler</code> og <code>tegnKuler</code>.</li>
+                    <li>Test i nettleseren — du skal se kuler skytes oppover.</li>
+                    <li>Eksperimentér med <code>fart</code>: 3 vs 7 vs 15 — hvilken føles best?</li>
+                    <li>Eksperimentér med farger: gjør kulene gule, magenta, eller bygg «laser» med en lysere midtstripe.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">// game.js — nye deler
+const kuler = [];
+
+function oppdaterSpiller() {
+    if (taster["ArrowLeft"]  || taster["a"]) spiller.x -= SPILLER_FART;
+    if (taster["ArrowRight"] || taster["d"]) spiller.x += SPILLER_FART;
+    spiller.x = Math.max(0, spiller.x);
+    spiller.x = Math.min(lerret.width - spiller.bredde, spiller.x);
+
+    if (taster[" "]) {
+        kuler.push({
+            x: spiller.x + spiller.bredde / 2 - 2,
+            y: spiller.y,
+            bredde: 4,
+            høyde: 12,
+            fart: 7
+        });
+    }
+}
+
+function oppdaterKuler() {
+    for (const k of kuler) {
+        k.y -= k.fart;
+    }
+}
+
+function tegnKuler() {
+    ctx.fillStyle = "#facc15";   // gul laser
+    for (const k of kuler) {
+        ctx.fillRect(k.x, k.y, k.bredde, k.høyde);
+    }
+}
+
+function spillSteg() {
+    ctx.clearRect(0, 0, lerret.width, lerret.height);
+    oppdaterSpiller();
+    oppdaterKuler();
+    tegnSpiller();
+    tegnKuler();
+    requestAnimationFrame(spillSteg);
+}
+
+requestAnimationFrame(spillSteg);</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har en <code>kuler</code>-array.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Mellomrom skyter en kule.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Kulene beveger seg oppover.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Kulene starter rett over skipet.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har eksperimentert med fart og farger.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Skipet ditt skyter!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul1_les4_skyte';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

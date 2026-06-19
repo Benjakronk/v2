@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Søke i filer (Select-String)</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 1: Søke i filer (Select-String)</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Søke etter tekst i én eller mange filer med <code>Select-String</code></li>
+                    <li>Kombinere med <code>Get-ChildItem</code> for å søke i hele mappetrær</li>
+                    <li>Bruke regulære uttrykk (regex) på en grunnleggende måte</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Select-String: PowerShells «grep»</h3>
+            <p>Som CTRL-F, men i terminalen og på mange filer samtidig.</p>
+            <div class="code-example"># Finn linjer med "feil" i én fil
+Select-String -Path .\app.log -Pattern "feil"
+
+# Aliaset er sls
+sls "feil" .\app.log</div>
+
+            <h3>Søke i flere filer</h3>
+            <div class="code-example">sls "TODO" *.txt
+sls "import" *.ps1</div>
+
+            <h3>Søke i hele mappetreet</h3>
+            <p>Kombiner med <code>Get-ChildItem -Recurse</code> fra Modul 1:</p>
+            <div class="code-example">ls -Recurse -Filter *.log | sls "ERROR"</div>
+
+            <h3>Sak (case)</h3>
+            <p>Som standard er søket case-insensitive (skiller ikke på store/små bokstaver). For å skille:</p>
+            <div class="code-example">sls "Error" *.log -CaseSensitive</div>
+
+            <h3>Resultatet er objekter</h3>
+            <p>Husk Modul 3: alt er objekter. Pip resultatet til <code>Get-Member</code> og se hva du har:</p>
+            <div class="code-example">sls "feil" *.log | gm</div>
+            <p>Du kan plukke ut <code>.Filename</code>, <code>.LineNumber</code>, <code>.Line</code>:</p>
+            <div class="code-example">sls "feil" *.log | select Filename, LineNumber, Line</div>
+
+            <h3>Kontekst: linjer rundt treffet</h3>
+            <div class="code-example">sls "ERROR" app.log -Context 2,3</div>
+            <p>Viser 2 linjer før og 3 linjer etter hvert treff.</p>
+
+            <h3>Regex (regulære uttrykk)</h3>
+            <p><code>-Pattern</code> tar regex som standard. Noen vanlige tegn:</p>
+            <table class="demo-table">
+                <thead><tr><th>Mønster</th><th>Match</th></tr></thead>
+                <tbody>
+                    <tr><td><code>\d</code></td><td>et siffer (0–9)</td></tr>
+                    <tr><td><code>\d+</code></td><td>ett eller flere siffer</td></tr>
+                    <tr><td><code>\w+</code></td><td>ord-tegn</td></tr>
+                    <tr><td><code>^</code></td><td>start på linja</td></tr>
+                    <tr><td><code>$</code></td><td>slutt på linja</td></tr>
+                    <tr><td><code>foo|bar</code></td><td>«foo» eller «bar»</td></tr>
+                </tbody>
+            </table>
+            <div class="code-example"># Finn alle linjer som starter med en dato
+sls "^\d{4}-\d{2}-\d{2}" *.log
+
+# Finn IP-lignende tall
+sls "\d+\.\d+\.\d+\.\d+" tilgang.log</div>
+
+            <h3>Bare antall, ikke linjer</h3>
+            <div class="code-example">(sls "ERROR" *.log).Count</div>
+
+            <div class="tip notification-box">
+                Ikke vil ha regex? Bruk <code>-SimpleMatch</code>: <code>sls "C:\Users" *.txt -SimpleMatch</code>.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Etterforsk en logg</h3>
+                <p>Forarbeid: lag en testlogg.</p>
+                <div class="code-example">cd ~\Desktop
+@"
+2026-04-30 INFO  App startet
+2026-04-30 ERROR Database tilkobling feilet
+2026-05-01 INFO  Bruker logget inn: anna
+2026-05-01 WARN  Lav diskplass: 12% igjen
+2026-05-01 ERROR Tidsavbrudd ved API-kall
+2026-05-02 INFO  Bruker logget inn: ola
+"@ | Set-Content app.log</div>
+                <p>Nå skal du:</p>
+                <ol>
+                    <li>Finn alle linjer som inneholder «ERROR».</li>
+                    <li>Tell hvor mange ERROR-linjer det er totalt.</li>
+                    <li>Finn alle innloggninger (linjer med «logget inn»).</li>
+                    <li>Hent ut bare brukernavnene fra innloggninger. Hint: bruk <code>-replace</code> eller en regex-gruppe.</li>
+                    <li>Finn linjer fra 1. mai (start med <code>2026-05-01</code>).</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS&gt;</span> sls "ERROR" app.log
+<span class="ps-prompt">PS&gt;</span> (sls "ERROR" app.log).Count
+<span class="ps-prompt">PS&gt;</span> sls "logget inn" app.log
+<span class="ps-prompt">PS&gt;</span> sls "logget inn: (\w+)" app.log | % { $_.Matches[0].Groups[1].Value }
+<span class="ps-prompt">PS&gt;</span> sls "^2026-05-01" app.log</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Søk i alle <code>.ps1</code>-skriptene dine etter «TODO». Hvor mange åpne TODO-er har du?</li>
+                    <li>Finn filer som <em>ikke</em> inneholder et bestemt ord. Tips: <code>sls -NotMatch</code>.</li>
+                    <li>Lag en oversikt: ett objekt per ERROR-linje, med <code>Filename</code>, <code>LineNumber</code> og <code>Line</code>, eksportert til CSV: <code>... | Export-Csv feil.csv -NoTypeInformation</code>.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har søkt etter tekst i én fil med <code>sls</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har søkt rekursivt i mange filer.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har telt antall treff.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt et regex-mønster (<code>^</code>, <code>\d</code> e.l.).</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har plukket ut bestemte felt fra resultatet.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul5_les1_select-string';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Filtrere med Where-Object</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 2: Filtrere med Where-Object</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Filtrere ut bestemte objekter med <code>Where-Object</code></li>
+                    <li>Bruke sammenligningsoperatører: <code>-eq</code>, <code>-gt</code>, <code>-lt</code>, <code>-like</code>, <code>-match</code></li>
+                    <li>Bruke <code>$_</code> til å referere til «det nåværende objektet»</li>
+                    <li>Bruke kortformen <code>?</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Where-Object: behold bare det som passer</h3>
+            <p>Pip noe inn i <code>Where-Object</code> og angi en betingelse — bare objekter som matcher slipper gjennom.</p>
+            <div class="code-example"># Filer over 1 megabyte
+Get-ChildItem -File | Where-Object { $_.Length -gt 1MB }
+
+# Kortere alias:
+ls -File | ? { $_.Length -gt 1MB }</div>
+
+            <h3>Hva er <code>$_</code>?</h3>
+            <p><code>$_</code> betyr «det objektet vi ser på akkurat nå». Når du piper en liste til <code>Where-Object</code>, kjøres koden i krøllparentesene én gang per objekt — og <code>$_</code> peker hver gang på det aktuelle.</p>
+
+            <h3>Sammenligningsoperatører</h3>
+            <p>Forvirrende: PowerShell bruker <code>-eq</code> (ikke <code>==</code>) for likhet.</p>
+            <table class="demo-table">
+                <thead><tr><th>Operator</th><th>Betyr</th><th>Eksempel</th></tr></thead>
+                <tbody>
+                    <tr><td><code>-eq</code></td><td>lik</td><td><code>$_.Name -eq "rapport.txt"</code></td></tr>
+                    <tr><td><code>-ne</code></td><td>ulik</td><td><code>$_.Extension -ne ".tmp"</code></td></tr>
+                    <tr><td><code>-gt</code> / <code>-ge</code></td><td>større / større eller lik</td><td><code>$_.Length -gt 1KB</code></td></tr>
+                    <tr><td><code>-lt</code> / <code>-le</code></td><td>mindre / mindre eller lik</td><td><code>$_.Length -le 100</code></td></tr>
+                    <tr><td><code>-like</code></td><td>jokertegn-match</td><td><code>$_.Name -like "rapport*"</code></td></tr>
+                    <tr><td><code>-notlike</code></td><td>ikke jokertegn-match</td><td><code>$_.Name -notlike "*.tmp"</code></td></tr>
+                    <tr><td><code>-match</code></td><td>regex-match</td><td><code>$_.Name -match "\d{4}"</code></td></tr>
+                </tbody>
+            </table>
+
+            <h3>Kortform (uten krøllparenteser)</h3>
+            <p>For enkle filtre kan du droppe <code>{ $_.Egenskap ... }</code>:</p>
+            <div class="code-example"># Disse to gjør det samme:
+ls | Where-Object { $_.Length -gt 1MB }
+ls | Where-Object Length -gt 1MB</div>
+
+            <h3>Filer-eksempler du vil bruke i hverdagen</h3>
+            <div class="code-example"># Bare filer (ikke mapper)
+ls | ? { -not $_.PSIsContainer }
+
+# Filer endret de siste 7 dagene
+ls -File | ? LastWriteTime -gt (Get-Date).AddDays(-7)
+
+# Tomme filer
+ls -File | ? Length -eq 0
+
+# Filer som inneholder "logg" i navnet
+ls | ? Name -like "*logg*"</div>
+
+            <h3>Kombinere flere betingelser</h3>
+            <div class="code-example"># Store .log-filer
+ls -Recurse -File | ? { $_.Length -gt 10MB -and $_.Extension -eq ".log" }
+
+# .jpg ELLER .png
+ls -File | ? { $_.Extension -in ".jpg", ".png" }</div>
+
+            <p>Operatorer for kombinasjon: <code>-and</code>, <code>-or</code>, <code>-not</code>.</p>
+
+            <div class="tip notification-box">
+                Husker du fra Modul 1: <code>-Filter *.log</code> sammen med <code>Get-ChildItem</code> er raskere enn <code>Where-Object</code>. Bruk <code>-Filter</code> hvis du kan, og <code>Where-Object</code> når du trenger noe filteret ikke takler (størrelse, dato, ...).
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Finn det du leter etter</h3>
+                <p>Forarbeid: lag en testmappe med litt variasjon.</p>
+                <div class="code-example">cd ~\Desktop
+mkdir filter-test
+cd filter-test
+1..10 | ForEach-Object {
+    $size = Get-Random -Minimum 100 -Maximum 5MB
+    $bytes = New-Object byte[] $size
+    [System.IO.File]::WriteAllBytes("$pwd\fil$_.txt", $bytes)
+}
+"liten" | Set-Content liten.log
+"stor"  | Set-Content stor.log</div>
+                <p>Nå skal du:</p>
+                <ol>
+                    <li>List alle filer som er <strong>større enn 1 MB</strong>.</li>
+                    <li>List alle filer med endelsen <code>.log</code>.</li>
+                    <li>List alle filer som <strong>ikke</strong> har endelsen <code>.log</code>.</li>
+                    <li>List alle filer som er endret <strong>i dag</strong>.</li>
+                    <li>List alle filer hvor navnet inneholder tallet <code>5</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS&gt;</span> ls -File | ? Length -gt 1MB
+<span class="ps-prompt">PS&gt;</span> ls | ? Extension -eq ".log"
+<span class="ps-prompt">PS&gt;</span> ls -File | ? Extension -ne ".log"
+<span class="ps-prompt">PS&gt;</span> ls -File | ? { $_.LastWriteTime.Date -eq (Get-Date).Date }
+<span class="ps-prompt">PS&gt;</span> ls | ? Name -like "*5*"</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>List filer som er <em>mindre enn 1 KB OG</em> har endelsen <code>.txt</code>.</li>
+                    <li>Bruk <code>-match</code> med regex til å finne filer som starter med to siffer (f.eks. <code>23-rapport.txt</code>).</li>
+                    <li>Hvor mange filer i Windows-mappa er over 100 MB? Tips: bruk <code>-Recurse</code>, <code>?</code> og <code>(...).Count</code>.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har brukt <code>Where-Object</code> minst tre ganger.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet hva <code>$_</code> betyr.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>-gt</code>, <code>-lt</code> og <code>-like</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har kombinert betingelser med <code>-and</code> eller <code>-or</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har brukt kortform (uten krøllparenteser) på minst ett filter.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul3_les2_where';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

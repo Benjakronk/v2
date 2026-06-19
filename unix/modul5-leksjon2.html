@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Prosesser og jobber</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 2: Prosesser og jobber</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Liste prosesser med <code>ps</code> og <code>top</code>/<code>htop</code></li>
+                    <li>Avbryte prosesser med <code>kill</code> og <code>kill -9</code></li>
+                    <li>Kjøre noe i bakgrunnen med <code>&amp;</code></li>
+                    <li>Hoppe mellom forgrunn og bakgrunn med <code>fg</code> / <code>bg</code> / <code>jobs</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Hver gang du kjører en kommando, starter operativsystemet en <strong>prosess</strong> for det. Hver prosess har et <strong>PID</strong> (process ID) — et unikt nummer.</p>
+
+            <h3><code>ps</code> — vis prosesser</h3>
+            <div class="code-example">ps                  # bare prosesser i denne terminalen
+ps aux              # alle prosesser på maskinen
+ps aux | grep firefox</div>
+
+            <p>Kolonnene i <code>ps aux</code>:</p>
+            <table class="demo-table">
+                <thead><tr><th>Kolonne</th><th>Betyr</th></tr></thead>
+                <tbody>
+                    <tr><td>USER</td><td>Eier av prosessen</td></tr>
+                    <tr><td>PID</td><td>Process ID</td></tr>
+                    <tr><td>%CPU</td><td>Prosent av CPU</td></tr>
+                    <tr><td>%MEM</td><td>Prosent av minne</td></tr>
+                    <tr><td>STAT</td><td>Tilstand (R = kjører, S = sover, Z = zombie)</td></tr>
+                    <tr><td>COMMAND</td><td>Hva som ble kjørt</td></tr>
+                </tbody>
+            </table>
+
+            <h3><code>top</code> og <code>htop</code> — levende oversikt</h3>
+            <p><code>top</code> kommer ferdig på alle Unix-systemer og oppdaterer prosesslista hvert sekund:</p>
+            <div class="code-example">top
+# Inni: q for å avslutte, M for å sortere etter minne, P for CPU</div>
+            <p><code>htop</code> er en penere versjon med farger og musestøtte. Må installeres (<code>brew install htop</code> eller <code>sudo apt install htop</code>).</p>
+
+            <h3>Drepe en prosess: <code>kill</code></h3>
+            <div class="code-example">kill 12345              # send «slutt pent» (SIGTERM)
+kill -9 12345           # send «dø nå!» (SIGKILL — ikke til å redde seg unna)
+killall firefox         # drep alle med dette navnet
+pkill -f "python myskript"  # drep alle som matcher mønsteret</div>
+
+            <div class="warning-box notification-box">
+                Bruk <code>kill</code> uten <code>-9</code> først. Det gir prosessen mulighet til å rydde og lagre. <code>kill -9</code> er den voldsomste og bør bare brukes når <code>kill</code> ikke fungerer.
+            </div>
+
+            <h3>Kjør noe i bakgrunnen: <code>&amp;</code></h3>
+            <p>Sett <code>&amp;</code> bak en kommando for at den skal kjøre i bakgrunnen mens du fortsetter å bruke terminalen:</p>
+            <div class="code-example">sleep 30 &amp;
+[1] 12345
+
+# Du kan nå skrive andre kommandoer
+ls
+echo "Jeg jobber i mellomtiden"</div>
+
+            <h3>Kontrollere bakgrunnsjobber</h3>
+            <table class="demo-table">
+                <thead><tr><th>Kommando</th><th>Hva den gjør</th></tr></thead>
+                <tbody>
+                    <tr><td><code>jobs</code></td><td>List alle jobber i denne terminalen</td></tr>
+                    <tr><td><code>fg</code></td><td>Sett siste jobb tilbake i forgrunnen</td></tr>
+                    <tr><td><code>fg %2</code></td><td>Sett jobb #2 i forgrunnen</td></tr>
+                    <tr><td><code>bg %1</code></td><td>Fortsett en pauset jobb i bakgrunnen</td></tr>
+                    <tr><td><kbd>Ctrl+Z</kbd></td><td>Pause kjørende kommando i forgrunnen</td></tr>
+                    <tr><td><kbd>Ctrl+C</kbd></td><td>Avbryt kjørende kommando</td></tr>
+                </tbody>
+            </table>
+
+            <div class="code-example"># Start en kommando, pause den, og send den i bakgrunnen
+ping 1.1.1.1
+# &lt;Ctrl+Z&gt;
+bg
+jobs
+# bring den tilbake:
+fg</div>
+
+            <h3><code>nohup</code> — la jobben overleve at terminalen lukkes</h3>
+            <p>Vanligvis dør en bakgrunnsjobb når du lukker terminalen. <code>nohup</code> sier «ignorer hangup-signalet»:</p>
+            <div class="code-example">nohup python langt-skript.py &amp;
+# nohup.out har all utdataen</div>
+
+            <div class="tip notification-box">
+                For varige bakgrunnsjobber er det bedre å bruke <code>tmux</code> eller <code>screen</code> — de gir deg en hel terminal-økt som overlever frakoblingen. Søk det opp.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Lek med prosesser</h3>
+                <ol>
+                    <li>Kjør <code>ps aux | head</code> for å se de første prosessene.</li>
+                    <li>Kjør <code>top</code>, sortér etter minne med <kbd>M</kbd>, avslutt med <kbd>q</kbd>.</li>
+                    <li>Start en bakgrunnsjobb: <code>sleep 60 &amp;</code>.</li>
+                    <li>List jobber med <code>jobs</code> og noter PID.</li>
+                    <li>Drep den med <code>kill PID</code>.</li>
+                    <li>Kjør <code>ping 1.1.1.1</code>, pause med <kbd>Ctrl+Z</kbd>, send i bakgrunnen med <code>bg</code>, og hent tilbake med <code>fg</code>. Avslutt med <kbd>Ctrl+C</kbd>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> ps aux | head
+<span class="unix-output">USER  PID %CPU %MEM    VSZ   RSS TT  STAT STARTED  TIME COMMAND
+root    1  0.0  0.0 408988  3568 ?   Ss   May01    0:12 /sbin/init
+...</span>
+<span class="unix-prompt">elev@laptop:~$</span> sleep 60 &amp;
+<span class="unix-output">[1] 23456</span>
+<span class="unix-prompt">elev@laptop:~$</span> jobs
+<span class="unix-output">[1]+  Running    sleep 60 &amp;</span>
+<span class="unix-prompt">elev@laptop:~$</span> kill 23456
+<span class="unix-prompt">elev@laptop:~$</span> jobs
+<span class="unix-output">[1]+  Terminated sleep 60</span>
+<span class="unix-prompt">elev@laptop:~$</span> ping 1.1.1.1
+<span class="unix-comment">^Z</span>
+<span class="unix-output">[1]+  Stopped    ping 1.1.1.1</span>
+<span class="unix-prompt">elev@laptop:~$</span> bg
+<span class="unix-output">[1]+ ping 1.1.1.1 &amp;</span>
+<span class="unix-prompt">elev@laptop:~$</span> fg
+<span class="unix-comment">^C</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Hva er forskjellen på SIGTERM (15) og SIGKILL (9)? Slå opp i <code>man kill</code>.</li>
+                    <li>Bruk <code>pgrep</code> for å finne PIDen til en prosess uten å pipe gjennom <code>grep</code>.</li>
+                    <li>Installer <code>htop</code> og kjør det. Naviger med piltastene.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har sett prosesser med <code>ps</code> og <code>top</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har drept en prosess med <code>kill</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har startet en jobb i bakgrunnen med <code>&amp;</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt <kbd>Ctrl+Z</kbd>, <code>bg</code> og <code>fg</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet hva PID er.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul5_les2_prosesser';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Filtrere med grep</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 2: Filtrere med grep</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Bruke <code>grep</code> for å plukke linjer som matcher et mønster</li>
+                    <li>Søke uten å bry seg om store/små bokstaver (<code>-i</code>)</li>
+                    <li>Snu søket: vis linjer som <em>ikke</em> matcher (<code>-v</code>)</li>
+                    <li>Søke rekursivt i mapper (<code>-r</code>)</li>
+                    <li>Forstå enkel regex (regulære uttrykk)</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>I forrige leksjon lagde vi pipelines. Den vanligste filtreringskommandoen i en pipeline er <code>grep</code>: «vis bare linjene som inneholder dette».</p>
+
+            <h3>Den enkle <code>grep</code></h3>
+            <div class="code-example">grep "feil" logg.txt</div>
+            <p>Viser bare linjene i <code>logg.txt</code> som inneholder ordet «feil».</p>
+
+            <h3>I en pipeline</h3>
+            <div class="code-example">ls -l | grep "May"
+ps aux | grep python
+cat /etc/passwd | grep elev</div>
+
+            <h3>Nyttige flagg</h3>
+            <table class="demo-table">
+                <thead><tr><th>Flagg</th><th>Betydning</th></tr></thead>
+                <tbody>
+                    <tr><td><code>-i</code></td><td>Ignorer store/små bokstaver</td></tr>
+                    <tr><td><code>-v</code></td><td>Vis linjer som <em>ikke</em> matcher</td></tr>
+                    <tr><td><code>-n</code></td><td>Vis linjenummer</td></tr>
+                    <tr><td><code>-c</code></td><td>Tell antall treff (i stedet for å vise dem)</td></tr>
+                    <tr><td><code>-r</code></td><td>Søk rekursivt i en mappe</td></tr>
+                    <tr><td><code>-l</code></td><td>Vis bare filnavnene som har treff (med <code>-r</code>)</td></tr>
+                    <tr><td><code>-w</code></td><td>Match bare hele ord</td></tr>
+                    <tr><td><code>-A 3</code> / <code>-B 3</code> / <code>-C 3</code></td><td>Vis 3 linjer Etter / Før / rundt (Context) hvert treff</td></tr>
+                </tbody>
+            </table>
+
+            <div class="code-example">grep -i "feil" logg.txt          # finner Feil, FEIL, feil
+grep -v "DEBUG" logg.txt          # alle bortsett fra debug-linjer
+grep -n "TODO" *.py               # vis linjenummer
+grep -rn "passord" ~/Documents    # søk i alle filer i mappa
+grep -c "ERROR" logg.txt          # tell antall feil</div>
+
+            <div class="tip notification-box">
+                Husk fra Modul 0: <strong><code>grep</code></strong> står for «<em>g/re/p</em>» — en gammel kommando inne i ed-editoren. Det er en av de mest brukte kommandoene i Unix.
+            </div>
+
+            <h3>Litt regex (regulære uttrykk)</h3>
+            <p><code>grep</code> kan også bruke mønstre, ikke bare faste tekststrenger:</p>
+            <table class="demo-table">
+                <thead><tr><th>Mønster</th><th>Betyr</th></tr></thead>
+                <tbody>
+                    <tr><td><code>^Hei</code></td><td>Linjer som <em>starter</em> med «Hei»</td></tr>
+                    <tr><td><code>verden$</code></td><td>Linjer som <em>slutter</em> med «verden»</td></tr>
+                    <tr><td><code>.</code></td><td>Hvilken som helst ett tegn</td></tr>
+                    <tr><td><code>[0-9]</code></td><td>Et hvilket som helst siffer</td></tr>
+                    <tr><td><code>[a-zA-Z]</code></td><td>En hvilken som helst bokstav</td></tr>
+                    <tr><td><code>.*</code></td><td>Hva som helst (null eller flere tegn)</td></tr>
+                </tbody>
+            </table>
+            <div class="code-example">grep "^TODO" notater.txt           # linjer som starter med TODO
+grep "[0-9][0-9]:[0-9][0-9]" *.log  # finn klokkeslett som 14:32
+grep -E "feil|error|fail" logg.txt  # -E lar deg bruke | for "eller"</div>
+
+            <div class="warning-box notification-box">
+                Bruk anførselstegn rundt mønsteret når det inneholder spesialtegn (<code>*</code>, <code>$</code>, <code>?</code> ...). Ellers kan skallet «spise» dem før <code>grep</code> ser dem.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Detektivarbeid med grep</h3>
+                <ol>
+                    <li>Lag en testfil <code>logg.txt</code> med ulike linjer (INFO, WARN, ERROR, DEBUG).</li>
+                    <li>Vis bare ERROR-linjene.</li>
+                    <li>Vis alle linjer som <em>ikke</em> er DEBUG.</li>
+                    <li>Tell antall ERROR-linjer.</li>
+                    <li>Søk rekursivt i hjemmemappa etter ordet «TODO» i alle filer.</li>
+                    <li>Bruk regex til å finne linjer som starter med store bokstaver: <code>grep "^[A-Z]" logg.txt</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> cat &gt; logg.txt &lt;&lt;EOF
+INFO Starter opp
+DEBUG variabel = 5
+ERROR kunne ikke koble til
+WARN lavt minne
+ERROR timeout
+EOF
+<span class="unix-prompt">elev@laptop:~$</span> grep "ERROR" logg.txt
+<span class="unix-output">ERROR kunne ikke koble til
+ERROR timeout</span>
+<span class="unix-prompt">elev@laptop:~$</span> grep -v "DEBUG" logg.txt
+<span class="unix-output">INFO Starter opp
+ERROR kunne ikke koble til
+WARN lavt minne
+ERROR timeout</span>
+<span class="unix-prompt">elev@laptop:~$</span> grep -c "ERROR" logg.txt
+<span class="unix-output">2</span>
+<span class="unix-prompt">elev@laptop:~$</span> grep -rn "TODO" ~/
+<span class="unix-output">/home/elev/notater.txt:3:TODO: kjøp melk</span>
+<span class="unix-prompt">elev@laptop:~$</span> grep "^[A-Z]" logg.txt
+<span class="unix-output">INFO Starter opp
+DEBUG variabel = 5
+ERROR kunne ikke koble til
+WARN lavt minne
+ERROR timeout</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Bruk <code>grep -A 2 "ERROR" logg.txt</code> for å se de to linjene <em>etter</em> hvert ERROR-treff.</li>
+                    <li>Søk i <code>history</code> etter alle <code>cd</code>-kommandoer du har brukt: <code>history | grep "cd"</code>.</li>
+                    <li>Sammenlign <code>grep</code>, <code>egrep</code> og <code>fgrep</code>. Hva er forskjellen?</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har brukt <code>grep</code> i en pipeline.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>-i</code> for case-insensitivt søk.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>-v</code> for å snu søket.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har søkt rekursivt med <code>-r</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har skrevet et regex-mønster (<code>^</code> eller <code>$</code>).</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul3_les2_where';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: Variabler</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 1: Variabler</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage og lese variabler i bash</li>
+                    <li>Vite hvorfor det IKKE skal være mellomrom rundt <code>=</code></li>
+                    <li>Skille mellom vanlige variabler og <em>miljøvariabler</em></li>
+                    <li>Bruke <code>export</code> og <code>env</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>En variabel er et navn som «husker» en verdi. Du har allerede sett <code>$PATH</code> og <code>$HOME</code> — det er spesielle (men helt vanlige) variabler.</p>
+
+            <h3>Lage en variabel</h3>
+            <div class="code-example">navn=Benjamin
+alder=30
+sti=/home/elev/skole</div>
+
+            <div class="warning-box notification-box">
+                <strong>Ingen mellomrom rundt <code>=</code>!</strong> <code>navn = Benjamin</code> tolkes av bash som «kjør kommandoen <code>navn</code> med argumentene <code>=</code> og <code>Benjamin</code>». Det vil feile.
+            </div>
+
+            <h3>Lese en variabel: <code>$navn</code></h3>
+            <div class="code-example">echo $navn
+echo "Jeg heter $navn og er $alder år"
+echo "Sti: $sti"</div>
+
+            <h3>Hvorfor klammer? <code>${navn}</code></h3>
+            <p>Når variabelnavnet smelter sammen med tekst rundt, må du sette klammer rundt:</p>
+            <div class="code-example">fil=rapport
+echo "$fil_2024.txt"     # bash leter etter variabelen "fil_2024" — finner ingen!
+echo "${fil}_2024.txt"   # virker: rapport_2024.txt</div>
+
+            <h3>Strenger med mellomrom</h3>
+            <div class="code-example">tittel="Min første rapport"
+echo $tittel
+echo "$tittel"</div>
+
+            <h3>Anførselstegn betyr noe</h3>
+            <p>Mer om dette i neste leksjon, men kort:</p>
+            <ul>
+                <li><strong>Doble fnutter</strong> <code>"..."</code> — variabler blir tolket: <code>echo "$navn"</code> → Benjamin</li>
+                <li><strong>Enkle fnutter</strong> <code>'...'</code> — alt er bokstavelig: <code>echo '$navn'</code> → $navn</li>
+                <li><strong>Ingen fnutter</strong> — funker for enkle ord, men brekker hvis verdien har mellomrom</li>
+            </ul>
+
+            <h3>Miljøvariabler</h3>
+            <p>Vanlige variabler finnes bare i <em>din</em> skall-økt. Hvis du starter et nytt program, ser ikke det programmet variablene dine. Med mindre du <code>export</code>-er dem:</p>
+            <div class="code-example">favorittfarge=blå          # vanlig variabel — bare for dette skallet
+export FAVORITTFARGE=blå   # miljøvariabel — videreført til underprogrammer</div>
+
+            <p>Konvensjon: bruk STORE BOKSTAVER for miljøvariabler. <code>$HOME</code>, <code>$PATH</code>, <code>$USER</code>, <code>$SHELL</code> er alle miljøvariabler.</p>
+
+            <h3>Se alle miljøvariabler</h3>
+            <div class="code-example">env             # alle miljøvariabler
+env | grep PATH
+echo $HOME
+echo $USER</div>
+
+            <h3>Slett en variabel</h3>
+            <div class="code-example">unset navn</div>
+
+            <div class="tip notification-box">
+                Når et nytt skall starter (f.eks. når du åpner en ny terminal), kjøres <code>~/.bashrc</code> (bash) eller <code>~/.zshrc</code> (zsh). Det er der du legger inn variabler du vil ha tilgjengelige permanent.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Lag en mini-profil</h3>
+                <ol>
+                    <li>Lag tre variabler: <code>navn</code>, <code>alder</code>, <code>fag</code> med dine egne verdier.</li>
+                    <li>Skriv en setning på én linje med alle tre: <code>echo "..."</code>.</li>
+                    <li>Bruk <code>${...}</code>: prøv <code>echo "$fag-rapport.txt"</code> vs <code>echo "${fag}-rapport.txt"</code> (med understrek mellom).</li>
+                    <li>Sett en miljøvariabel: <code>export MITT_PROSJEKT=~/terminal-kurs</code>. Sjekk med <code>echo $MITT_PROSJEKT</code> og <code>env | grep MITT</code>.</li>
+                    <li>Skriv ut <code>$USER</code>, <code>$HOME</code> og <code>$SHELL</code> — de er allerede satt for deg.</li>
+                    <li>Fjern <code>navn</code> med <code>unset navn</code> og verifiser at det er borte.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> navn=Benjamin
+<span class="unix-prompt">elev@laptop:~$</span> alder=17
+<span class="unix-prompt">elev@laptop:~$</span> fag=programmering
+<span class="unix-prompt">elev@laptop:~$</span> echo "Jeg er $navn, $alder år, og tar $fag"
+<span class="unix-output">Jeg er Benjamin, 17 år, og tar programmering</span>
+<span class="unix-prompt">elev@laptop:~$</span> echo "${fag}-rapport.txt"
+<span class="unix-output">programmering-rapport.txt</span>
+<span class="unix-prompt">elev@laptop:~$</span> export MITT_PROSJEKT=~/terminal-kurs
+<span class="unix-prompt">elev@laptop:~$</span> echo $MITT_PROSJEKT
+<span class="unix-output">/home/elev/terminal-kurs</span>
+<span class="unix-prompt">elev@laptop:~$</span> env | grep MITT
+<span class="unix-output">MITT_PROSJEKT=/home/elev/terminal-kurs</span>
+<span class="unix-prompt">elev@laptop:~$</span> echo "$USER bor i $HOME og bruker $SHELL"
+<span class="unix-output">elev bor i /home/elev og bruker /bin/bash</span>
+<span class="unix-prompt">elev@laptop:~$</span> unset navn
+<span class="unix-prompt">elev@laptop:~$</span> echo "Navn er nå: '$navn'"
+<span class="unix-output">Navn er nå: ''</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Åpne <code>~/.bashrc</code> (eller <code>~/.zshrc</code>) i en editor og legg inn <code>export FAVORITTFARGE=grønn</code>. Åpne en ny terminal og sjekk om den finnes.</li>
+                    <li>Hva inneholder <code>$RANDOM</code>? Kjør <code>echo $RANDOM</code> flere ganger.</li>
+                    <li>Sammenlign <code>set</code> (alle variabler) med <code>env</code> (kun miljøvariabler).</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har laget og lest variabler.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet at det IKKE skal være mellomrom rundt <code>=</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>${navn}</code>-syntaksen.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har laget en miljøvariabel med <code>export</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har sjekket variabler med <code>env</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul4_les1_variabler';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

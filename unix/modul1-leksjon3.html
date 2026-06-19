@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: Stier i praksis</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 3: Stier i praksis</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Skille mellom <em>absolutte</em> og <em>relative</em> stier</li>
+                    <li>Bruke <code>~</code>, <code>.</code>, <code>..</code> bevisst</li>
+                    <li>Forstå hva <code>$PATH</code> er</li>
+                    <li>Finne hvor en kommando ligger med <code>which</code> / <code>type</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Du har allerede sett mange stier (<code>~</code>, <code>/etc</code>, <code>Documents</code>). Nå rydder vi opp i begrepene.</p>
+
+            <h3>Absolutt vs. relativ sti</h3>
+            <ul>
+                <li><strong>Absolutt sti</strong> starter med <code>/</code>. Den peker på samme sted uansett hvor du står. Eksempel: <code>/home/elev/Documents</code>.</li>
+                <li><strong>Relativ sti</strong> starter <em>uten</em> <code>/</code>. Den tolkes ut fra hvor du er nå. Eksempel: <code>Documents/oppgave.txt</code> betyr «<code>oppgave.txt</code> i undermappa <code>Documents</code> til der jeg er nå».</li>
+            </ul>
+
+            <div class="code-example"># Hvis jeg står i /home/elev:
+ls Documents               # relativ — virker
+ls /home/elev/Documents    # absolutt — virker også
+
+# Hvis jeg står i /tmp:
+ls Documents               # finnes ikke i /tmp — feil
+ls /home/elev/Documents    # virker fortsatt</div>
+
+            <h3>Spesielle snarveier</h3>
+            <table class="demo-table">
+                <thead><tr><th>Symbol</th><th>Betyr</th><th>Eksempel</th></tr></thead>
+                <tbody>
+                    <tr><td><code>/</code></td><td>roten</td><td><code>/etc/hosts</code></td></tr>
+                    <tr><td><code>~</code></td><td>min hjemmemappe</td><td><code>~/Documents</code> = <code>/home/elev/Documents</code></td></tr>
+                    <tr><td><code>~kari</code></td><td>brukeren Karis hjemmemappe</td><td><code>~kari/Bilder</code></td></tr>
+                    <tr><td><code>.</code></td><td>her</td><td><code>./skript.sh</code></td></tr>
+                    <tr><td><code>..</code></td><td>over</td><td><code>../søsken-mappe</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="tip notification-box">
+                Når du skal kjøre et skript som ligger i mappa du står i, må du skrive <code>./skript.sh</code> — ikke bare <code>skript.sh</code>. Det er fordi nåværende mappe <em>ikke</em> ligger i <code>$PATH</code> som standard. Mer om det nedenfor.
+            </div>
+
+            <h3>Hva er <code>$PATH</code>?</h3>
+            <p>Når du skriver <code>ls</code>, hvordan vet skallet hvor <code>ls</code>-programmet ligger? Svaret: det leter gjennom mappene i miljøvariabelen <code>$PATH</code>, en etter en, til den finner et program med riktig navn.</p>
+            <div class="code-example">echo $PATH</div>
+            <p>Du får tilbake noe slikt:</p>
+            <div class="unix-terminal"><span class="unix-output">/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</span></div>
+            <p>Listen er separert med <code>:</code>. Skallet sjekker først <code>/usr/local/bin</code>, så <code>/usr/bin</code>, og så videre. Den første treffet vinner.</p>
+
+            <h3><code>which</code> og <code>type</code></h3>
+            <div class="code-example">which python3
+which ls
+
+type cd
+type ls</div>
+            <p><code>which</code> finner det <em>ekstene</em> programmet på disken. <code>type</code> sier i tillegg om noe er en innebygd kommando, et alias eller en funksjon.</p>
+
+            <h3>Pent å vite: stier kan inneholde mellomrom</h3>
+            <p>Hvis en mappe heter <code>"Mine bilder"</code>, må du sette anførselstegn rundt eller escape mellomrommet med backslash:</p>
+            <div class="code-example">cd "Mine bilder"
+cd Mine\ bilder    # samme effekt</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Stier på tvers</h3>
+                <ol>
+                    <li>Stå i hjemmemappa. Bruk en <em>relativ</em> sti til å liste innholdet i Documents.</li>
+                    <li>Gå til <code>/tmp</code>. Bruk en <em>absolutt</em> sti til å liste det samme innholdet.</li>
+                    <li>Bruk <code>~</code> for å liste hjemmemappa fra <code>/tmp</code>.</li>
+                    <li>Skriv ut <code>$PATH</code>. Hvor mange mapper står i den?</li>
+                    <li>Finn ut hvor <code>git</code> ligger med <code>which git</code>. Sjekk så <code>type git</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> ls Documents
+<span class="unix-output">notater.txt  prosjekter</span>
+<span class="unix-prompt">elev@laptop:~$</span> cd /tmp
+<span class="unix-prompt">elev@laptop:/tmp$</span> ls /home/elev/Documents
+<span class="unix-output">notater.txt  prosjekter</span>
+<span class="unix-prompt">elev@laptop:/tmp$</span> ls ~
+<span class="unix-output">Desktop  Documents  Downloads  ...</span>
+<span class="unix-prompt">elev@laptop:/tmp$</span> echo $PATH
+<span class="unix-output">/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</span>
+<span class="unix-prompt">elev@laptop:/tmp$</span> which git
+<span class="unix-output">/usr/bin/git</span>
+<span class="unix-prompt">elev@laptop:/tmp$</span> type git
+<span class="unix-output">git is /usr/bin/git</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Lag et lite skript <code>~/bin/hei.sh</code> med innhold <code>echo "hei!"</code>. Hvorfor virker det ikke å bare skrive <code>hei.sh</code>? (Hint: <code>$PATH</code>.)</li>
+                    <li>Legg <code>~/bin</code> i <code>$PATH</code>: <code>export PATH="$HOME/bin:$PATH"</code>. Prøv igjen.</li>
+                    <li>Hva er forskjellen på <code>which -a python</code> og <code>which python</code> hvis Python er installert flere steder?</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet forskjellen på absolutte og relative stier.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>~</code> i en kommando.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet hva <code>$PATH</code> er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har funnet en kommando med <code>which</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet hvorfor jeg må skrive <code>./skript.sh</code> for skript i nåværende mappe.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført Modul 1!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul1_les3_stier';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

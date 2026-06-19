@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Treff på spilleren</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 5: Treff på spilleren</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Detektere når en fiendekule treffer spilleren</li>
+                    <li>Telle ned <code>liv</code></li>
+                    <li>Stoppe spillet midlertidig med <code>alert</code> når liv = 0</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Spilleren trenger liv</h3>
+            <div class="code-example">spiller.liv = 3;</div>
+            <p>Vi legger det rett på <code>spiller</code>-objektet siden det er en spiller-egenskap.</p>
+
+            <h3>Sjekk fiendekule mot spiller</h3>
+            <p>Vi gjenbruker <code>kolliderer</code>-funksjonen fra forrige leksjon — det er hele poenget med å skille den ut. Én kollisjonstest, mange bruksområder.</p>
+            <div class="code-example">function sjekkSpillerTreff() {
+    for (let i = fiendeKuler.length - 1; i &gt;= 0; i--) {
+        const k = fiendeKuler[i];
+        if (kolliderer(k, spiller)) {
+            spiller.liv -= 1;
+            fiendeKuler.splice(i, 1);
+
+            if (spiller.liv &lt;= 0) {
+                alert("Game Over! Du klarte å overleve en stund. 👾");
+                spiller.liv = 3;       // foreløpig: bare reset
+                byggFormasjon();
+            }
+        }
+    }
+}</div>
+
+            <h3>Vis liv på lerretet</h3>
+            <div class="code-example">function tegnHUD() {
+    ctx.fillStyle = "white";
+    ctx.font = "16px monospace";
+    ctx.fillText("Liv: " + spiller.liv, 10, 25);
+}</div>
+            <p>«HUD» betyr <em>Heads-Up Display</em> — overlegget med score, liv osv.</p>
+
+            <h3>Sett alt sammen</h3>
+            <div class="code-example">function spillSteg() {
+    ctx.clearRect(0, 0, lerret.width, lerret.height);
+
+    oppdaterSpiller();
+    oppdaterKuler();
+    fjernDødeKuler();
+    oppdaterFiender();
+    fiendeSkyterKanskje();
+    oppdaterFiendeKuler();
+    sjekkKollisjoner();
+    sjekkSpillerTreff();          // 👈 ny
+
+    tegnFiender();
+    tegnSpiller();
+    tegnKuler();
+    tegnFiendeKuler();
+    tegnHUD();                    // 👈 ny
+
+    requestAnimationFrame(spillSteg);
+}</div>
+
+            <h3>Test</h3>
+            <p>La fiendene skyte. Når en kule treffer deg: liv-tellingen går ned. Når du er på 0: <code>alert</code> popper opp og spillet starter på en måte på nytt.</p>
+
+            <div class="warning-box notification-box">
+                <code>alert</code> er hacky. Det er bare for å verifisere at logikken funker. I Modul 3 leksjon 4 bytter vi det ut med en pen Game Over-skjerm tegnet rett på lerretet.
+            </div>
+
+            <h3>Hva om fienden krasjer rett i deg?</h3>
+            <p>Hvis formasjonen kommer langt ned og treffer skipet — det er også game over. Du kan legge til en sjekk:</p>
+            <div class="code-example">for (const f of fiender) {
+    if (!f.levende) continue;
+    if (kolliderer(f, spiller)) {
+        spiller.liv = 0;
+    }
+}</div>
+            <p>Eller la det være til Modul 3 — vi tar én ting om gangen.</p>
+
+            <div class="checkpoint notification-box">
+                Modul 2 er ferdig! Du har nå alle byggeklossene: spiller, fiender, kuler begge veier, kollisjon, liv. Det er allerede et spill. Modul 3 gjør det til et <em>godt</em> spill.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Sett <code>spiller.liv = 3</code> i starten.</li>
+                    <li>Skriv <code>sjekkSpillerTreff</code>.</li>
+                    <li>Skriv <code>tegnHUD</code>.</li>
+                    <li>Bekreft at du mister liv når en kule treffer.</li>
+                    <li>Bekreft at <code>alert</code> kommer når liv = 0, og at spillet «restarter».</li>
+                    <li>Bonus: legg til sjekk for at fiende-formasjonen kan treffe spilleren direkte.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">// game.js — nye deler
+spiller.liv = 3;
+
+function sjekkSpillerTreff() {
+    for (let i = fiendeKuler.length - 1; i &gt;= 0; i--) {
+        const k = fiendeKuler[i];
+        if (kolliderer(k, spiller)) {
+            spiller.liv -= 1;
+            fiendeKuler.splice(i, 1);
+            if (spiller.liv &lt;= 0) {
+                alert("Game Over! 👾");
+                spiller.liv = 3;
+                byggFormasjon();
+                fiendeKuler.length = 0;
+                kuler.length = 0;
+            }
+        }
+    }
+
+    // bonus: fiende krasjer rett i spiller
+    for (const f of fiender) {
+        if (!f.levende) continue;
+        if (kolliderer(f, spiller)) {
+            spiller.liv = 0;
+        }
+    }
+}
+
+function tegnHUD() {
+    ctx.fillStyle = "white";
+    ctx.font = "16px monospace";
+    ctx.fillText("Liv: " + spiller.liv, 10, 25);
+}</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Spilleren har <code>liv</code>-egenskap.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Liv går ned ved treff.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Liv vises i HUD.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> <code>alert</code> kommer når liv = 0.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg gjenbruker <code>kolliderer</code> fra forrige leksjon.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har et spill med konsekvenser!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul2_les5_treff_spiller';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

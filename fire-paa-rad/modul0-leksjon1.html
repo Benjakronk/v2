@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Hva skal vi bygge?</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 1: Hva skal vi bygge?</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå reglene i «Fire på rad»</li>
+                    <li>Vite hvilke deler spillet består av</li>
+                    <li>Se hele planen for kurset — hvilken rekkefølge vi bygger i</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Denne leksjonen er <strong>helt uten kode</strong>. Vi tar bildet av hele prosjektet først — da blir hver enkelt brikke vi legger senere mye lettere å forstå.</p>
+
+            <h3>Hva er «Fire på rad»?</h3>
+            <p>«Fire på rad» (engelsk: <em>Connect Four</em>) er et klassisk brettspill for to spillere. Reglene er korte:</p>
+            <ul>
+                <li>Brettet står på høykant og har <strong>7 kolonner</strong> og <strong>6 rader</strong>.</li>
+                <li>Spillerne har hver sin farge — vi bruker <strong>rød</strong> og <strong>gul</strong>.</li>
+                <li>Annenhver gang slipper en spiller en brikke ned i en kolonne. Brikken faller til den <strong>nederste ledige plassen</strong> — akkurat som tyngdekraften drar den ned.</li>
+                <li>Den som først får <strong>fire av sine brikker på rad</strong> — vannrett, loddrett eller diagonalt — vinner.</li>
+                <li>Blir brettet fullt uten en vinner, er det <strong>uavgjort</strong>.</li>
+            </ul>
+
+            <p>Slik ser et brett ut der gul nettopp vant med fire på rad vannrett:</p>
+            <div class="c4-demo">
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle rod"></div><div class="c4-celle rod"></div><div class="c4-celle"></div><div class="c4-celle rod"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle gul vinner"></div><div class="c4-celle gul vinner"></div><div class="c4-celle gul vinner"></div><div class="c4-celle gul vinner"></div><div class="c4-celle rod"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+            </div>
+
+            <h3>Hvilke deler består spillet av?</h3>
+            <p>Selv om spillet ser enkelt ut, er det fire tydelige «mekanikker» som vi bygger hver for seg:</p>
+            <table class="demo-table">
+                <thead><tr><th>Del</th><th>Hva den gjør</th><th>Modul</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Brettet</strong></td><td>Husker hvor brikkene ligger, og tegner rutenettet på skjermen.</td><td>1</td></tr>
+                    <tr><td><strong>Å spille brikker</strong></td><td>Klikk på en kolonne → brikken faller ned → neste spiller sin tur.</td><td>2</td></tr>
+                    <tr><td><strong>Vinnersjekken</strong></td><td>Finner ut om noen har fire på rad. Dette er den vanskeligste delen.</td><td>3</td></tr>
+                    <tr><td><strong>Motstander</strong></td><td>Først to mennesker på samme maskin, så en datamaskin-KI å spille mot alene.</td><td>4–5</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Tre filer, ingen installasjon</h3>
+            <p>Hele spillet lever i tre filer som ligger side om side i en mappe:</p>
+            <table class="demo-table">
+                <thead><tr><th>Fil</th><th>Ansvar</th></tr></thead>
+                <tbody>
+                    <tr><td><code>index.html</code></td><td>Skjelettet: knapper, brettet, teksten som viser hvem sin tur det er.</td></tr>
+                    <tr><td><code>style.css</code></td><td>Utseendet: det blå brettet, de runde røde og gule brikkene.</td></tr>
+                    <tr><td><code>spill.js</code></td><td>Hjernen: all logikken — gravitasjon, turbytte, vinnersjekk og KI.</td></tr>
+                </tbody>
+            </table>
+            <div class="tip notification-box">
+                Vi trenger <strong>ingen</strong> server, database eller installasjon. Du dobbeltklikker bare på <code>index.html</code>, så åpner spillet seg i nettleseren. Alt skjer på din egen maskin.
+            </div>
+
+            <h3>Hvilken rekkefølge bygger vi i?</h3>
+            <ol>
+                <li><strong>Modul 0:</strong> Oppsett og JavaScript-grunnlaget vi trenger (variabler og funksjoner).</li>
+                <li><strong>Modul 1:</strong> Brettet — datamodellen og tegningen.</li>
+                <li><strong>Modul 2:</strong> Slippe brikker og bytte tur.</li>
+                <li><strong>Modul 3:</strong> Vinnersjekken — etter denne har du et komplett spill for to.</li>
+                <li><strong>Modul 4:</strong> Gjør to-spiller-versjonen ordentlig fin (turvisning, poeng, marker vinneren).</li>
+                <li><strong>Modul 5:</strong> Bygg en KI så du kan spille alene. Den mest avanserte delen.</li>
+                <li><strong>Modul 6:</strong> Gjør spillet til ditt eget.</li>
+            </ol>
+            <div class="checkpoint notification-box">
+                Vi bygger «innenfra og ut»: først dataene (brettet i minnet), så tegningen, så reglene. Du får aldri to nye, vanskelige ting på en gang.
+            </div>
+
+            <div class="exercise">
+                <h3>Liten øvelse: les brettet</h3>
+                <p>Se på brettet under. Hvis det er <strong>rød</strong> sin tur og hun slipper en brikke i den <strong>tredje kolonnen fra venstre</strong> (vi teller 0, 1, 2 → kolonne 2), hvor lander brikken?</p>
+                <div class="c4-demo">
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle gul"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle rod"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                </div>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>Kolonne 2 har allerede to brikker (rød nederst, gul over). Den nye brikken legger seg <strong>oppå</strong> dem — på den tredje plassen nedenfra. Tyngdekraften stopper den så snart den treffer en brikke. Den «svever» aldri.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Finn et ekte «Fire på rad»-spill (fysisk eller på nett) og spill én runde mot noen. Legg merke til de fire måtene å vinne på.</li>
+                    <li>Tegn på et ark et tomt 7×6-brett.</li>
+                    <li>Tegn inn fire eksempler: fire på rad <em>vannrett</em>, <em>loddrett</em>, og begge <em>diagonale</em> retninger.</li>
+                    <li>Forklar høyt for deg selv: «en brikke faller alltid til den ___ ledige plassen i kolonnen».</li>
+                </ol>
+
+                <h3>Fasit (eksempel)</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>De fire måtene å få fire på rad:</p>
+                    <div class="code-example">Vannrett:     🟡 🟡 🟡 🟡
+
+Loddrett:     🔴
+              🔴
+              🔴
+              🔴
+
+Diagonal ↗:         🟡
+                 🟡
+              🟡
+           🟡
+
+Diagonal ↘:   🔴
+                 🔴
+                    🔴
+                       🔴</div>
+                    <p>Og setningen: «en brikke faller alltid til den <strong>nederste</strong> ledige plassen i kolonnen». Akkurat denne regelen koder vi i Modul 2 — vi kaller den <em>gravitasjon</em>.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan reglene for «Fire på rad».</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet at brettet er 7 kolonner bredt og 6 rader høyt.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kan nevne de fire måtene å få fire på rad på.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg vet hvilke tre filer spillet skal bestå av.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har planen klar. Nå setter vi opp filene.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul0_les1_konsept';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

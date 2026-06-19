@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Installere Flask med pip</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 4: Installere Flask med pip</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Bruke <code>pip</code> til å installere pakker</li>
+                    <li>Installere Flask og flask-cors i venv-et</li>
+                    <li>Lagre avhengighetene i <code>requirements.txt</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er pip?</h3>
+            <p><code>pip</code> er pakkeinstallereren for Python — på samme måte som «App Store» for telefonen. Den henter pakker fra <a href="https://pypi.org/" target="_blank">pypi.org</a> og legger dem inn i venv-et ditt.</p>
+
+            <div class="warning-box notification-box">
+                <strong>Aktiver venv-et først!</strong> Hvis du glemmer å aktivere, blir Flask installert globalt — og vi mister hele poenget med venv. Sjekk at du ser <code>(venv)</code> foran prompten før du kjører <code>pip install</code>.
+            </div>
+
+            <h3>Installer Flask</h3>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> pip install flask
+<span class="output">Collecting flask
+  Downloading flask-3.0.0-py3-none-any.whl
+...
+Successfully installed flask-3.0.0 ...</span></div>
+
+            <h3>Installer flask-cors</h3>
+            <p>Vi bruker den i Modul 2 — like greit å installere nå.</p>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> pip install flask-cors</div>
+
+            <h3>Sjekk hva som er installert</h3>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> pip list
+<span class="output">Package      Version
+------------ -------
+Flask        3.0.0
+Flask-Cors   4.0.0
+...</span></div>
+
+            <h3>Lagre avhengigheter i <code>requirements.txt</code></h3>
+            <p>For at andre (eller din egen maskin om et halvt år) skal kunne kjøre prosjektet, lagrer vi listen over pakker:</p>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> pip freeze &gt; requirements.txt</div>
+            <p>Åpne <code>requirements.txt</code> i VS Code — du ser pakkene med eksakte versjoner.</p>
+
+            <p>Senere kan en venn klone prosjektet ditt og kjøre:</p>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> pip install -r requirements.txt</div>
+            <p>Da får de samme pakkene som deg.</p>
+
+            <h3>Slik blir mappa di nå</h3>
+            <div class="code-example">skapet-server/
+├── venv/                  ← isolerte Python-pakker
+│   └── Scripts/
+│       └── Activate.ps1
+└── requirements.txt       ← liste over pakker</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Aktiver venv-et hvis det ikke allerede er aktivt.</li>
+                    <li>Installer Flask og flask-cors med <code>pip install</code>.</li>
+                    <li>Kjør <code>pip list</code>. Bekreft at både Flask og Flask-Cors er der.</li>
+                    <li>Lag <code>requirements.txt</code> med <code>pip freeze</code>.</li>
+                    <li>Åpne <code>requirements.txt</code> og se hva som står der.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="terminal"><span class="prompt">(venv) PS&gt;</span> pip install flask flask-cors
+<span class="output">Successfully installed Flask-3.0.0 Flask-Cors-4.0.0 ...</span>
+<span class="prompt">(venv) PS&gt;</span> pip list
+<span class="prompt">(venv) PS&gt;</span> pip freeze &gt; requirements.txt
+<span class="prompt">(venv) PS&gt;</span> Get-Content requirements.txt
+<span class="output">blinker==1.7.0
+click==8.1.7
+Flask==3.0.0
+Flask-Cors==4.0.0
+itsdangerous==2.1.2
+Jinja2==3.1.2
+MarkupSafe==2.1.3
+Werkzeug==3.0.1</span></div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet hva pip er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har installert Flask og flask-cors.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har sett listen med <code>pip list</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har laget <code>requirements.txt</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet hvordan en venn kan installere fra <code>requirements.txt</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført Modul 0!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul0_les4_pip';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

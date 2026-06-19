@@ -1,0 +1,664 @@
+{
+  "modules": [
+    {
+      "title": "Konsoll og utskrift",
+      "lessons": [
+        {
+          "id": "konsoll_01",
+          "t": "Konsoll 01 – Åpne konsollen!",
+          "f": "konsoll-01.html"
+        },
+        {
+          "id": "konsoll_02",
+          "t": "Konsoll 02 – ReferenceError!",
+          "f": "konsoll-02.html"
+        },
+        {
+          "id": "konsoll_03",
+          "t": "Konsoll 03 – Funksjonen finnes ikke!",
+          "f": "konsoll-03.html"
+        },
+        {
+          "id": "konsoll_04",
+          "t": "Konsoll 04 – Cannot set properties of null!",
+          "f": "konsoll-04.html"
+        },
+        {
+          "id": "konsoll_05",
+          "t": "Konsoll 05 – Variabelen er ikke klar!",
+          "f": "konsoll-05.html"
+        },
+        {
+          "id": "konsoll_06",
+          "t": "Konsoll 06 – Ikke en funksjon!",
+          "f": "konsoll-06.html"
+        },
+        {
+          "id": "konsoll_07",
+          "t": "Konsoll 07 – Variabelen er innestengt!",
+          "f": "konsoll-07.html"
+        },
+        {
+          "id": "konsoll_08",
+          "t": "Konsoll 08 – To feil i konsollen!",
+          "f": "konsoll-08.html"
+        },
+        {
+          "id": "konsoll_09",
+          "t": "Konsoll 09 – Ingen feil, men feil svar!",
+          "f": "konsoll-09.html"
+        },
+        {
+          "id": "konsoll_10",
+          "t": "Konsoll 10 – Ikke en tekstmetode!",
+          "f": "konsoll-10.html"
+        },
+        {
+          "id": "konsoll_boss",
+          "t": "Konsoll 11 – BOSS: Tre feil!",
+          "f": "konsoll-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "If-test og vilkår",
+      "lessons": [
+        {
+          "id": "if_01",
+          "t": "Vilkår 01 – Feil sammenligningsoperator!",
+          "f": "if-01.html"
+        },
+        {
+          "id": "if_02",
+          "t": "Vilkår 02 – if og else er byttet om!",
+          "f": "if-02.html"
+        },
+        {
+          "id": "if_03",
+          "t": "Vilkår 03 – && eller ||?",
+          "f": "if-03.html"
+        },
+        {
+          "id": "if_04",
+          "t": "Vilkår 04 – else mangler!",
+          "f": "if-04.html"
+        },
+        {
+          "id": "if_05",
+          "t": "Vilkår 05 – Tall vs. tekst!",
+          "f": "if-05.html"
+        },
+        {
+          "id": "if_06",
+          "t": "Vilkår 06 – Feil retning på sammenlikning!",
+          "f": "if-06.html"
+        },
+        {
+          "id": "if_07",
+          "t": "Vilkår 07 – else if i feil rekkefølge!",
+          "f": "if-07.html"
+        },
+        {
+          "id": "if_08",
+          "t": "Vilkår 08 – Feil variabel sjekkes!",
+          "f": "if-08.html"
+        },
+        {
+          "id": "if_09",
+          "t": "Vilkår 09 – Logikken er snudd!",
+          "f": "if-09.html"
+        },
+        {
+          "id": "if_10",
+          "t": "Vilkår 10 – Klammeparenteser mangler!",
+          "f": "if-10.html"
+        },
+        {
+          "id": "if_boss",
+          "t": "Vilkår 11 – BOSS: Tre feil!",
+          "f": "if-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Løkker",
+      "lessons": [
+        {
+          "id": "lokke_01",
+          "t": "Løkke 01 – Løkken starter feil!",
+          "f": "lokke-01.html"
+        },
+        {
+          "id": "lokke_02",
+          "t": "Løkke 02 – Løkken stopper for tidlig!",
+          "f": "lokke-02.html"
+        },
+        {
+          "id": "lokke_03",
+          "t": "Løkke 03 – Løkken hopper over tall!",
+          "f": "lokke-03.html"
+        },
+        {
+          "id": "lokke_04",
+          "t": "Løkke 04 – Bare ett element vises!",
+          "f": "lokke-04.html"
+        },
+        {
+          "id": "lokke_05",
+          "t": "Løkke 05 – Feil variabelnavn!",
+          "f": "lokke-05.html"
+        },
+        {
+          "id": "lokke_06",
+          "t": "Løkke 06 – Ikke alle vises!",
+          "f": "lokke-06.html"
+        },
+        {
+          "id": "lokke_07",
+          "t": "Løkke 07 – While-løkken teller ikke riktig!",
+          "f": "lokke-07.html"
+        },
+        {
+          "id": "lokke_08",
+          "t": "Løkke 08 – HTML-kode vises som tekst!",
+          "f": "lokke-08.html"
+        },
+        {
+          "id": "lokke_09",
+          "t": "Løkke 09 – Samme element gjentas!",
+          "f": "lokke-09.html"
+        },
+        {
+          "id": "lokke_10",
+          "t": "Løkke 10 – Resultatet vises på feil sted!",
+          "f": "lokke-10.html"
+        },
+        {
+          "id": "lokke_boss",
+          "t": "Løkke 11 – BOSS: Tre feil!",
+          "f": "lokke-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Funksjoner",
+      "lessons": [
+        {
+          "id": "funksjon_01",
+          "t": "Funksjoner 01 – Feil navn i kallet!",
+          "f": "funksjon-01.html"
+        },
+        {
+          "id": "funksjon_02",
+          "t": "Funksjoner 02 – Funksjonen er tom!",
+          "f": "funksjon-02.html"
+        },
+        {
+          "id": "funksjon_03",
+          "t": "Funksjoner 03 – Parameteren brukes ikke!",
+          "f": "funksjon-03.html"
+        },
+        {
+          "id": "funksjon_04",
+          "t": "Funksjoner 04 – return mangler!",
+          "f": "funksjon-04.html"
+        },
+        {
+          "id": "funksjon_05",
+          "t": "Funksjoner 05 – Returverdien brukes ikke!",
+          "f": "funksjon-05.html"
+        },
+        {
+          "id": "funksjon_06",
+          "t": "Funksjoner 06 – Funksjonen finnes ikke!",
+          "f": "funksjon-06.html"
+        },
+        {
+          "id": "funksjon_07",
+          "t": "Funksjoner 07 – Feil element oppdateres!",
+          "f": "funksjon-07.html"
+        },
+        {
+          "id": "funksjon_08",
+          "t": "Funksjoner 08 – Feil antall argumenter!",
+          "f": "funksjon-08.html"
+        },
+        {
+          "id": "funksjon_09",
+          "t": "Funksjoner 09 – Feil verdi sendes inn!",
+          "f": "funksjon-09.html"
+        },
+        {
+          "id": "funksjon_10",
+          "t": "Funksjoner 10 – Funksjonen er ikke koblet til!",
+          "f": "funksjon-10.html"
+        },
+        {
+          "id": "funksjon_boss",
+          "t": "Funksjoner 11 – BOSS: Tre feil!",
+          "f": "funksjon-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Arrays (lister)",
+      "lessons": [
+        {
+          "id": "array_01",
+          "t": "Arrays 01 – Feil parentes!",
+          "f": "array-01.html"
+        },
+        {
+          "id": "array_02",
+          "t": "Arrays 02 – length er stavet feil!",
+          "f": "array-02.html"
+        },
+        {
+          "id": "array_03",
+          "t": "Arrays 03 – Feil indeks!",
+          "f": "array-03.html"
+        },
+        {
+          "id": "array_04",
+          "t": "Arrays 04 – push er stavet feil!",
+          "f": "array-04.html"
+        },
+        {
+          "id": "array_05",
+          "t": "Arrays 05 – Bruker = i stedet for .push()!",
+          "f": "array-05.html"
+        },
+        {
+          "id": "array_06",
+          "t": "Arrays 06 – .pop() mangler!",
+          "f": "array-06.html"
+        },
+        {
+          "id": "array_07",
+          "t": "Arrays 07 – Feil array-navn i løkken!",
+          "f": "array-07.html"
+        },
+        {
+          "id": "array_08",
+          "t": "Arrays 08 – [i] mangler!",
+          "f": "array-08.html"
+        },
+        {
+          "id": "array_09",
+          "t": "Arrays 09 – Siste element!",
+          "f": "array-09.html"
+        },
+        {
+          "id": "array_10",
+          "t": "Arrays 10 – Push er i feil funksjon!",
+          "f": "array-10.html"
+        },
+        {
+          "id": "array_boss",
+          "t": "Arrays 11 – BOSS: Tre feil!",
+          "f": "array-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Objekter",
+      "lessons": [
+        {
+          "id": "objekt_01",
+          "t": "Objekter 01 – Feil parentes!",
+          "f": "objekt-01.html"
+        },
+        {
+          "id": "objekt_02",
+          "t": "Objekter 02 – Feil egenskapsnavn!",
+          "f": "objekt-02.html"
+        },
+        {
+          "id": "objekt_03",
+          "t": "Objekter 03 – Egenskapen mangler!",
+          "f": "objekt-03.html"
+        },
+        {
+          "id": "objekt_04",
+          "t": "Objekter 04 – Feil syntaks for ny egenskap!",
+          "f": "objekt-04.html"
+        },
+        {
+          "id": "objekt_05",
+          "t": "Objekter 05 – this er feil!",
+          "f": "objekt-05.html"
+        },
+        {
+          "id": "objekt_06",
+          "t": "Objekter 06 – Feil objekt leses!",
+          "f": "objekt-06.html"
+        },
+        {
+          "id": "objekt_07",
+          "t": "Objekter 07 – Egenskapen oppdateres ikke!",
+          "f": "objekt-07.html"
+        },
+        {
+          "id": "objekt_08",
+          "t": "Objekter 08 – Feil indeks i array av objekter!",
+          "f": "objekt-08.html"
+        },
+        {
+          "id": "objekt_09",
+          "t": "Objekter 09 – Feil egenskapsnavn i funksjon!",
+          "f": "objekt-09.html"
+        },
+        {
+          "id": "objekt_10",
+          "t": "Objekter 10 – Object.keys() mangler!",
+          "f": "objekt-10.html"
+        },
+        {
+          "id": "objekt_boss",
+          "t": "Objekter 11 – BOSS: Tre feil!",
+          "f": "objekt-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "DOM — endre siden",
+      "lessons": [
+        {
+          "id": "dom_01",
+          "t": "DOM 01 – innerHTML stavet feil!",
+          "f": "dom-01.html"
+        },
+        {
+          "id": "dom_02",
+          "t": "DOM 02 – Ugyldig fargeverdi!",
+          "f": "dom-02.html"
+        },
+        {
+          "id": "dom_03",
+          "t": "DOM 03 – classList.add mangler argument!",
+          "f": "dom-03.html"
+        },
+        {
+          "id": "dom_04",
+          "t": "DOM 04 – classList.remove fjerner feil klasse!",
+          "f": "dom-04.html"
+        },
+        {
+          "id": "dom_05",
+          "t": "DOM 05 – Feil display-verdi!",
+          "f": "dom-05.html"
+        },
+        {
+          "id": "dom_06",
+          "t": "DOM 06 – textContent på feil element!",
+          "f": "dom-06.html"
+        },
+        {
+          "id": "dom_07",
+          "t": "DOM 07 – setAttribute feil attributtnavn!",
+          "f": "dom-07.html"
+        },
+        {
+          "id": "dom_08",
+          "t": "DOM 08 – classList.toggle stavet feil!",
+          "f": "dom-08.html"
+        },
+        {
+          "id": "dom_09",
+          "t": "DOM 09 – Koden kjører for tidlig!",
+          "f": "dom-09.html"
+        },
+        {
+          "id": "dom_10",
+          "t": "DOM 10 – fontSize mangler enhet!",
+          "f": "dom-10.html"
+        },
+        {
+          "id": "dom_boss",
+          "t": "DOM 11 – BOSS: Tre feil!",
+          "f": "dom-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Hendelser",
+      "lessons": [
+        {
+          "id": "hendelse_01",
+          "t": "Hendelser 01 – Feil hendelsesnavn!",
+          "f": "hendelse-01.html"
+        },
+        {
+          "id": "hendelse_02",
+          "t": "Hendelser 02 – onmouseover mangler!",
+          "f": "hendelse-02.html"
+        },
+        {
+          "id": "hendelse_03",
+          "t": "Hendelser 03 – onmouseout kaller feil funksjon!",
+          "f": "hendelse-03.html"
+        },
+        {
+          "id": "hendelse_04",
+          "t": "Hendelser 04 – ondblclick mangler!",
+          "f": "hendelse-04.html"
+        },
+        {
+          "id": "hendelse_05",
+          "t": "Hendelser 05 – Knappen er deaktivert!",
+          "f": "hendelse-05.html"
+        },
+        {
+          "id": "hendelse_06",
+          "t": "Hendelser 06 – Feil tast sjekkes!",
+          "f": "hendelse-06.html"
+        },
+        {
+          "id": "hendelse_07",
+          "t": "Hendelser 07 – addEventListener feil navn!",
+          "f": "hendelse-07.html"
+        },
+        {
+          "id": "hendelse_08",
+          "t": "Hendelser 08 – En hendelse mangler!",
+          "f": "hendelse-08.html"
+        },
+        {
+          "id": "hendelse_09",
+          "t": "Hendelser 09 – Hendelsen er på feil element!",
+          "f": "hendelse-09.html"
+        },
+        {
+          "id": "hendelse_10",
+          "t": "Hendelser 10 – onchange mangler!",
+          "f": "hendelse-10.html"
+        },
+        {
+          "id": "hendelse_boss",
+          "t": "Hendelser 11 – BOSS: Tre feil!",
+          "f": "hendelse-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Skjemaer",
+      "lessons": [
+        {
+          "id": "skjema_01",
+          "t": "Skjemaer 01 – .value mangler!",
+          "f": "skjema-01.html"
+        },
+        {
+          "id": "skjema_02",
+          "t": "Skjemaer 02 – Feil ID i .value!",
+          "f": "skjema-02.html"
+        },
+        {
+          "id": "skjema_03",
+          "t": "Skjemaer 03 – Tall leses som tekst!",
+          "f": "skjema-03.html"
+        },
+        {
+          "id": "skjema_04",
+          "t": "Skjemaer 04 – Tom input sjekkes ikke!",
+          "f": "skjema-04.html"
+        },
+        {
+          "id": "skjema_05",
+          "t": "Skjemaer 05 – Feil input-type!",
+          "f": "skjema-05.html"
+        },
+        {
+          "id": "skjema_06",
+          "t": "Skjemaer 06 – Feil ID på nedtrekksliste!",
+          "f": "skjema-06.html"
+        },
+        {
+          "id": "skjema_07",
+          "t": "Skjemaer 07 – .checked mangler!",
+          "f": "skjema-07.html"
+        },
+        {
+          "id": "skjema_08",
+          "t": "Skjemaer 08 – placeholder vs value!",
+          "f": "skjema-08.html"
+        },
+        {
+          "id": "skjema_09",
+          "t": "Skjemaer 09 – Feil ID kobler feil felt!",
+          "f": "skjema-09.html"
+        },
+        {
+          "id": "skjema_10",
+          "t": "Skjemaer 10 – Feltet tømmes ikke!",
+          "f": "skjema-10.html"
+        },
+        {
+          "id": "skjema_boss",
+          "t": "Skjemaer 11 – BOSS: Tre feil!",
+          "f": "skjema-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Timer og tid",
+      "lessons": [
+        {
+          "id": "timer_01",
+          "t": "Timere 01 – Funksjonen kalles med en gang!",
+          "f": "timer-01.html"
+        },
+        {
+          "id": "timer_02",
+          "t": "Timere 02 – Feil tidsenhet!",
+          "f": "timer-02.html"
+        },
+        {
+          "id": "timer_03",
+          "t": "Timere 03 – clearTimeout feil variabel!",
+          "f": "timer-03.html"
+        },
+        {
+          "id": "timer_04",
+          "t": "Timere 04 – setInterval kaller funksjonen med en gang!",
+          "f": "timer-04.html"
+        },
+        {
+          "id": "timer_05",
+          "t": "Timere 05 – clearInterval mangler!",
+          "f": "timer-05.html"
+        },
+        {
+          "id": "timer_06",
+          "t": "Timere 06 – Interval-IDen lagres ikke!",
+          "f": "timer-06.html"
+        },
+        {
+          "id": "timer_07",
+          "t": "Timere 07 – Feil ID i clearInterval!",
+          "f": "timer-07.html"
+        },
+        {
+          "id": "timer_08",
+          "t": "Timere 08 – Alle timere kjører samtidig!",
+          "f": "timer-08.html"
+        },
+        {
+          "id": "timer_09",
+          "t": "Timere 09 – Negativ forsinkelse!",
+          "f": "timer-09.html"
+        },
+        {
+          "id": "timer_10",
+          "t": "Timere 10 – Telleren oppdateres ikke!",
+          "f": "timer-10.html"
+        },
+        {
+          "id": "timer_boss",
+          "t": "Timere 11 – BOSS: Tre feil!",
+          "f": "timer-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "CSS og variabler",
+      "lessons": [
+        {
+          "id": "css_01",
+          "t": "Oppgave 1 – Fiks knappen!",
+          "f": "css-01.html"
+        },
+        {
+          "id": "css_02",
+          "t": "Oppgave 2 – Teksten er for liten!",
+          "f": "css-02.html"
+        },
+        {
+          "id": "css_03",
+          "t": "Oppgave 3 – Stilen virker ikke!",
+          "f": "css-03.html"
+        },
+        {
+          "id": "css_04",
+          "t": "Oppgave 4 – Meldingen vises ikke!",
+          "f": "css-04.html"
+        },
+        {
+          "id": "css_05",
+          "t": "Oppgave 5 – Variabelen er tom!",
+          "f": "css-05.html"
+        },
+        {
+          "id": "css_06",
+          "t": "Oppgave 6 – Knappen gjør ingenting!",
+          "f": "css-06.html"
+        },
+        {
+          "id": "css_07",
+          "t": "Oppgave 7 – Kortet er usynlig!",
+          "f": "css-07.html"
+        },
+        {
+          "id": "css_08",
+          "t": "Oppgave 8 – Variabelen er ikke klar!",
+          "f": "css-08.html"
+        },
+        {
+          "id": "css_09",
+          "t": "Oppgave 9 – Feil CSS-egenskap!",
+          "f": "css-09.html"
+        },
+        {
+          "id": "css_10",
+          "t": "Oppgave 10 – Funksjonsnavnet er feil!",
+          "f": "css-10.html"
+        },
+        {
+          "id": "css_boss",
+          "t": "Oppgave 11 – BOSS: Tre feil!",
+          "f": "css-boss.html"
+        }
+      ]
+    }
+  ]
+}

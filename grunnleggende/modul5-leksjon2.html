@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5 · Leksjon 2: Ordboken — alle ordene samlet</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>📖 Ordboken — alle ordene samlet</h1>
+
+            <div class="learning-goals">
+                <h2>Hva er dette?</h2>
+                <p>Gratulerer — du er på siste leksjon! Dette er <strong>ordboken</strong> din: alle begrepene
+                fra kurset samlet på ett sted, gruppert etter tema og med engelsk oversettelse.
+                Bruk den som oppslagsverk når du skal snakke om eller lære programmering videre.</p>
+                <ul>
+                    <li>Slå opp et ord du har glemt</li>
+                    <li>Bruk søkefeltet for å finne et begrep raskt</li>
+                    <li>Test deg selv: klarer du å forklare hvert ord før du leser forklaringen?</li>
+                </ul>
+            </div>
+
+            <div class="glossary-controls">
+                <input type="text" id="glossarySearch" placeholder="🔎 Søk etter et ord … (f.eks. variabel, løkke, bug)">
+            </div>
+            <p id="glossaryEmpty" class="glossary-empty" style="display:none;">Fant ingen ord som passer søket.</p>
+
+            <div id="glossary">
+
+                <div class="glossary-group">
+                    <h2>1 · Grunnbegreper</h2>
+                    <div class="term"><h4>Program <span class="en">(program)</span></h4><p>En samling instruksjoner som forteller datamaskinen hva den skal gjøre.</p></div>
+                    <div class="term"><h4>Å programmere <span class="en">(to program / to code)</span></h4><p>Å skrive instruksjonene som utgjør et program.</p></div>
+                    <div class="term"><h4>Instruksjon <span class="en">(instruction / statement)</span></h4><p>Én enkelt beskjed til datamaskinen om å gjøre én ting.</p></div>
+                    <div class="term"><h4>Maskinvare <span class="en">(hardware)</span></h4><p>De fysiske delene av datamaskinen: prosessor, minne, skjerm, tastatur.</p></div>
+                    <div class="term"><h4>Programvare <span class="en">(software)</span></h4><p>Programmene som kjører på maskinvaren — det usynlige som styrer maskinen.</p></div>
+                    <div class="term"><h4>Kode / kildekode <span class="en">(source code)</span></h4><p>Teksten programmereren skriver — selve instruksjonene i et program.</p></div>
+                    <div class="term"><h4>Programmeringsspråk <span class="en">(programming language)</span></h4><p>Et språk med faste ord og regler som brukes til å skrive kode, f.eks. Python eller JavaScript.</p></div>
+                    <div class="term"><h4>Syntaks <span class="en">(syntax)</span></h4><p>Reglene for hvordan kode må skrives for at maskinen skal forstå den — kodens grammatikk.</p></div>
+                    <div class="term"><h4>Høynivåspråk <span class="en">(high-level language)</span></h4><p>Et språk som ligner menneskespråk og er lett for oss å lese.</p></div>
+                    <div class="term"><h4>Lavnivåspråk <span class="en">(low-level language)</span></h4><p>Et språk som ligger nært det maskinen gjør, og er vanskelig for mennesker å lese.</p></div>
+                    <div class="term"><h4>Algoritme <span class="en">(algorithm)</span></h4><p>En presis, steg-for-steg-oppskrift som løser et problem.</p></div>
+                    <div class="term"><h4>Pseudokode <span class="en">(pseudocode)</span></h4><p>Stegene i en algoritme skrevet i vanlig språk, som en kladd før ekte kode.</p></div>
+                    <div class="term"><h4>Flytskjema <span class="en">(flowchart)</span></h4><p>En tegning av en algoritme med bokser og piler som viser rekkefølgen.</p></div>
+                </div>
+
+                <div class="glossary-group">
+                    <h2>2 · Data og variabler</h2>
+                    <div class="term"><h4>Variabel <span class="en">(variable)</span></h4><p>En navngitt plass i minnet som holder på en verdi du kan bruke og endre.</p></div>
+                    <div class="term"><h4>Verdi <span class="en">(value)</span></h4><p>Selve dataene en variabel inneholder, f.eks. tallet 14 eller teksten "Kari".</p></div>
+                    <div class="term"><h4>Tilordning <span class="en">(assignment)</span></h4><p>Å gi en variabel en verdi, ofte skrevet med =.</p></div>
+                    <div class="term"><h4>Identifikator / navn <span class="en">(identifier)</span></h4><p>Navnet vi gir en variabel (eller annen ting i koden).</p></div>
+                    <div class="term"><h4>Datatype <span class="en">(data type)</span></h4><p>Hvilken slags verdi noe er — f.eks. tall, tekst eller sann/usann.</p></div>
+                    <div class="term"><h4>Heltall <span class="en">(integer)</span></h4><p>Et tall uten desimaler, som 3 eller -7.</p></div>
+                    <div class="term"><h4>Flyttall / desimaltall <span class="en">(float)</span></h4><p>Et tall med desimaler, som 3,14.</p></div>
+                    <div class="term"><h4>Streng / tekst <span class="en">(string)</span></h4><p>Tekst, f.eks. "Hei" — ofte skrevet inni anførselstegn.</p></div>
+                    <div class="term"><h4>Boolsk verdi <span class="en">(boolean)</span></h4><p>En verdi som bare kan være sann eller usann (true/false).</p></div>
+                    <div class="term"><h4>Null / ingenting <span class="en">(null / None)</span></h4><p>En spesiell verdi som betyr «ingen verdi».</p></div>
+                    <div class="term"><h4>Operator <span class="en">(operator)</span></h4><p>Et symbol som utfører en operasjon på verdier, som + eller >.</p></div>
+                    <div class="term"><h4>Uttrykk <span class="en">(expression)</span></h4><p>En kombinasjon av verdier og operatorer som regnes ut til én verdi.</p></div>
+                    <div class="term"><h4>Aritmetisk operator <span class="en">(arithmetic operator)</span></h4><p>Regneoperatorer som + − * /.</p></div>
+                    <div class="term"><h4>Sammenligningsoperator <span class="en">(comparison operator)</span></h4><p>Operatorer som sammenligner og gir sann/usann, som >, < og ==.</p></div>
+                    <div class="term"><h4>Logisk operator <span class="en">(logical operator)</span></h4><p>«og», «eller», «ikke» — kombinerer sanne/usanne verdier.</p></div>
+                    <div class="term"><h4>Input <span class="en">(input)</span></h4><p>Data som går inn i programmet, f.eks. det brukeren skriver.</p></div>
+                    <div class="term"><h4>Output <span class="en">(output)</span></h4><p>Data programmet gir ut, f.eks. tekst på skjermen.</p></div>
+                    <div class="term"><h4>Ledetekst <span class="en">(prompt)</span></h4><p>Teksten som ber brukeren om å skrive inn noe.</p></div>
+                </div>
+
+                <div class="glossary-group">
+                    <h2>3 · Styre programflyten</h2>
+                    <div class="term"><h4>Betingelse <span class="en">(condition)</span></h4><p>Et spørsmål som er enten sant eller usant, og som styrer hva programmet gjør.</p></div>
+                    <div class="term"><h4>if / hvis <span class="en">(if)</span></h4><p>Kjør kode bare hvis en betingelse er sann.</p></div>
+                    <div class="term"><h4>else / ellers <span class="en">(else)</span></h4><p>Kjør annen kode hvis betingelsen var usann.</p></div>
+                    <div class="term"><h4>Forgrening <span class="en">(branching)</span></h4><p>At programmet velger mellom ulike veier ut fra betingelser.</p></div>
+                    <div class="term"><h4>Løkke <span class="en">(loop)</span></h4><p>En struktur som gjentar kode flere ganger.</p></div>
+                    <div class="term"><h4>Iterasjon <span class="en">(iteration)</span></h4><p>Én gjennomkjøring av løkka.</p></div>
+                    <div class="term"><h4>Tellevariabel <span class="en">(counter)</span></h4><p>En variabel som holder styr på hvor mange ganger løkka har kjørt.</p></div>
+                    <div class="term"><h4>Uendelig løkke <span class="en">(infinite loop)</span></h4><p>En løkke som aldri stopper — som regel en feil.</p></div>
+                    <div class="term"><h4>Funksjon <span class="en">(function)</span></h4><p>En navngitt kodeblokk som gjør en oppgave og kan brukes om igjen.</p></div>
+                    <div class="term"><h4>Kall <span class="en">(function call)</span></h4><p>Å be en funksjon om å kjøre.</p></div>
+                    <div class="term"><h4>Parameter <span class="en">(parameter)</span></h4><p>En navngitt plassholder for data en funksjon tar imot.</p></div>
+                    <div class="term"><h4>Argument <span class="en">(argument)</span></h4><p>Den konkrete verdien du sender inn når du kaller funksjonen.</p></div>
+                    <div class="term"><h4>Returverdi <span class="en">(return value)</span></h4><p>Verdien en funksjon gir tilbake når den er ferdig.</p></div>
+                </div>
+
+                <div class="glossary-group">
+                    <h2>4 · Strukturere data</h2>
+                    <div class="term"><h4>Liste / array <span class="en">(list / array)</span></h4><p>En ordnet samling av flere verdier samlet i én variabel.</p></div>
+                    <div class="term"><h4>Element <span class="en">(element / item)</span></h4><p>En enkelt verdi inni en liste.</p></div>
+                    <div class="term"><h4>Indeks <span class="en">(index)</span></h4><p>Posisjonsnummeret til et element. Teller ofte fra 0.</p></div>
+                    <div class="term"><h4>Samling <span class="en">(collection)</span></h4><p>Fellesbetegnelse på strukturer som holder på flere verdier.</p></div>
+                    <div class="term"><h4>Nøkkel-verdi-par <span class="en">(key-value pair)</span></h4><p>Et navn (nøkkel) som peker til en verdi.</p></div>
+                    <div class="term"><h4>Nøkkel <span class="en">(key)</span></h4><p>Navnet som brukes for å finne en verdi i et objekt.</p></div>
+                    <div class="term"><h4>Objekt / ordbok <span class="en">(object / dictionary)</span></h4><p>En samling av nøkkel-verdi-par.</p></div>
+                    <div class="term"><h4>Egenskap <span class="en">(property)</span></h4><p>En navngitt verdi som hører til et objekt.</p></div>
+                </div>
+
+                <div class="glossary-group">
+                    <h2>5 · Hvordan kode blir til handling</h2>
+                    <div class="term"><h4>Bug <span class="en">(bug)</span></h4><p>En feil i koden som gjør at programmet ikke virker som det skal.</p></div>
+                    <div class="term"><h4>Feilsøking <span class="en">(debugging)</span></h4><p>Arbeidet med å finne og rette feil i koden.</p></div>
+                    <div class="term"><h4>Syntaksfeil <span class="en">(syntax error)</span></h4><p>En feil i «grammatikken» som gjør at koden ikke kan kjøre.</p></div>
+                    <div class="term"><h4>Logisk feil <span class="en">(logic error)</span></h4><p>Koden kjører, men gir feil resultat.</p></div>
+                    <div class="term"><h4>Unntak <span class="en">(exception)</span></h4><p>En feil som oppstår mens programmet kjører og kan stoppe det.</p></div>
+                    <div class="term"><h4>Feilmelding <span class="en">(error message)</span></h4><p>Teksten datamaskinen gir for å forklare hva som gikk galt.</p></div>
+                    <div class="term"><h4>Maskinkode <span class="en">(machine code)</span></h4><p>Det laveste språket — tallene maskinen faktisk forstår.</p></div>
+                    <div class="term"><h4>Kompilator <span class="en">(compiler)</span></h4><p>Et program som oversetter hele koden til maskinkode på forhånd.</p></div>
+                    <div class="term"><h4>Tolk <span class="en">(interpreter)</span></h4><p>Et program som oversetter og kjører koden linje for linje.</p></div>
+                    <div class="term"><h4>Å kjøre <span class="en">(to run / execute)</span></h4><p>Å få datamaskinen til å utføre programmet.</p></div>
+                    <div class="term"><h4>Kjøretid <span class="en">(runtime)</span></h4><p>Tiden mens programmet kjører.</p></div>
+                </div>
+
+                <div class="glossary-group">
+                    <h2>6 · Tenke som en programmerer</h2>
+                    <div class="term"><h4>Dekomponering <span class="en">(decomposition)</span></h4><p>Å dele et stort problem opp i mindre, håndterbare deler.</p></div>
+                    <div class="term"><h4>Abstraksjon <span class="en">(abstraction)</span></h4><p>Å skjule detaljer og bare forholde seg til det som er viktig.</p></div>
+                    <div class="term"><h4>Mønster <span class="en">(pattern)</span></h4><p>En velkjent løsning som kan brukes om igjen på liknende problemer.</p></div>
+                    <div class="term"><h4>Editor / IDE <span class="en">(editor / IDE)</span></h4><p>Programmet du skriver kode i.</p></div>
+                    <div class="term"><h4>Terminal <span class="en">(terminal)</span></h4><p>Et tekstvindu der du gir kommandoer til datamaskinen.</p></div>
+                    <div class="term"><h4>Versjonskontroll <span class="en">(version control)</span></h4><p>Et system som tar vare på historikken av endringer i koden, f.eks. Git.</p></div>
+                </div>
+
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste — fullfør kurset</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har en ordbok jeg kan slå opp i når jeg snakker om programmering</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan forklare med egne ord hva en variabel, en løkke og en funksjon er</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet forskjellen på en syntaksfeil og en logisk feil</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg føler meg klar til å begynne på et ekte programmeringskurs</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Gratulerer! Du har fullført Grunnleggende programmering og har nå ordene du trenger for å snakke om kode. Lykke til videre!</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>
+        // Enkelt søk: skjul ord (og tomme grupper) som ikke passer søket.
+        (function () {
+            var input = document.getElementById('glossarySearch');
+            var terms = Array.prototype.slice.call(document.querySelectorAll('.term'));
+            var groups = Array.prototype.slice.call(document.querySelectorAll('.glossary-group'));
+            var empty = document.getElementById('glossaryEmpty');
+            input.addEventListener('input', function () {
+                var q = input.value.trim().toLowerCase();
+                var anyVisible = false;
+                terms.forEach(function (t) {
+                    var match = t.textContent.toLowerCase().indexOf(q) !== -1;
+                    t.classList.toggle('hidden', !match);
+                    if (match) anyVisible = true;
+                });
+                groups.forEach(function (g) {
+                    var visible = g.querySelectorAll('.term:not(.hidden)').length > 0;
+                    g.style.display = visible ? '' : 'none';
+                });
+                empty.style.display = anyVisible ? 'none' : 'block';
+            });
+        })();
+    </script>
+    <script>window.LESSON_ID = 'modul5_les2_ordbok';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Pipelinen — alt er objekter</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 1: Alt er objekter (pipelinen)</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hva pipelinen <code>|</code> gjør</li>
+                    <li>Forstå at PowerShell sender <strong>objekter</strong>, ikke tekst, mellom kommandoer</li>
+                    <li>Bruke <code>Get-Member</code> for å se hva slags objekt du har</li>
+                    <li>Forstå hvorfor dette gjør PowerShell mye kraftigere enn CMD</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er pipelinen?</h3>
+            <p>Pipelinen er tegnet <code>|</code> (ikke å forveksle med store i eller liten L). Den betyr: <em>«ta resultatet av kommandoen til venstre og send det inn i kommandoen til høyre»</em>.</p>
+            <div class="code-example">Get-ChildItem | Sort-Object Name</div>
+            <p>Kjøres slik: «hent filer» → send dem til «sortér etter navn» → vis resultatet.</p>
+
+            <h3>Forskjellen fra CMD og Linux</h3>
+            <p>I CMD/bash er pipen tekstbasert. PowerShell er <strong>objektbasert</strong>. Hver fil i listen ovenfor er ikke bare et navn, men et fullt objekt med egenskaper:</p>
+            <ul>
+                <li><code>Name</code> — navnet</li>
+                <li><code>Length</code> — størrelsen i byte</li>
+                <li><code>LastWriteTime</code> — sist endret</li>
+                <li><code>Extension</code> — filtypen</li>
+                <li>... og mange flere</li>
+            </ul>
+            <p>Det betyr du kan sortere, filtrere og regne på <em>egenskapene</em> direkte uten å parse tekst.</p>
+
+            <h3>Get-Member: hva slags objekt har jeg?</h3>
+            <p>Dette er en hemmelighet mange aldri lærer. Når du har et utdata du ikke skjønner — pip det inn i <code>Get-Member</code> (alias <code>gm</code>):</p>
+            <div class="code-example">Get-ChildItem | Get-Member</div>
+            <p>Du får en liste over <em>alle</em> egenskaper og metoder objektet har. Det er som å få bruksanvisningen.</p>
+
+            <h3>Bruk en egenskap direkte</h3>
+            <p>Etter å ha sett egenskapene i <code>Get-Member</code>, kan du bruke dem:</p>
+            <div class="code-example"># Bare filnavn
+(Get-ChildItem).Name
+
+# Total størrelse av alle filer (Modul 4 gir mer kontekst)
+(Get-ChildItem -File | Measure-Object Length -Sum).Sum</div>
+
+            <h3>Et lengre eksempel</h3>
+            <div class="code-example"># Top 5 største filer i Documents
+Get-ChildItem ~\Documents -Recurse -File |
+    Sort-Object Length -Descending |
+    Select-Object -First 5 Name, Length</div>
+            <p>Tre kommandoer satt sammen i én linje. Dette er PowerShells egentlige superkraft. Du lærer hver del separat de neste leksjonene.</p>
+
+            <div class="tip notification-box">
+                Når en linje blir for lang, kan du linje­dele etter <code>|</code> og fortsette på neste linje. PowerShell skjønner at det henger sammen.
+            </div>
+
+            <h3>Hvorfor er dette nyttig?</h3>
+            <table class="demo-table">
+                <thead><tr><th>Spørsmål</th><th>Pipeline-svar</th></tr></thead>
+                <tbody>
+                    <tr><td>Hvilke filer er over 1 MB?</td><td><code>ls | ? Length -gt 1MB</code></td></tr>
+                    <tr><td>Hvilke prosesser bruker mest minne?</td><td><code>Get-Process | sort WS -desc | select -first 5</code></td></tr>
+                    <tr><td>Hvor mange .txt-filer er det?</td><td><code>(ls *.txt).Count</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Utforsk objekter</h3>
+                <ol>
+                    <li>Pip <code>Get-Date</code> inn i <code>Get-Member</code>. Hvilke egenskaper har et datoobjekt?</li>
+                    <li>Pip <code>Get-ChildItem</code> inn i <code>Get-Member</code>. Finn en egenskap du ikke kjente fra før.</li>
+                    <li>Hent ut <em>bare</em> navnet på filer i nåværende mappe ved å bruke <code>(ls).Name</code>.</li>
+                    <li>Finn alle filer i <code>C:\Windows</code> som er endret etter 1. januar 2024 (gjør så godt du kan med det du vet — se evt. fasit).</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS&gt;</span> Get-Date | Get-Member
+<span class="ps-output"># Du ser DayOfWeek, AddDays, Year, Month, ToString, ...</span>
+<span class="ps-prompt">PS&gt;</span> Get-ChildItem | Get-Member
+<span class="ps-output"># f.eks. CreationTime, Attributes, FullName, ...</span>
+<span class="ps-prompt">PS&gt;</span> (ls).Name
+<span class="ps-prompt">PS&gt;</span> ls C:\Windows -File | Where-Object LastWriteTime -gt (Get-Date "2024-01-01")
+<span class="ps-comment"># Where-Object lærer du for ekte i neste leksjon — men du har sett det nå.</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Hva slags objekt får du av <code>Get-Process</code>? Pip det til <code>Get-Member</code> og finn fem egenskaper.</li>
+                    <li>Det finnes også en pipeline der den ene siden er <em>tekst</em>. Prøv: <code>"hei verden" | Get-Member</code>. Hva slags type er det?</li>
+                    <li>Bruk <code>Format-Table -AutoSize</code> på slutten av en pipeline for å få penere kolonner.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet hva tegnet <code>|</code> gjør i PowerShell.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan forklare med egne ord hvorfor PowerShell-pipen er forskjellig fra CMD.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>Get-Member</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har hentet ut én bestemt egenskap (f.eks. <code>.Name</code>).</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har skrevet en pipeline med minst to <code>|</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul3_les1_pipeline';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

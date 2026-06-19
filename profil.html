@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Min profil — Benjamins kodeskole</title>
+    <style>
+        :root { --ink:#0f1428; --ink-soft:#3a4366; --muted:#6b7390; --line:#e4e8f2; --bg:#f4f6fc; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+        a { color: inherit; text-decoration: none; }
+
+        .top {
+            padding: 70px 24px 96px; color:#fff;
+            background: radial-gradient(900px 400px at 80% -10%, rgba(56,189,248,.4), transparent 55%),
+                        linear-gradient(135deg,#1b1140,#2a1b6e 60%,#14123a);
+        }
+        .top .wrap { max-width: 1000px; margin: 0 auto; }
+        .back { font-size:.9rem; opacity:.85; display:inline-block; margin-bottom:18px; }
+        .back:hover { opacity: 1; }
+        .top h1 { font-size: clamp(1.9rem,5vw,2.8rem); font-weight:800; letter-spacing:-.5px; }
+        .top p { opacity:.9; margin-top: 6px; }
+        .top-actions { margin-top: 22px; display:flex; gap:12px; flex-wrap:wrap; }
+        .btn { padding:11px 20px; border-radius:11px; font-weight:700; font-size:.95rem; cursor:pointer; border:none; transition:transform .15s ease; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-light { background:#fff; color:#2a1b6e; }
+        .btn-ghost { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); }
+
+        .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+        .panel { margin-top:-64px; }
+        .ov {
+            background:#fff; border-radius:18px; padding:26px 30px; box-shadow:0 22px 56px rgba(20,18,58,.16);
+            display:flex; align-items:center; gap:28px; flex-wrap:wrap; justify-content:space-between;
+        }
+        .ov .num { font-size:2.6rem; font-weight:800; line-height:1; }
+        .ov .num small { display:block; font-size:.8rem; color:var(--muted); font-weight:600; margin-top:6px; }
+        .ov .bar-wrap { flex:1; min-width:240px; }
+        .bar-track { height:14px; border-radius:999px; background:var(--line); overflow:hidden; }
+        .bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#7c3aed,#d946ef); width:0; transition:width .6s ease; }
+
+        .courses { padding: 44px 0 30px; display:flex; flex-direction:column; gap:18px; }
+        .c {
+            background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+            box-shadow:0 6px 18px rgba(20,18,58,.06);
+        }
+        .c-head { display:flex; align-items:center; gap:16px; padding:18px 22px; cursor:pointer; }
+        .c-icon { font-size:1.9rem; width:52px; height:52px; border-radius:13px; display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0; }
+        .c-info { flex:1; min-width:0; }
+        .c-info h3 { font-size:1.15rem; font-weight:800; }
+        .c-info .sub { font-size:.85rem; color:var(--muted); }
+        .c-prog { text-align:right; min-width:130px; }
+        .c-prog .pct { font-weight:800; font-size:1.1rem; }
+        .c-mini { height:8px; border-radius:999px; background:var(--line); overflow:hidden; margin-top:6px; }
+        .c-mini > div { height:100%; border-radius:999px; width:0; transition:width .5s ease; }
+        .c-detail { display:none; padding: 4px 22px 20px; border-top:1px solid var(--line); }
+        .c.open .c-detail { display:block; }
+        .mod { padding: 14px 0 4px; }
+        .mod h4 { font-size:.95rem; color:var(--ink-soft); margin-bottom:8px; }
+        .les { display:flex; align-items:center; gap:10px; padding:6px 10px; border-radius:9px; font-size:.92rem; }
+        .les:hover { background:var(--bg); }
+        .les .mark { width:20px; height:20px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:.7rem; color:#fff; background:var(--line); }
+        .les.done .mark { background:#22b573; }
+        .les.done .t { color:var(--muted); }
+        .chev { color:var(--muted); transition:transform .2s ease; margin-left: 8px; }
+        .c.open .chev { transform: rotate(180deg); }
+
+        footer { text-align:center; padding:36px 24px 56px; color:var(--muted); font-size:.9rem; }
+    </style>
+</head>
+<body>
+    <div class="top">
+        <div class="wrap">
+            <a class="back" href="index.html">← Tilbake til kursoversikten</a>
+            <h1 id="hi">Min profil</h1>
+            <p id="sub">Her ser du fremgangen din i alle kursene.</p>
+            <div class="top-actions" id="actions"></div>
+        </div>
+    </div>
+
+    <div class="wrap panel">
+        <div class="ov">
+            <div>
+                <div class="num"><span id="ovPct">0%</span><small>total fremgang</small></div>
+            </div>
+            <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" id="ovBar"></div></div></div>
+            <div>
+                <div class="num"><span id="ovCount">0</span><small>fullførte leksjoner</small></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="wrap">
+        <div class="courses" id="courses"></div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script src="shared/config.js"></script>
+    <script src="shared/courses.js"></script>
+    <script src="shared/suite.js"></script>
+    <script>
+        function progressOf(c) {
+            var store = window.SUITE.getStore()[c.id] || {};
+            var done = 0;
+            c.modules.forEach(function (m) { m.lessons.forEach(function (l) { if (store[l.id]) done++; }); });
+            return { done: done, total: c.lessonCount, pct: c.lessonCount ? Math.round(done / c.lessonCount * 100) : 0, store: store };
+        }
+
+        function courseBlock(c) {
+            var p = progressOf(c);
+            var mods = c.modules.map(function (m, mi) {
+                var lessons = m.lessons.map(function (l) {
+                    var done = !!p.store[l.id];
+                    return '<a class="les ' + (done ? 'done' : '') + '" href="' + c.folder + '/' + l.f + '">' +
+                           '<span class="mark">' + (done ? '✓' : '') + '</span>' +
+                           '<span class="t">' + l.t + '</span></a>';
+                }).join('');
+                return '<div class="mod"><h4>Modul ' + mi + ' · ' + m.title + '</h4>' + lessons + '</div>';
+            }).join('');
+
+            return '<div class="c" id="c-' + c.id + '">' +
+                '<div class="c-head" onclick="document.getElementById(\'c-' + c.id + '\').classList.toggle(\'open\')">' +
+                    '<div class="c-icon" style="background:linear-gradient(135deg,' + c.primary + ',' + c.secondary + ');">' + c.icon + '</div>' +
+                    '<div class="c-info"><h3>' + c.name + '</h3><div class="sub">' + c.level + ' · ' + p.done + ' av ' + p.total + ' leksjoner</div></div>' +
+                    '<div class="c-prog"><div class="pct" style="color:' + c.primary + ';">' + p.pct + '%</div>' +
+                        '<div class="c-mini"><div style="width:' + p.pct + '%;background:linear-gradient(90deg,' + c.primary + ',' + c.accent + ');"></div></div></div>' +
+                    '<span class="chev">▾</span>' +
+                '</div>' +
+                '<div class="c-detail">' + mods + '</div>' +
+            '</div>';
+        }
+
+        function render() {
+            var name = window.SUITE.currentUser();
+            document.getElementById('hi').textContent = name ? ('Hei, ' + name + '! 👋') : 'Min profil';
+            document.getElementById('sub').textContent = name
+                ? 'Fremgangen din lagres automatisk' + (window.SUITE.config.enableCloudSync ? ' i skyen.' : '.')
+                : 'Du er ikke innlogget — fremgangen lagres kun i denne nettleseren.';
+
+            var actions = document.getElementById('actions');
+            actions.innerHTML = name
+                ? '<button class="btn btn-ghost" id="btnLogout">Logg ut</button>'
+                : '<button class="btn btn-light" id="btnLogin">👤 Logg inn / lag bruker</button>';
+            if (name) {
+                document.getElementById('btnLogout').addEventListener('click', function () {
+                    window.SUITE.logout();
+                });
+            } else {
+                document.getElementById('btnLogin').addEventListener('click', function () { window.SUITE.openLogin(); });
+            }
+
+            document.getElementById('courses').innerHTML = window.SUITE_COURSES.map(courseBlock).join('');
+
+            var done = 0, all = 0;
+            window.SUITE_COURSES.forEach(function (c) { var p = progressOf(c); done += p.done; all += p.total; });
+            var pct = all ? Math.round(done / all * 100) : 0;
+            document.getElementById('ovPct').textContent = pct + '%';
+            document.getElementById('ovBar').style.width = pct + '%';
+            document.getElementById('ovCount').textContent = done;
+        }
+
+        window.suiteRefresh = render;
+        window.addEventListener('load', render);
+        window.addEventListener('suite:progress', render);
+    </script>
+</body>
+</html>

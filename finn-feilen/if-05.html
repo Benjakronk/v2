@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Vilkår 05 – Tall vs. tekst!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d1b2a;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #112233;
+      border: 2px solid #f9a825;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #f9a825; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #0a1520;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ffd54f;
+    }
+    .seksjon {
+      background: #112233;
+      border: 1px solid #334;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #f9a825; margin-top: 0; }
+    button {
+      background-color: #f9a825;
+      color: #0d1b2a;
+      border: none;
+      padding: 9px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px;
+    }
+    .terning {
+      font-size: 3rem;
+      margin: 10px 0;
+      min-height: 60px;
+    }
+    .svar {
+      margin-top: 8px;
+      font-size: 1.1rem;
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Vilkår 05 – Tall vs. tekst!</h2>
+    <p>
+      Terningspillet sjekker om du kastet en 6'er. Klikk «Kast» og se hva du fikk.
+      Det første eksempelet gir riktig melding. Det andre gir aldri «Sekseren!» – 
+      selv om du kaster 6.
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Se på <code>if</code>-setningen i <code>kastFeil()</code>.
+      Variabelen <code>resultat</code> er et tall, men den sammenlignes med strengen <code>"6"</code> (med hermetegn).
+      Fjern hermetegnene slik at begge er tall.
+    </p>
+    <p>💡 <code>6</code> er et tall. <code>"6"</code> er tekst. Med <code>===</code> må de også være <em>samme type</em> for å være like.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅</h3>
+    <button onclick="kastRiktig()">🎲 Kast terning</button>
+    <div id="terning1" class="terning"></div>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <button onclick="kastFeil()">🎲 Kast terning</button>
+    <div id="terning2" class="terning"></div>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    let terningansikter = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+    // Riktig – sammenligner tall med tall
+    function kastRiktig() {
+      let resultat = Math.floor(Math.random() * 6) + 1;
+      document.getElementById("terning1").innerText = terningansikter[resultat - 1];
+      if (resultat === 6) {
+        document.getElementById("svar1").style.color = "#ffd54f";
+        document.getElementById("svar1").innerText = "🎉 Sekseren! Du vinner!";
+      } else {
+        document.getElementById("svar1").style.color = "#aaa";
+        document.getElementById("svar1").innerText = "Du kastet " + resultat + ". Prøv igjen!";
+      }
+    }
+
+    // FEIL: sammenligner tall med teksten "6" ved bruk av ===
+    function kastFeil() {
+      let resultat = Math.floor(Math.random() * 6) + 1;
+      document.getElementById("terning2").innerText = terningansikter[resultat - 1];
+      if (resultat === "6") {
+        document.getElementById("svar2").style.color = "#ffd54f";
+        document.getElementById("svar2").innerText = "🎉 Sekseren! Du vinner!";
+      } else {
+        document.getElementById("svar2").style.color = "#aaa";
+        document.getElementById("svar2").innerText = "Du kastet " + resultat + ". Prøv igjen!";
+      }
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Vilkår 05 – Tall vs. tekst!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d1b2a;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #112233;
+      border: 2px solid #f9a825;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #f9a825; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #0a1520;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ffd54f;
+    }
+    .seksjon {
+      background: #112233;
+      border: 1px solid #334;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #f9a825; margin-top: 0; }
+    button {
+      background-color: #f9a825;
+      color: #0d1b2a;
+      border: none;
+      padding: 9px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px;
+    }
+    .terning {
+      font-size: 3rem;
+      margin: 10px 0;
+      min-height: 60px;
+    }
+    .svar {
+      margin-top: 8px;
+      font-size: 1.1rem;
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Vilkår 05 – Tall vs. tekst!</h2>
+    <p>
+      Terningspillet sjekker om du kastet en 6'er. Klikk «Kast» og se hva du fikk.
+      Det første eksempelet gir riktig melding. Det andre gir aldri «Sekseren!» – 
+      selv om du kaster 6.
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Se på <code>if</code>-setningen i <code>kastFeil()</code>.
+      Variabelen <code>resultat</code> er et tall, men den sammenlignes med strengen <code>"6"</code> (med hermetegn).
+      Fjern hermetegnene slik at begge er tall.
+    </p>
+    <p>💡 <code>6</code> er et tall. <code>"6"</code> er tekst. Med <code>===</code> må de også være <em>samme type</em> for å være like.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅</h3>
+    <button onclick="kastRiktig()">🎲 Kast terning</button>
+    <div id="terning1" class="terning"></div>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <button onclick="kastFeil()">🎲 Kast terning</button>
+    <div id="terning2" class="terning"></div>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    let terningansikter = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+    // Riktig – sammenligner tall med tall
+    function kastRiktig() {
+      let resultat = Math.floor(Math.random() * 6) + 1;
+      document.getElementById("terning1").innerText = terningansikter[resultat - 1];
+      if (resultat === 6) {
+        document.getElementById("svar1").style.color = "#ffd54f";
+        document.getElementById("svar1").innerText = "🎉 Sekseren! Du vinner!";
+      } else {
+        document.getElementById("svar1").style.color = "#aaa";
+        document.getElementById("svar1").innerText = "Du kastet " + resultat + ". Prøv igjen!";
+      }
+    }
+
+    // FEIL: sammenligner tall med teksten "6" ved bruk av ===
+    function kastFeil() {
+      let resultat = Math.floor(Math.random() * 6) + 1;
+      document.getElementById("terning2").innerText = terningansikter[resultat - 1];
+      if (resultat === "6") {
+        document.getElementById("svar2").style.color = "#ffd54f";
+        document.getElementById("svar2").innerText = "🎉 Sekseren! Du vinner!";
+      } else {
+        document.getElementById("svar2").style.color = "#aaa";
+        document.getElementById("svar2").innerText = "Du kastet " + resultat + ". Prøv igjen!";
+      }
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg fant og fikset feilen i «Vilkår 05 – Tall vs. tekst!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='if_05';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

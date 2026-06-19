@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 6: Personaliser tema og stil</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 6 · Leksjon 1: Personaliser tema og stil</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Endre fargene på brettet og brikkene via CSS</li>
+                    <li>Lage en liten animasjon når en brikke faller ned</li>
+                    <li>Legge til lyd ved trekk og seier (valgfritt)</li>
+                    <li>Gjøre spillet til <em>ditt</em> med egne navn, emojis og tema</li>
+                </ul>
+            </div>
+
+            <div class="checkpoint notification-box">
+                Sluttprosjektet er ditt eget. Det finnes <strong>ingen passord-låst fasit</strong> i Modul 6 — bare grundige steg-for-steg-guider. Eksperimentér, prøv og feil, og behold det du synes ser kult ut. Det er ingen «riktig» farge.
+            </div>
+
+            <h2>Fagstoff</h2>
+            <p>Spillet ditt er ferdig og virker etter Modul 5 — to spillere kan kjempe, og du kan spille mot datamaskinen. Nå skal vi gjøre det <strong>ditt eget</strong>. I denne leksjonen rører vi mest <code>style.css</code>, men også noen små biter av <code>spill.js</code>. Husk: lagre filen og oppdater nettleseren (F5) etter hver endring, så ser du resultatet med en gang.</p>
+
+            <div class="step-guide">
+                <h3>Steg 1: Bytt fargeskjema</h3>
+                <p>Hele utseendet bestemmes av noen få CSS-regler. Finn disse i <code>style.css</code>:</p>
+                <div class="code-example">.celle { background: #0a1f44; }   /* tomme hull */
+.celle.rod { background: #ef4444; }   /* spiller 1 */
+.celle.gul { background: #facc15; }   /* spiller 2 / KI */
+#brett { background: #2563eb; }       /* selve brettet */</div>
+                <ol>
+                    <li>Bytt ut hver fargekode. Du kan bruke fargenavn (<code>tomato</code>, <code>gold</code>), HEX (<code>#ff6b6b</code>) eller RGB (<code>rgb(255, 107, 107)</code>).</li>
+                    <li>Prøv ett av disse temaene — eller finn på ditt eget:
+                        <div class="code-example">/* NEON */
+#brett { background: #111; box-shadow: 0 0 20px #0ff; }
+.celle { background: #000; }
+.celle.rod { background: #ff007c; box-shadow: 0 0 12px #ff007c; }
+.celle.gul { background: #00e5ff; box-shadow: 0 0 12px #00e5ff; }
+
+/* PASTELL */
+#brett { background: #b5ead7; }
+.celle { background: #fdfdfd; }
+.celle.rod { background: #ff9aa2; }
+.celle.gul { background: #ffdac1; }
+
+/* RETRO */
+#brett { background: #6b4226; }
+.celle { background: #2b1b10; }
+.celle.rod { background: #d62828; }
+.celle.gul { background: #f4a261; }</div>
+                    </li>
+                    <li>Husk at <code>body</code> har sin egen <code>background</code> — bytt den også så hele siden matcher temaet.</li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 2: Lag en «fall ned»-animasjon</h3>
+                <p>Akkurat nå dukker brikkene bare opp. Vi lar dem <strong>falle ned</strong> i stedet. Først lager vi en <code>@keyframes</code>-animasjon i <code>style.css</code>:</p>
+                <div class="code-example">@keyframes fallNed {
+    from { transform: translateY(-300px); }
+    to   { transform: translateY(0); }
+}
+
+.celle.faller {
+    animation: fallNed 0.3s ease-in;
+}</div>
+                <p>Så må vi sette klassen <code>faller</code> på den <em>nyeste</em> brikken. I <code>tegnBrett()</code> i <code>spill.js</code> tegnes alle celler hver gang. Vi vil bare animere den siste som ble lagt. En enkel måte: husk hvor det siste trekket havnet, og gi den cellen klassen:</p>
+                <div class="code-example">// Øverst, sammen med de andre let-variablene:
+let sisteTrekk = null;   // { rad, kol }
+
+// I gjorTrekk(), rett etter brett[rad][kol] = aktivSpiller:
+sisteTrekk = { rad: rad, kol: kol };
+
+// Inne i tegnBrett(), der cellen får farge:
+if (sisteTrekk &amp;&amp; sisteTrekk.rad === rad &amp;&amp; sisteTrekk.kol === kol) {
+    celle.classList.add("faller");
+}</div>
+                <ol>
+                    <li>Legg til <code>let sisteTrekk = null;</code> blant variablene øverst.</li>
+                    <li>Sett <code>sisteTrekk</code> i <code>gjorTrekk()</code> rett etter at brikken er lagt i brettet.</li>
+                    <li>Legg <code>faller</code>-klassen på riktig celle inne i <code>tegnBrett()</code>.</li>
+                    <li>Test: slipp en brikke og se den dette ned. Vil du ha en «sprett» til slutt? Bytt <code>ease-in</code> med <code>cubic-bezier(0.34, 1.56, 0.64, 1)</code>.</li>
+                </ol>
+                <div class="tip notification-box">
+                    Enklere variant uten JS: brikkene har allerede <code>transition: transform 0.1s</code> i CSS-en. Du kan eksperimentere med å gjøre den lengre, men <code>@keyframes</code> over gir den ekte fall-følelsen.
+                </div>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 3 (valgfritt): Lyd ved trekk og seier</h3>
+                <p>En liten lyd gjør spillet mye mer levende. I nettleseren bruker vi <code>new Audio(...)</code>. Du trenger små lydfiler (<code>.mp3</code> eller <code>.wav</code>) i mappa di — last ned gratis lyder fra f.eks. <a href="https://freesound.org">freesound.org</a>, eller bruk dine egne.</p>
+                <div class="code-example">// Øverst i spill.js:
+const lydSlipp = new Audio("slipp.mp3");
+const lydSeier = new Audio("seier.mp3");
+
+// I gjorTrekk(), etter tegnBrett():
+lydSlipp.currentTime = 0;
+lydSlipp.play();
+
+// I vinner-grenen, sammen med meldingEl.textContent = ...:
+lydSeier.play();</div>
+                <ol>
+                    <li>Legg lydfilene i samme mappe som <code>spill.js</code>.</li>
+                    <li><code>currentTime = 0</code> spoler tilbake så lyden kan spilles flere ganger raskt etter hverandre.</li>
+                    <li>Noen nettlesere blokkerer lyd før første klikk — det er normalt, lyden starter etter at du har klikket én gang.</li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 4: Egne navn og emojis</h3>
+                <p>Spillerne heter «Rød» og «Gul» i koden. Gi dem navn som passer ditt spill — kanskje «Ild» og «Sol», eller navnene på deg og en venn.</p>
+                <ol>
+                    <li>I <code>spill.js</code> finnes teksten flere steder, f.eks. i <code>oppdaterTurvisning()</code> og i seiers-meldingen:
+                        <div class="code-example">const navn = aktivSpiller === ROD ? "Ild 🔥" : "Sol ☀️";</div>
+                    </li>
+                    <li>Bytt også emojiene i poengtavla i <code>index.html</code>:
+                        <div class="code-example">&lt;span&gt;🔥 Ild: &lt;span id="poengRod"&gt;0&lt;/span&gt;&lt;/span&gt;
+&lt;span&gt;☀️ Sol: &lt;span id="poengGul"&gt;0&lt;/span&gt;&lt;/span&gt;</div>
+                    </li>
+                    <li>Bytt <code>&lt;title&gt;</code> og <code>&lt;h1&gt;</code> i <code>index.html</code> til ditt eget spillnavn.</li>
+                </ol>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Bonus-utfordringer</h3>
+                <ul>
+                    <li><strong>Hover-forhåndsvisning:</strong> Når du holder musa over en kolonne, vis en svak brikke der den ville landet. Hint: bruk <code>mouseover</code> på brettet, finn <code>e.target.dataset.kolonne</code>, kall <code>finnLedigRad(kol)</code>, og gi den cellen en klasse som <code>.forhandsvis</code> med lav <code>opacity</code>. Fjern klassen igjen på <code>mouseout</code>.</li>
+                    <li><strong>Mørk/lys-knapp:</strong> Legg en knapp som bytter mellom to temaer. Lett løsning: legg en klasse på <code>&lt;body&gt;</code> (f.eks. <code>document.body.classList.toggle("lyst")</code>) og lag CSS-regler som <code>body.lyst #brett { ... }</code>.</li>
+                    <li><strong>Bakgrunnsmusikk:</strong> En <code>new Audio("musikk.mp3")</code> med <code>.loop = true</code> og en av/på-knapp.</li>
+                </ul>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har endret fargene på brettet og/eller brikkene.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har lagt til en animasjon når en brikke faller.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har gitt spillet et eget navn eller egne emojis.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har testet endringene i nettleseren og er fornøyd med utseendet.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Spillet ditt har fått sin egen stil!</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul6_les1_tema';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

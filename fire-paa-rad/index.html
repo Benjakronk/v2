@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire på rad — bygg spillet med JavaScript</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🔴🟡 Fire på rad — bygg spillet med JavaScript</h1>
+            <p>Lag ditt eget «Fire på rad» fra bunnen av — rutenett, gravitasjon, vinnersjekk, to-spiller på samme maskin, og til slutt en datamaskin-motstander (KI) du kan spille mot alene.</p>
+        </div>
+
+        <div class="progress-overview">
+            <h2>📊 Din fremgang</h2>
+            <p>Hold styr på hvor langt du har kommet</p>
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="completedLessons">0</div>
+                    <div class="stat-label">Fullførte leksjoner</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalProgress">0%</div>
+                    <div class="stat-label">Total fremgang</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modules-grid">
+
+            <!-- Modul 0 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🎯</div>
+                    <div class="module-title">Modul 0: Kom i gang</div>
+                    <div class="module-description">Spillereglene, filene og JavaScript-grunnlaget vi trenger.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul0-leksjon1.html"><span>Hva skal vi bygge?<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les1_konsept">1</span></a></li>
+                        <li class="lesson-item"><a href="modul0-leksjon2.html"><span>Mappestruktur og de tre filene<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les2_filer">2</span></a></li>
+                        <li class="lesson-item"><a href="modul0-leksjon3.html"><span>Variabler og console.log<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les3_variabler">3</span></a></li>
+                        <li class="lesson-item"><a href="modul0-leksjon4.html"><span>Funksjoner<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les4_funksjoner">4</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 1 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🟦</div>
+                    <div class="module-title">Modul 1: Brettet</div>
+                    <div class="module-description">Datamodellen og hvordan vi tegner rutenettet på skjermen.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul1-leksjon1.html"><span>Lister (arrays)<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul1_les1_lister">1</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon2.html"><span>Et rutenett: liste i liste<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul1_les2_rutenett">2</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon3.html"><span>Løkker gjennom rutenettet<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul1_les3_lokker">3</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon4.html"><span>Bygg brettet med HTML og CSS<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul1_les4_html_brett">4</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon5.html"><span>Tegn brettet fra datamodellen<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul1_les5_tegn_brett">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 2 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🪙</div>
+                    <div class="module-title">Modul 2: Å spille brikker</div>
+                    <div class="module-description">Klikk på en kolonne, slipp en brikke, og bytt tur.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul2-leksjon1.html"><span>Reager på klikk (events)<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les1_klikk">1</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon2.html"><span>Hvilken kolonne ble klikket?<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les2_kolonne">2</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon3.html"><span>Gravitasjon: finn ledig rad<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les3_gravitasjon">3</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon4.html"><span>Bytt tur mellom spillerne<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les4_bytt_tur">4</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon5.html"><span>Sett alt sammen: gjør et trekk<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les5_oppdater">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 3 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🏆</div>
+                    <div class="module-title">Modul 3: Vinnersjekken</div>
+                    <div class="module-description">Den vanskeligste algoritmen: fire på rad i alle retninger.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul3-leksjon1.html"><span>Hva betyr «fire på rad»?<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul3_les1_konsept_vinner">1</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon2.html"><span>Sjekk vannrett<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul3_les2_vannrett">2</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon3.html"><span>Sjekk loddrett<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul3_les3_loddrett">3</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon4.html"><span>Sjekk diagonalt<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul3_les4_diagonal">4</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon5.html"><span>Samle alt + uavgjort + game over<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul3_les5_samle">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 4 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">👥</div>
+                    <div class="module-title">Modul 4: To spillere</div>
+                    <div class="module-description">Gjør det til et ekte spill for to på samme maskin.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul4-leksjon1.html"><span>Vis hvem sin tur det er<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul4_les1_turvisning">1</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon2.html"><span>Marker de vinnende brikkene<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul4_les2_marker_vinner">2</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon3.html"><span>Poengtavle og «spill igjen»<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul4_les3_poengtavle">3</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon4.html"><span>Småfeil og finpuss<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul4_les4_finpuss">4</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 5 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🤖</div>
+                    <div class="module-title">Modul 5: Bygg en KI</div>
+                    <div class="module-description">Den mest avanserte modulen — en datamaskin-motstander å spille mot alene.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul5-leksjon1.html"><span>Spillmodus: 1 eller 2 spillere<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul5_les1_spillmodus">1</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon2.html"><span>Den enkleste KI-en: tilfeldig<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul5_les2_tilfeldig">2</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon3.html"><span>La KI-en vinne hvis den kan<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul5_les3_vinn">3</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon4.html"><span>La KI-en blokkere deg<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul5_les4_blokker">4</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon5.html"><span>Se ett trekk fremover<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul5_les5_fremover">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 6 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🎨</div>
+                    <div class="module-title">Modul 6: Sluttprosjekt</div>
+                    <div class="module-description">Gjør spillet til ditt eget — guidet, men uten fasit.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul6-leksjon1.html"><span>Personaliser tema og stil<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul6_les1_tema">1</span></a></li>
+                        <li class="lesson-item"><a href="modul6-leksjon2.html"><span>Vanskelighetsgrader for KI-en<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul6_les2_vanskelighet">2</span></a></li>
+                        <li class="lesson-item"><a href="modul6-leksjon3.html"><span>README og del spillet<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul6_les3_readme">3</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    </div>
+
+    <script src="lesson.js"></script>
+    <script>
+        function refreshProgress() {
+            const statusEls = document.querySelectorAll('.lesson-status[data-lesson]');
+            let total = statusEls.length;
+            let done = 0;
+            const moduleCounters = {};
+            statusEls.forEach(el => {
+                const id = el.getAttribute('data-lesson');
+                const moduleKey = id.split('_')[0];
+                moduleCounters[moduleKey] = (moduleCounters[moduleKey] || 0) + 1;
+                const isDone = localStorage.getItem(`c4_${id}_completed`) === 'true';
+                if (isDone) {
+                    el.classList.add('completed');
+                    el.textContent = '✓';
+                    done++;
+                } else {
+                    el.classList.remove('completed');
+                    if (el.textContent === '✓' || el.textContent.trim() === '') {
+                        el.textContent = String(moduleCounters[moduleKey]);
+                    }
+                }
+            });
+            document.getElementById('completedLessons').textContent = done;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('totalProgress').textContent = pct + '%';
+        }
+        window.addEventListener('load', refreshProgress);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshProgress(); });
+    </script>
+    <script src="../shared/courses.js"></script>
+    <script src="../shared/progression.js"></script>
+</body>
+</html>

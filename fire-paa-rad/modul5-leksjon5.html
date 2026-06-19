@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Se ett trekk fremover</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 5: Se ett trekk fremover</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Legge til en tredje regel: foretrekk midten av brettet</li>
+                    <li>Forstå hvorfor midtkolonnene er sterkere i «Fire på rad»</li>
+                    <li>Få et lite innblikk i hvordan ekte motorer ser mange trekk fram (minimax)</li>
+                    <li>Sammenligne hele prosjektet ditt med den ferdige fasiten</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>KI-en vinner når den kan, og blokkerer deg når hun må. Men når ingen av delene haster, velger den fortsatt <em>tilfeldig</em>. Nå bytter vi ut den tilfeldige bunnen med et siste smart triks: <strong>foretrekk midten</strong>. Med det er KI-en ferdig — og vi samler hele prosjektet.</p>
+
+            <h3>Hvorfor er midten sterkere?</h3>
+            <p>I «Fire på rad» går det <strong>flest vinnerlinjer gjennom midtkolonnen</strong>. En brikke i kolonne 3 (den midterste) kan være med i firere både vannrett, loddrett og i begge diagonaler — i mange ulike kombinasjoner. En brikke helt ute i kolonne 0 er med i langt færre mulige firere. Derfor er det et godt utgangspunkt å bygge fra midten og utover.</p>
+            <div class="checkpoint notification-box">
+                Dette er en enkel form for å «se fremover»: i stedet for å tenke ett konkret trekk fram, bruker vi en tommelfingerregel (en <em>heuristikk</em>) om hva som pleier å være lurt. Det koster nesten ingenting å regne ut, men gjør KI-en merkbart bedre.
+            </div>
+
+            <h3>Prioritetslisten</h3>
+            <p>Vi lager en liste over kolonnene i den rekkefølgen vi foretrekker dem — fra midten og utover:</p>
+            <div class="code-example">const prioritet = [3, 2, 4, 1, 5, 0, 6];</div>
+            <p>Midtkolonnen <code>3</code> kommer først, så naboene <code>2</code> og <code>4</code>, deretter <code>1</code> og <code>5</code>, og helt til sist ytterkantene <code>0</code> og <code>6</code>. KI-en går gjennom listen og velger den <strong>første</strong> kolonnen som faktisk er ledig:</p>
+            <div class="code-example">// 3. Foretrekk midten
+const prioritet = [3, 2, 4, 1, 5, 0, 6];
+for (const kol of prioritet) {
+    if (valg.includes(kol)) return kol;
+}
+return valg[0];</div>
+            <p><code>valg.includes(kol)</code> sjekker om <code>kol</code> er blant de gyldige kolonnene. Den første i prioritetslisten som er gyldig, returneres. <code>return valg[0]</code> helt nederst er en siste sikkerhet — den slår aldri til i praksis (prioritetslisten dekker alle 7 kolonnene), men er der så funksjonen <em>alltid</em> svarer med en kolonne.</p>
+
+            <h3>Den ferdige <code>kiVelgTrekk()</code></h3>
+            <p>Nå er hele KI-hjernen komplett — tre regler i prioritert rekkefølge, og ingen tilfeldighet igjen:</p>
+            <div class="code-example">function kiVelgTrekk() {
+    const valg = gyldigeKolonner();
+    // 1. Vinn hvis mulig
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = GUL;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return kol;
+    }
+    // 2. Blokker motstanderen
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = ROD;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return kol;
+    }
+    // 3. Foretrekk midten
+    const prioritet = [3, 2, 4, 1, 5, 0, 6];
+    for (const kol of prioritet) {
+        if (valg.includes(kol)) return kol;
+    }
+    return valg[0];
+}</div>
+            <p>Les den ovenfra og ned som en rangering: <strong>vinn</strong> hvis du kan, ellers <strong>blokker</strong> en trussel, ellers <strong>bygg fra midten</strong>. Enkelt, men overraskende sterkt mot en uforsiktig motstander.</p>
+
+            <h3>Hvor langt kan man ta dette?</h3>
+            <p>KI-en vår ser bare <em>ett</em> trekk fram: den vurderer sine egne neste trekk og dine neste trekk. Ekte spillmotorer ser mange trekk fremover. De bygger et stort spilltre («hvis jeg gjør dette, gjør du det, da gjør jeg ...») og regner seg dypt nedover. Den klassiske metoden heter <strong>minimax</strong>: KI-en antar at <em>du</em> alltid spiller best mulig, og velger trekket som er best selv da. Jo dypere den søker, jo bedre spiller den — men jo mer regnekraft trengs.</p>
+            <div class="tip notification-box">
+                Vil du gjøre KI-en din enda smartere? I <strong>Modul 6</strong> er det fritt fram til å videreutvikle prosjektet — for eksempel flere vanskelighetsgrader eller et dypere søk.
+            </div>
+
+            <h2>Hele prosjektet samlet</h2>
+            <p>Gratulerer — spillet er ferdig! Her er hele prosjektet til slutt, så du kan sammenligne dine tre filer mot fasiten linje for linje.</p>
+
+            <h3>Hele <code>spill.js</code></h3>
+            <div class="code-example">// ===== Konstanter =====
+const RADER = 6;
+const KOLONNER = 7;
+const TOM = 0;
+const ROD = 1;
+const GUL = 2;
+
+// ===== Tilstand =====
+let brett = [];
+let aktivSpiller = ROD;
+let spilletErSlutt = false;
+let modus = "to-spillere";   // "to-spillere" eller "mot-ki"
+let poeng = { rod: 0, gul: 0 };
+
+// ===== HTML-elementer =====
+const brettEl = document.getElementById("brett");
+const turvisningEl = document.getElementById("turvisning");
+const meldingEl = document.getElementById("melding");
+
+// ===== Datamodellen =====
+function lagBrett() {
+    brett = [];
+    for (let rad = 0; rad &lt; RADER; rad++) {
+        const radListe = [];
+        for (let kol = 0; kol &lt; KOLONNER; kol++) {
+            radListe.push(TOM);
+        }
+        brett.push(radListe);
+    }
+}
+
+// ===== Tegn brettet =====
+function tegnBrett() {
+    brettEl.innerHTML = "";
+    for (let rad = 0; rad &lt; RADER; rad++) {
+        for (let kol = 0; kol &lt; KOLONNER; kol++) {
+            const celle = document.createElement("div");
+            celle.className = "celle";
+            if (brett[rad][kol] === ROD) celle.classList.add("rod");
+            else if (brett[rad][kol] === GUL) celle.classList.add("gul");
+            celle.dataset.rad = rad;
+            celle.dataset.kolonne = kol;
+            brettEl.appendChild(celle);
+        }
+    }
+}
+
+// ===== Gravitasjon =====
+function finnLedigRad(kol) {
+    for (let rad = RADER - 1; rad &gt;= 0; rad--) {
+        if (brett[rad][kol] === TOM) {
+            return rad;
+        }
+    }
+    return -1;   // kolonnen er full
+}
+
+// ===== Et trekk =====
+function gjorTrekk(kol) {
+    if (spilletErSlutt) return;
+    const rad = finnLedigRad(kol);
+    if (rad === -1) return;
+
+    brett[rad][kol] = aktivSpiller;
+    tegnBrett();
+
+    if (sjekkVinner(rad, kol)) {
+        spilletErSlutt = true;
+        markerVinner(rad, kol);
+        const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+        meldingEl.textContent = navn + " vant! 🎉";
+        if (aktivSpiller === ROD) poeng.rod++; else poeng.gul++;
+        oppdaterPoeng();
+        return;
+    }
+
+    if (brettErFullt()) {
+        spilletErSlutt = true;
+        meldingEl.textContent = "Uavgjort!";
+        return;
+    }
+
+    byttTur();
+}
+
+// ===== Bytt tur =====
+function byttTur() {
+    aktivSpiller = (aktivSpiller === ROD) ? GUL : ROD;
+    oppdaterTurvisning();
+    if (modus === "mot-ki" &amp;&amp; aktivSpiller === GUL &amp;&amp; !spilletErSlutt) {
+        setTimeout(kiSpiller, 400);
+    }
+}
+
+function oppdaterTurvisning() {
+    const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+    turvisningEl.textContent = navn + " sin tur";
+}
+
+// ===== Vinnersjekk =====
+function tellRetning(rad, kol, dRad, dKol, spiller) {
+    let antall = 0;
+    let r = rad + dRad;
+    let k = kol + dKol;
+    while (r &gt;= 0 &amp;&amp; r &lt; RADER &amp;&amp; k &gt;= 0 &amp;&amp; k &lt; KOLONNER &amp;&amp; brett[r][k] === spiller) {
+        antall++;
+        r += dRad;
+        k += dKol;
+    }
+    return antall;
+}
+
+function sjekkVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    if (spiller === TOM) return false;
+    const retninger = [
+        [[0, 1], [0, -1]],    // vannrett
+        [[1, 0], [-1, 0]],    // loddrett
+        [[1, 1], [-1, -1]],   // diagonal ↘ / ↖
+        [[1, -1], [-1, 1]],   // diagonal ↙ / ↗
+    ];
+    for (const [a, b] of retninger) {
+        const total = 1
+            + tellRetning(rad, kol, a[0], a[1], spiller)
+            + tellRetning(rad, kol, b[0], b[1], spiller);
+        if (total &gt;= 4) return true;
+    }
+    return false;
+}
+
+function brettErFullt() {
+    for (let kol = 0; kol &lt; KOLONNER; kol++) {
+        if (brett[0][kol] === TOM) return false;
+    }
+    return true;
+}
+
+// ===== Marker vinnerbrikkene =====
+function markerVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    const retninger = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    for (const [dRad, dKol] of retninger) {
+        const celler = [[rad, kol]];
+        let r = rad + dRad, k = kol + dKol;
+        while (r &gt;= 0 &amp;&amp; r &lt; RADER &amp;&amp; k &gt;= 0 &amp;&amp; k &lt; KOLONNER &amp;&amp; brett[r][k] === spiller) {
+            celler.push([r, k]); r += dRad; k += dKol;
+        }
+        r = rad - dRad; k = kol - dKol;
+        while (r &gt;= 0 &amp;&amp; r &lt; RADER &amp;&amp; k &gt;= 0 &amp;&amp; k &lt; KOLONNER &amp;&amp; brett[r][k] === spiller) {
+            celler.push([r, k]); r -= dRad; k -= dKol;
+        }
+        if (celler.length &gt;= 4) {
+            for (const [vr, vk] of celler) {
+                const celle = brettEl.querySelector(`[data-rad="${vr}"][data-kolonne="${vk}"]`);
+                if (celle) celle.classList.add("vinner");
+            }
+            return;
+        }
+    }
+}
+
+// ===== KI =====
+function gyldigeKolonner() {
+    const liste = [];
+    for (let kol = 0; kol &lt; KOLONNER; kol++) {
+        if (finnLedigRad(kol) !== -1) liste.push(kol);
+    }
+    return liste;
+}
+
+function kiVelgTrekk() {
+    const valg = gyldigeKolonner();
+    // 1. Vinn hvis mulig
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = GUL;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return kol;
+    }
+    // 2. Blokker motstanderen
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = ROD;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return kol;
+    }
+    // 3. Foretrekk midten
+    const prioritet = [3, 2, 4, 1, 5, 0, 6];
+    for (const kol of prioritet) {
+        if (valg.includes(kol)) return kol;
+    }
+    return valg[0];
+}
+
+function kiSpiller() {
+    const kol = kiVelgTrekk();
+    gjorTrekk(kol);
+}
+
+// ===== Poeng =====
+function oppdaterPoeng() {
+    document.getElementById("poengRod").textContent = poeng.rod;
+    document.getElementById("poengGul").textContent = poeng.gul;
+}
+
+// ===== Meny / nytt spill =====
+function settModus(nyModus) {
+    modus = nyModus;
+    nyttSpill();
+}
+
+function nyttSpill() {
+    lagBrett();
+    aktivSpiller = ROD;
+    spilletErSlutt = false;
+    meldingEl.textContent = "";
+    tegnBrett();
+    oppdaterTurvisning();
+}
+
+// ===== Klikk på brettet =====
+brettEl.addEventListener("click", (e) =&gt; {
+    if (spilletErSlutt) return;
+    if (modus === "mot-ki" &amp;&amp; aktivSpiller === GUL) return;
+    const kol = Number(e.target.dataset.kolonne);
+    if (Number.isNaN(kol)) return;
+    gjorTrekk(kol);
+});
+
+// ===== Start =====
+nyttSpill();</div>
+
+            <h3>Hele <code>index.html</code></h3>
+            <div class="code-example">&lt;!DOCTYPE html&gt;
+&lt;html lang="no"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Fire på rad&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Fire på rad&lt;/h1&gt;
+    &lt;div id="meny"&gt;
+        &lt;button onclick="settModus('to-spillere')"&gt;2 spillere&lt;/button&gt;
+        &lt;button onclick="settModus('mot-ki')"&gt;Mot datamaskinen&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id="turvisning"&gt;Rød sin tur&lt;/div&gt;
+    &lt;div id="brett"&gt;&lt;/div&gt;
+    &lt;div id="melding"&gt;&lt;/div&gt;
+    &lt;div id="poengtavle"&gt;
+        &lt;span&gt;🔴 Rød: &lt;span id="poengRod"&gt;0&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;🟡 Gul: &lt;span id="poengGul"&gt;0&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;button id="nyttSpill" onclick="nyttSpill()"&gt;Nytt spill&lt;/button&gt;
+    &lt;script src="spill.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+            <h3>Hele <code>style.css</code></h3>
+            <div class="code-example">body { font-family: 'Segoe UI', sans-serif; text-align: center; background: #0a1f44; color: white; }
+h1 { margin-top: 20px; }
+#brett {
+    display: inline-grid;
+    grid-template-columns: repeat(7, 60px);
+    gap: 8px;
+    background: #2563eb;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 20px auto;
+}
+.celle { width: 60px; height: 60px; border-radius: 50%; background: #0a1f44; cursor: pointer; transition: transform 0.1s; }
+.celle:hover { transform: scale(1.05); }
+.celle.rod { background: #ef4444; }
+.celle.gul { background: #facc15; }
+.celle.vinner { box-shadow: 0 0 0 4px white, 0 0 16px 4px white; }
+#turvisning { font-size: 1.5em; font-weight: bold; margin: 10px; }
+#melding { font-size: 1.4em; font-weight: bold; min-height: 1.5em; color: #facc15; }
+#poengtavle { margin: 12px; font-size: 1.2em; display: flex; gap: 20px; justify-content: center; }
+button { font-size: 1em; padding: 8px 16px; margin: 4px; border: none; border-radius: 8px; cursor: pointer; }</div>
+
+            <div class="exercise">
+                <h3>Liten øvelse: hvilken kolonne velger KI-en på et tomt brett?</h3>
+                <p>Tenk deg at det er KI-ens tur og brettet er helt tomt. Hvilken kolonne velger den ferdige <code>kiVelgTrekk()</code>? Følg de tre reglene i rekkefølge.</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>Kolonne <strong>3</strong> — den midterste. På et tomt brett finnes ingen seier å ta (regel 1 finner ingenting) og ingen trussel å blokkere (regel 2 finner ingenting). Da kommer regel 3: prioritetslisten <code>[3, 2, 4, 1, 5, 0, 6]</code>. Det første tallet er 3, og kolonne 3 er ledig, så <code>kiVelgTrekk()</code> returnerer 3. KI-en åpner alltid i midten.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Bytt ut den tilfeldige bunnen i <code>kiVelgTrekk()</code> med prioritets-løkka og <code>return valg[0];</code>.</li>
+                    <li>Sammenlign dine tre filer (<code>spill.js</code>, <code>index.html</code>, <code>style.css</code>) mot fasiten over. Rett opp eventuelle forskjeller.</li>
+                    <li><strong>Test:</strong> spill flere runder mot KI-en. Legg merke til at den åpner i midten, tar seire og blokkerer trusler.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Den komplette, ferdige <code>kiVelgTrekk()</code>:</p>
+                    <div class="code-example">function kiVelgTrekk() {
+    const valg = gyldigeKolonner();
+    // 1. Vinn hvis mulig
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = GUL;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return kol;
+    }
+    // 2. Blokker motstanderen
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = ROD;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return kol;
+    }
+    // 3. Foretrekk midten
+    const prioritet = [3, 2, 4, 1, 5, 0, 6];
+    for (const kol of prioritet) {
+        if (valg.includes(kol)) return kol;
+    }
+    return valg[0];
+}</div>
+                    <p>Hele <code>spill.js</code>, <code>index.html</code> og <code>style.css</code> står samlet i fagstoffet over — bruk dem til å sjekke prosjektet ditt linje for linje.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg forstår hvorfor midtkolonnene er sterkere.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har lagt til prioritets-løkka <code>[3, 2, 4, 1, 5, 0, 6]</code> med <code>return valg[0];</code> som siste sikkerhet.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> <code>kiVelgTrekk()</code> er komplett: vinn → blokker → midten.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har sammenlignet prosjektet mitt med hele fasiten.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har spilt flere runder mot KI-en, og den åpner i midten.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har et helt ferdig «Fire på rad» — med to-spiller-modus, poengtavle <em>og</em> en datamotstander du selv har bygget, regel for regel. Det er ekte kunstig intelligens! I Modul 6 gjør du spillet til ditt eget.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul5_les5_fremover';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

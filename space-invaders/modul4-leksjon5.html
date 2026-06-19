@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: CORS-feilen og fiksen</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 5: CORS-feilen og fiksen</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Møte CORS-feilen i nettleseren</li>
+                    <li>Forstå <em>hvorfor</em> nettleseren blokkerer</li>
+                    <li>Fikse den med <code>flask-cors</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Dette er et triks for å forstå et viktig konsept: vi <strong>lager bevisst feilen først</strong>, så fikser vi den. Mange utviklere har sittet fast i CORS uten å skjønne hva som skjer — vi gjør det riktig fra start.</p>
+            <p>(Hvis du har tatt <code>python-server-kurs</code> Modul 2 leksjon 3+4: dette er nøyaktig samme grep, bare med spillet.)</p>
+
+            <h3>Steg 1: en frontend-test-side</h3>
+            <p>I <code>invaders-frontend/index.html</code>, legg til en knapp og litt JS som henter topplisten:</p>
+            <div class="code-example">&lt;button id="testKnapp"&gt;Test serveren&lt;/button&gt;
+&lt;pre id="testResultat"&gt;&lt;/pre&gt;
+
+&lt;script&gt;
+document.getElementById("testKnapp").addEventListener("click", async () =&gt; {
+    const r = await fetch("http://127.0.0.1:5000/topp10");
+    const data = await r.json();
+    document.getElementById("testResultat").textContent = JSON.stringify(data, null, 2);
+});
+&lt;/script&gt;</div>
+            <p>(Du kan plassere dette midlertidig, før selve <code>game.js</code>. Vi rydder opp i Modul 5.)</p>
+
+            <h3>Steg 2: pass på at serveren kjører</h3>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> python app.py</div>
+
+            <h3>Steg 3: åpne <code>index.html</code> via dobbeltklikk</h3>
+            <p>Trykk <kbd>F12</kbd> og åpne Console. Klikk på «Test serveren». Du får en feilmelding som ligner denne:</p>
+            <div class="terminal"><span class="error">Access to fetch at 'http://127.0.0.1:5000/topp10' from origin 'null'
+has been blocked by CORS policy: No 'Access-Control-Allow-Origin'
+header is present on the requested resource.</span></div>
+
+            <h3>Hva sier feilen?</h3>
+            <ul>
+                <li>Frontenden din (kalt «origin» av nettleseren) er <code>null</code> — fordi <code>file://</code> ikke teller som en ekte adresse.</li>
+                <li>Serveren på <code>http://127.0.0.1:5000</code> er en <em>annen</em> origin.</li>
+                <li>Nettleseren nekter å gi frontenden tilgang til svaret, fordi serveren ikke har sagt at det er greit.</li>
+            </ul>
+
+            <h3>Hvorfor er nettleseren så streng?</h3>
+            <p>Tenk om du var logget inn på <code>nettbanken.no</code> i én fane, og en ondsinnet side i en annen fane prøvde å sende en forespørsel til nettbanken og lese svaret. Nettleseren stopper det. <strong>CORS</strong> (Cross-Origin Resource Sharing) er reglene. Som standard: ingen får lov.</p>
+
+            <div class="tip notification-box">
+                Server-til-server-forespørsler er <em>ikke</em> påvirket av CORS — det er kun nettleseren som håndhever dette. Det er en sikkerhetsmekanisme for frontendkode.
+            </div>
+
+            <h3>Bekreft at serveren faktisk svarer</h3>
+            <p>Skriv <code>http://127.0.0.1:5000/topp10</code> direkte i adresselinjen. Du ser JSON-en — uten CORS-feil. Hvorfor? Du går <em>direkte</em> til serveren — ingen frontend prøver å lese svaret. CORS gjelder kun cross-origin.</p>
+
+            <h3>Steg 4: fiks med flask-cors</h3>
+            <p>Vi installerte <code>flask-cors</code> allerede i leksjon 1. Nå tar vi den i bruk. To linjer i <code>app.py</code>:</p>
+            <div class="code-example">from flask import Flask, request, jsonify
+from flask_cors import CORS                  # 👈 ny
+import sqlite3
+from datetime import datetime
+
+# ...
+app = Flask(__name__)
+CORS(app)                                    # 👈 ny — tillat alle origins</div>
+
+            <h3>Restart serveren</h3>
+            <p>Stopp med <kbd>Ctrl+C</kbd>, kjør <code>python app.py</code> igjen.</p>
+
+            <h3>Test på nytt</h3>
+            <p>Last <code>index.html</code> i nettleseren igjen. Klikk «Test serveren». Du skal se topplisten — ingen CORS-feil.</p>
+
+            <div class="checkpoint notification-box">
+                Modul 4 er ferdig! Du har en server med database, POST og GET, og CORS som tillater frontend å snakke med den. Hele <code>app.py</code> er nå klar — under, hele koden samlet:
+            </div>
+
+            <h3>Hele <code>app.py</code> nå</h3>
+            <div class="code-example">from flask import Flask, request, jsonify
+from flask_cors import CORS
+from datetime import datetime
+import sqlite3
+
+DB_FILE = "leaderboard.db"
+
+def init_db():
+    db = sqlite3.connect(DB_FILE)
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS score (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            navn TEXT NOT NULL,
+            poeng INTEGER NOT NULL,
+            dato TEXT NOT NULL
+        )
+    """)
+    db.commit()
+    db.close()
+
+app = Flask(__name__)
+CORS(app)
+
+@app.route("/")
+def hjem():
+    db = sqlite3.connect(DB_FILE)
+    antall = db.execute("SELECT COUNT(*) FROM score").fetchone()[0]
+    db.close()
+    return f"Romvesen-serveren kjører! 👾 Antall scores: {antall}"
+
+@app.route("/score", methods=["POST"])
+def lagre_score():
+    data = request.get_json()
+    if not data:
+        return jsonify({"feil": "Mangler JSON"}), 400
+
+    navn = data.get("navn", "").strip()
+    poeng = data.get("poeng")
+
+    if not navn:
+        return jsonify({"feil": "Navn kan ikke være tomt"}), 400
+    if not isinstance(poeng, int) or poeng &lt; 0:
+        return jsonify({"feil": "Poeng må være et ikke-negativt heltall"}), 400
+
+    db = sqlite3.connect(DB_FILE)
+    db.execute(
+        "INSERT INTO score (navn, poeng, dato) VALUES (?, ?, ?)",
+        (navn, poeng, datetime.now().isoformat())
+    )
+    db.commit()
+    db.close()
+
+    return jsonify({"status": "ok", "navn": navn, "poeng": poeng}), 201
+
+@app.route("/topp10", methods=["GET"])
+def hent_topp10():
+    db = sqlite3.connect(DB_FILE)
+    db.row_factory = sqlite3.Row
+    rader = db.execute(
+        "SELECT navn, poeng, dato FROM score ORDER BY poeng DESC LIMIT 10"
+    ).fetchall()
+    db.close()
+    return jsonify([dict(rad) for rad in rader])
+
+if __name__ == "__main__":
+    init_db()
+    app.run(debug=True)</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag test-knappen i frontend.</li>
+                    <li>Se CORS-feilen i F12-konsollen.</li>
+                    <li>Skriv den ned med egne ord.</li>
+                    <li>Legg til <code>flask-cors</code> i <code>app.py</code>.</li>
+                    <li>Restart serveren — bekreft at feilen forsvinner.</li>
+                    <li>Bekreft at topplisten vises i <code>&lt;pre&gt;</code>-tag-en.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Se «Hele <code>app.py</code> nå» over. Den inneholder hele løsningen.</p>
+                    <p>Forventet observasjon før fiksen:</p>
+                    <ul>
+                        <li>I konsollen: en CORS-feil med <code>Access-Control-Allow-Origin</code>.</li>
+                        <li>Direkte mot <code>/topp10</code>: JSON-listen kommer ut helt fint.</li>
+                    </ul>
+                    <p>Konklusjon: serveren svarer riktig — det er <em>nettleseren</em> som blokkerer. <code>CORS(app)</code> sier til serveren at den skal sende den manglende headeren.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har sett CORS-feilen.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan forklare hvorfor den oppstår.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har lagt til <code>flask-cors</code> i <code>app.py</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Test-knappen henter topplisten uten feil.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Hele <code>app.py</code> er ferdig.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Backend er klar — nå knytter vi det til spillet!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul4_les5_cors_feil';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

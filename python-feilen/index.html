@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finn og fiks feilen — Python — Benjamins kodeskole</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="container">
+
+        <div class="hero">
+            <h1>🐍 Finn og fiks feilen — Python</h1>
+            <p>Lær Python ved å jakte på feil! I hver oppgave er det én bug i koden. Du kopierer koden,
+            limer den inn i en <strong>.py</strong>-fil i VSCode, og <strong>kjører den i terminalen</strong>
+            med <code>python oppgave.py</code>. Les feilmeldingen, rett feilen, og kjør på nytt til
+            utskriften stemmer. Hvert konsept har 10 oppgaver og en boss.</p>
+
+            <div class="progress-overview">
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="completedLessons">0</div>
+                        <div class="stat-label">Løste oppgaver</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalProgress">0%</div>
+                        <div class="stat-label">Total fremgang</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modules-grid" id="modulesGrid"></div>
+
+        <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    </div>
+
+    <script src="lesson.js"></script>
+    <script src="../shared/courses.js"></script>
+    <script>
+        var MODULE_ICONS = ['🖨️','🔢','✂️','⌨️','🔀','🔁','📋','⚙️','🏗️'];
+
+        function store() {
+            try { return (JSON.parse(localStorage.getItem('suite_progress')) || {})['python-feilen'] || {}; }
+            catch (e) { return {}; }
+        }
+
+        function render() {
+            var course = (window.SUITE_COURSE_BY_ID || {})['python-feilen'];
+            if (!course) return;
+            var cp = store();
+            var done = 0, total = 0, html = '';
+
+            course.modules.forEach(function (m, mi) {
+                var lessons = m.lessons.map(function (l, i) {
+                    total++;
+                    var isDone = !!cp[l.id];
+                    if (isDone) done++;
+                    var isBoss = /_boss$/.test(l.id);
+                    var num = isBoss ? '★' : (isDone ? '✓' : (i + 1));
+                    return '<li class="lesson-item">' +
+                        '<a href="' + l.f + '">' +
+                            '<span>' + escapeHtml(l.t) + (isBoss ? ' <span class="lesson-difficulty difficulty-advanced">Boss</span>' : '') + '</span>' +
+                            '<span class="lesson-status ' + (isDone ? 'completed' : '') + '" data-lesson="' + l.id + '">' + num + '</span>' +
+                        '</a></li>';
+                }).join('');
+
+                html += '<div class="module-card">' +
+                    '<div class="module-header">' +
+                        '<div class="module-icon">' + (MODULE_ICONS[mi] || '🐍') + '</div>' +
+                        '<div class="module-title">Modul ' + mi + ': ' + escapeHtml(m.title) + '</div>' +
+                        '<div class="module-description">' + (/[Pp]rosjekt|[Kk]odeoppgave/.test(m.title) ? 'Bygg dine egne programmer i terminalen når du har lært konseptene.' : (m.lessons.length - 1) + ' feilrettings-oppgaver + 1 boss.') + '</div>' +
+                    '</div>' +
+                    '<div class="module-content"><ul class="lessons-list">' + lessons + '</ul></div>' +
+                '</div>';
+            });
+
+            document.getElementById('modulesGrid').innerHTML = html;
+            document.getElementById('completedLessons').textContent = done;
+            document.getElementById('totalProgress').textContent = total ? Math.round(done / total * 100) + '%' : '0%';
+        }
+
+        function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+
+        window.suiteRefresh = render;
+        render();
+        window.addEventListener('load', render);
+        window.addEventListener('suite:progress', render);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
+    </script>
+    <script src="../shared/progression.js"></script>
+</body>
+</html>

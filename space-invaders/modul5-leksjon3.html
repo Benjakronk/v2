@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Vis topplisten</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 3: Vis topplisten</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Skrive <code>hentTopp10</code> i <code>api.js</code></li>
+                    <li>Tegne topplisten i et <code>&lt;table&gt;</code> ved siden av spillet</li>
+                    <li>Oppdatere listen når en ny score lagres</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Legg til funksjonen i <code>api.js</code></h3>
+            <div class="code-example">async function hentTopp10() {
+    const r = await fetch(`${API}/topp10`);
+    if (!r.ok) throw new Error("Kunne ikke hente topp10");
+    return await r.json();
+}</div>
+
+            <h3>HTML for topplisten</h3>
+            <p>I <code>index.html</code>, ved siden av <code>&lt;canvas&gt;</code>:</p>
+            <div class="code-example">&lt;div class="layout"&gt;
+    &lt;canvas id="spill" width="600" height="400"&gt;&lt;/canvas&gt;
+    &lt;aside class="leaderboard"&gt;
+        &lt;h3&gt;Topp 10&lt;/h3&gt;
+        &lt;table id="topplisteTabell"&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Navn&lt;/th&gt;&lt;th&gt;Poeng&lt;/th&gt;&lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody id="topplisteBody"&gt;&lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/aside&gt;
+&lt;/div&gt;</div>
+
+            <h3>CSS for layouten</h3>
+            <div class="code-example">.layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.leaderboard {
+    background: #2d0a4e;
+    color: white;
+    padding: 20px;
+    border: 2px solid #6b2cb8;
+    border-radius: 6px;
+    font-family: monospace;
+    min-width: 220px;
+}
+
+.leaderboard h3 {
+    color: #d946ef;
+    margin: 0 0 10px;
+    text-align: center;
+}
+
+.leaderboard table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leaderboard th, .leaderboard td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #6b2cb8;
+}
+
+.leaderboard th {
+    color: #d946ef;
+}
+
+.leaderboard tbody tr:nth-child(odd) {
+    background: rgba(217, 70, 239, 0.05);
+}</div>
+
+            <h3>Bygg listen i game.js</h3>
+            <div class="code-example">const topplisteBody = document.getElementById("topplisteBody");
+
+async function oppdaterToppliste() {
+    try {
+        const data = await hentTopp10();
+        topplisteBody.innerHTML = "";
+        data.forEach((rad, i) =&gt; {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                &lt;td&gt;${i + 1}&lt;/td&gt;
+                &lt;td&gt;${rad.navn}&lt;/td&gt;
+                &lt;td&gt;${rad.poeng}&lt;/td&gt;
+            `;
+            topplisteBody.appendChild(tr);
+        });
+        if (data.length === 0) {
+            topplisteBody.innerHTML = '&lt;tr&gt;&lt;td colspan="3"&gt;Ingen scores ennå&lt;/td&gt;&lt;/tr&gt;';
+        }
+    } catch (err) {
+        topplisteBody.innerHTML = `&lt;tr&gt;&lt;td colspan="3"&gt;Kunne ikke hente: ${err.message}&lt;/td&gt;&lt;/tr&gt;`;
+    }
+}
+
+// hent ved oppstart
+oppdaterToppliste();</div>
+
+            <h3>Oppdater etter lagring</h3>
+            <p>I <code>lagreKnapp</code>-handleren, etter at <code>lagreScore</code> har returnert:</p>
+            <div class="code-example">await lagreScore(navn, poeng);
+await oppdaterToppliste();   // 👈 ny
+skjulNavnOverlay();</div>
+
+            <h3>Test</h3>
+            <ol>
+                <li>Last siden — du skal se topplisten ved siden av spillet (eller «Ingen scores ennå» hvis tom).</li>
+                <li>Spill, dø, lagre score.</li>
+                <li>Bekreft at listen oppdateres uten at du laster siden på nytt.</li>
+            </ol>
+
+            <div class="tip notification-box">
+                <code>innerHTML</code> med template-strenger (med backticks ` ` `) er en kjapp måte å bygge HTML på. For mer komplekse ting bør du bruke <code>document.createElement</code> og <code>textContent</code>, men her er det greit.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg til <code>hentTopp10</code> i <code>api.js</code>.</li>
+                    <li>Bygg HTML- og CSS-strukturen for topplisten.</li>
+                    <li>Skriv <code>oppdaterToppliste</code> og kall den ved oppstart.</li>
+                    <li>Kall den også etter at en ny score er lagret.</li>
+                    <li>Test full syklus: spill → game over → navn → lagre → ny rad i topplisten.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Se kodeblokker over — alt er der. Sjekk at:</p>
+                    <ul>
+                        <li><code>oppdaterToppliste</code> kalles én gang ved oppstart, og igjen etter hver lagring.</li>
+                        <li>Tom liste vises pent.</li>
+                        <li>Feil ved henting vises i tabellen.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Topplisten vises ved siden av spillet.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Den henter data fra serveren ved oppstart.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Den oppdateres etter hver lagring.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Tom toppliste vises pent.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Layouten ser bra ut.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har full leaderboard!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul5_les3_vis_leaderboard';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

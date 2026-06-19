@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 6: Personaliser stilen</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 6 · Leksjon 2: Personaliser stilen</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Bytte ut rektangler med pixel-art-bilder</li>
+                    <li>Lage en stjernehimmel-bakgrunn</li>
+                    <li>Velge egne lyder og fargepalett</li>
+                </ul>
+            </div>
+
+            <div class="checkpoint notification-box">
+                Det er ingen fasit her. Spillet ditt skal se ut som <em>du</em> vil ha det.
+            </div>
+
+            <h2>Inspirasjon</h2>
+            <p>Søk på «space invaders sprite sheet» eller «retro spaceship pixel art». Mange laster opp gratis sprites på:</p>
+            <ul>
+                <li><a href="https://opengameart.org/" target="_blank">OpenGameArt.org</a> — gratis, alltid kreditt-vennlig.</li>
+                <li><a href="https://kenney.nl/" target="_blank">Kenney.nl</a> — gratis, helt åpen lisens (CC0).</li>
+                <li><a href="https://itch.io/game-assets/free" target="_blank">itch.io free assets</a> — masse gratis.</li>
+            </ul>
+
+            <div class="step-guide">
+                <h3>Steg 1: Bruk bilder i stedet for rektangler</h3>
+                <ol>
+                    <li>Last ned en sprite for skipet ditt og legg den i <code>invaders-frontend/sprites/skip.png</code>.</li>
+                    <li>Last bildet:
+                        <div class="code-example">const skipBilde = new Image();
+skipBilde.src = "sprites/skip.png";</div>
+                    </li>
+                    <li>Tegn det:
+                        <div class="code-example">function tegnSpiller() {
+    if (skipBilde.complete) {
+        ctx.drawImage(skipBilde, spiller.x, spiller.y, spiller.bredde, spiller.høyde);
+    } else {
+        ctx.fillStyle = spiller.farge;
+        ctx.fillRect(spiller.x, spiller.y, spiller.bredde, spiller.høyde);
+    }
+}</div>
+                    </li>
+                    <li>Repeter for fiender. Du kan ha ulike sprites per rad.</li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 2: Stjernehimmel-bakgrunn</h3>
+                <ol>
+                    <li>Lag en array med tilfeldige stjerner ved oppstart:
+                        <div class="code-example">const stjerner = [];
+for (let i = 0; i &lt; 80; i++) {
+    stjerner.push({
+        x: Math.random() * lerret.width,
+        y: Math.random() * lerret.height,
+        farge: Math.random() &lt; 0.7 ? "white" : "#d946ef",
+        storrelse: Math.random() &lt; 0.8 ? 1 : 2
+    });
+}</div>
+                    </li>
+                    <li>Tegn dem først i hver ramme (etter <code>clearRect</code>):
+                        <div class="code-example">function tegnStjerner() {
+    for (const s of stjerner) {
+        ctx.fillStyle = s.farge;
+        ctx.fillRect(s.x, s.y, s.storrelse, s.storrelse);
+    }
+}</div>
+                    </li>
+                    <li>Bonus: la stjernene flytte seg sakte nedover for parallaks-effekt.</li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 3: Egne lyder</h3>
+                <ol>
+                    <li>Lag eller last ned 3-5 lydfiler som passer ditt tema.</li>
+                    <li>Erstatt de eksisterende lydene i <code>game.js</code>.</li>
+                    <li>Bonus: bakgrunnsmusikk som loop:
+                        <div class="code-example">const musikk = new Audio("lyder/musikk.mp3");
+musikk.loop = true;
+musikk.volume = 0.2;
+// start ved første tastetrykk (nettleser krever interaksjon):
+window.addEventListener("keydown", () =&gt; musikk.play(), { once: true });</div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 4: Fargepalett</h3>
+                <ol>
+                    <li>Velg 4–5 farger som passer sammen. <a href="https://coolors.co/" target="_blank">coolors.co</a> hjelper deg.</li>
+                    <li>Definer dem som konstanter øverst i <code>game.js</code>:
+                        <div class="code-example">const FARGE_BAKGRUNN = "#0a0420";
+const FARGE_SKIP = "#34d399";
+const FARGE_KULE = "#facc15";
+const FARGE_FIENDE_KULE = "#ef4444";</div>
+                    </li>
+                    <li>Bytt ut alle hardkodede farger.</li>
+                    <li>Endre også <code>style.css</code> for å matche.</li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 5: Tema</h3>
+                <ol>
+                    <li>Velg et tema: «cyber», «retro 80-tall», «horror», «vannvettig søtt», «vikingromskip» — det du vil.</li>
+                    <li>La temaet styre alle valgene: farger, lyder, sprites, fonter.</li>
+                    <li>Skriv én setning i en kommentar øverst i <code>game.js</code> som forklarer temaet.</li>
+                </ol>
+            </div>
+
+            <h3>Bonus-utfordringer</h3>
+            <ul>
+                <li>Animér skipet: bytt mellom to sprites for å gi en pulserende motor.</li>
+                <li>Skift bakgrunnen mellom bølger (annen planet for hver bølge).</li>
+                <li>Egen pixel-font — bruk <code>@font-face</code> i CSS og send fonten til canvas med <code>ctx.font</code>.</li>
+            </ul>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Skipet bruker en sprite, ikke et rektangel.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Bakgrunnen har stjerner.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Lydene er valgt av meg.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Fargepaletten er bevisst.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Spillet har et tydelig tema.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Spillet ser unikt ut!</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul6_les2_stil';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

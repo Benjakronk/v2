@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Timere 11 – BOSS: Tre feil!</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #100800; color: #eee; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+    .oppgave-boks { background: #1e1000; border: 2px solid #ff9800; border-radius: 12px; padding: 24px 32px; max-width: 640px; width: 100%; margin-bottom: 32px; box-shadow: 0 0 28px rgba(255,152,0,0.15); }
+    .oppgave-boks h2 { color: #ff9800; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.7; }
+    .oppgave-boks ul { line-height: 2.2; }
+    code { background: #120800; padding: 2px 7px; border-radius: 4px; font-family: 'Courier New', monospace; color: #ffcc80; }
+    h1 { color: #ff9800; font-size: 2rem; margin-bottom: 4px; }
+    .undertittel { color: #553300; margin-bottom: 28px; }
+    .panel { background: #1e1000; border: 1px solid #3a2000; border-radius: 10px; padding: 20px 24px; max-width: 580px; width: 100%; margin-bottom: 22px; }
+    .panel h3 { color: #ff9800; margin-top: 0; }
+    .panel p   { margin: 4px 0 12px; font-size: 0.95rem; color: #775500; }
+    button { background-color: #e65100; color: white; border: none; padding: 10px 22px; font-size: 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 6px 6px 0 0; }
+    .svar { margin-top: 12px; font-size: 1.05rem; min-height: 28px; color: #ffcc80; }
+    .teller { font-size: 2rem; font-weight: bold; color: #ffcc80; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🔥 Timere 11 – BOSS: Tre feil!</h2>
+    <p>En romstasjon har tre tidsstyrte systemer – alle tre er ødelagt. Finn og fiks <strong>tre feil</strong>.</p>
+    <ul>
+      <li>🐛 <strong>Panel 1:</strong> Nedtellingen starter med en gang i stedet for etter 3 sekunder</li>
+      <li>🐛 <strong>Panel 2:</strong> Telleren stopper ikke</li>
+      <li>🐛 <strong>Panel 3:</strong> Varselet vises nesten umiddelbart i stedet for etter 5 sekunder</li>
+    </ul>
+    <p>💡 Bruk det du lærte i oppgave 01, 05 og 02.</p>
+  </div>
+
+  <h1>🛸 Romsstasjonen</h1>
+  <p class="undertittel">Tidsstyrte systemer</p>
+
+  <!-- PANEL 1: funksjon kalt med () i setTimeout -->
+  <div class="panel">
+    <h3>🚀 Panel 1 – Oppskytingsnedtelling</h3>
+    <p>Skal vise «Avfyring!» etter 3 sekunder</p>
+    <button onclick="startNedtelling()">Aktiver</button>
+    <div id="nedtelling-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 2: clearInterval mangler -->
+  <div class="panel">
+    <h3>⏱️ Panel 2 – Misjonstimer</h3>
+    <p>Start og stopp misjonstimeren</p>
+    <button onclick="startMisjon()">Start</button>
+    <button onclick="stoppMisjon()">Stopp</button>
+    <div id="misjon-teller" class="teller">0</div>
+  </div>
+
+  <!-- PANEL 3: forsinkelse i sekunder i stedet for ms -->
+  <div class="panel">
+    <h3>⚠️ Panel 3 – Nødvarsel</h3>
+    <p>Skal vise nødvarsel etter 5 sekunder</p>
+    <button onclick="aktiverNodvarsel()">Aktiver</button>
+    <div id="nodvarsel-ut" class="svar"></div>
+  </div>
+
+  <script>
+    // PANEL 1 – FEIL: visAvfyring() kalles med () – kjører med en gang
+    function startNedtelling() {
+      document.getElementById("nedtelling-ut").innerText = "⏳ Teller ned...";
+      setTimeout(visAvfyring(), 3000);
+    }
+    function visAvfyring() {
+      document.getElementById("nedtelling-ut").innerText = "🚀 AVFYRING!";
+    }
+
+    // PANEL 2 – FEIL: clearInterval mangler i stoppMisjon
+    let misjonSekunder = 0;
+    let misjonId;
+    function startMisjon() {
+      misjonSekunder = 0;
+      clearInterval(misjonId);
+      misjonId = setInterval(function() {
+        misjonSekunder++;
+        document.getElementById("misjon-teller").innerText = misjonSekunder;
+      }, 1000);
+    }
+    function stoppMisjon() {
+      document.getElementById("misjon-teller").innerText = "Stoppet på " + misjonSekunder + "s";
+    }
+
+    // PANEL 3 – FEIL: 5 er sekunder, skal være 5000 millisekunder
+    function aktiverNodvarsel() {
+      document.getElementById("nodvarsel-ut").innerText = "⏳ Sjekker systemer...";
+      setTimeout(function() {
+        document.getElementById("nodvarsel-ut").innerText = "🚨 NØDVARSEL: Trykktap i sektor 4!";
+      }, 5);
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Timere 11 – BOSS: Tre feil!</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #100800; color: #eee; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+    .oppgave-boks { background: #1e1000; border: 2px solid #ff9800; border-radius: 12px; padding: 24px 32px; max-width: 640px; width: 100%; margin-bottom: 32px; box-shadow: 0 0 28px rgba(255,152,0,0.15); }
+    .oppgave-boks h2 { color: #ff9800; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.7; }
+    .oppgave-boks ul { line-height: 2.2; }
+    code { background: #120800; padding: 2px 7px; border-radius: 4px; font-family: 'Courier New', monospace; color: #ffcc80; }
+    h1 { color: #ff9800; font-size: 2rem; margin-bottom: 4px; }
+    .undertittel { color: #553300; margin-bottom: 28px; }
+    .panel { background: #1e1000; border: 1px solid #3a2000; border-radius: 10px; padding: 20px 24px; max-width: 580px; width: 100%; margin-bottom: 22px; }
+    .panel h3 { color: #ff9800; margin-top: 0; }
+    .panel p   { margin: 4px 0 12px; font-size: 0.95rem; color: #775500; }
+    button { background-color: #e65100; color: white; border: none; padding: 10px 22px; font-size: 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 6px 6px 0 0; }
+    .svar { margin-top: 12px; font-size: 1.05rem; min-height: 28px; color: #ffcc80; }
+    .teller { font-size: 2rem; font-weight: bold; color: #ffcc80; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🔥 Timere 11 – BOSS: Tre feil!</h2>
+    <p>En romstasjon har tre tidsstyrte systemer – alle tre er ødelagt. Finn og fiks <strong>tre feil</strong>.</p>
+    <ul>
+      <li>🐛 <strong>Panel 1:</strong> Nedtellingen starter med en gang i stedet for etter 3 sekunder</li>
+      <li>🐛 <strong>Panel 2:</strong> Telleren stopper ikke</li>
+      <li>🐛 <strong>Panel 3:</strong> Varselet vises nesten umiddelbart i stedet for etter 5 sekunder</li>
+    </ul>
+    <p>💡 Bruk det du lærte i oppgave 01, 05 og 02.</p>
+  </div>
+
+  <h1>🛸 Romsstasjonen</h1>
+  <p class="undertittel">Tidsstyrte systemer</p>
+
+  <!-- PANEL 1: funksjon kalt med () i setTimeout -->
+  <div class="panel">
+    <h3>🚀 Panel 1 – Oppskytingsnedtelling</h3>
+    <p>Skal vise «Avfyring!» etter 3 sekunder</p>
+    <button onclick="startNedtelling()">Aktiver</button>
+    <div id="nedtelling-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 2: clearInterval mangler -->
+  <div class="panel">
+    <h3>⏱️ Panel 2 – Misjonstimer</h3>
+    <p>Start og stopp misjonstimeren</p>
+    <button onclick="startMisjon()">Start</button>
+    <button onclick="stoppMisjon()">Stopp</button>
+    <div id="misjon-teller" class="teller">0</div>
+  </div>
+
+  <!-- PANEL 3: forsinkelse i sekunder i stedet for ms -->
+  <div class="panel">
+    <h3>⚠️ Panel 3 – Nødvarsel</h3>
+    <p>Skal vise nødvarsel etter 5 sekunder</p>
+    <button onclick="aktiverNodvarsel()">Aktiver</button>
+    <div id="nodvarsel-ut" class="svar"></div>
+  </div>
+
+  <script>
+    // PANEL 1 – FEIL: visAvfyring() kalles med () – kjører med en gang
+    function startNedtelling() {
+      document.getElementById("nedtelling-ut").innerText = "⏳ Teller ned...";
+      setTimeout(visAvfyring(), 3000);
+    }
+    function visAvfyring() {
+      document.getElementById("nedtelling-ut").innerText = "🚀 AVFYRING!";
+    }
+
+    // PANEL 2 – FEIL: clearInterval mangler i stoppMisjon
+    let misjonSekunder = 0;
+    let misjonId;
+    function startMisjon() {
+      misjonSekunder = 0;
+      clearInterval(misjonId);
+      misjonId = setInterval(function() {
+        misjonSekunder++;
+        document.getElementById("misjon-teller").innerText = misjonSekunder;
+      }, 1000);
+    }
+    function stoppMisjon() {
+      document.getElementById("misjon-teller").innerText = "Stoppet på " + misjonSekunder + "s";
+    }
+
+    // PANEL 3 – FEIL: 5 er sekunder, skal være 5000 millisekunder
+    function aktiverNodvarsel() {
+      document.getElementById("nodvarsel-ut").innerText = "⏳ Sjekker systemer...";
+      setTimeout(function() {
+        document.getElementById("nodvarsel-ut").innerText = "🚨 NØDVARSEL: Trykktap i sektor 4!";
+      }, 5);
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg klarte boss-utfordringen «Timere 11 – BOSS: Tre feil!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='timer_boss';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

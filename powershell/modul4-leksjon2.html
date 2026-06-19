@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: Strenger og formattering</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 2: Strenger og formattering</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forskjellen på <code>"</code> og <code>'</code> rundt strenger</li>
+                    <li>Sette inn variabler i tekst (string interpolation)</li>
+                    <li>Bruke <code>-f</code>-operatoren til å formatere tall og datoer</li>
+                    <li>De viktigste streng-metodene: <code>.ToUpper()</code>, <code>.Replace()</code>, <code>.Split()</code>, <code>.Trim()</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Doble vs enkle anførselstegn</h3>
+            <table class="demo-table">
+                <thead><tr><th>Type</th><th>Variabler erstattes?</th><th>Eksempel</th></tr></thead>
+                <tbody>
+                    <tr><td><code>"..."</code> doble</td><td>Ja</td><td><code>"Hei $navn"</code> → <code>"Hei Anna"</code></td></tr>
+                    <tr><td><code>'...'</code> enkle</td><td>Nei</td><td><code>'Hei $navn'</code> → <code>"Hei $navn"</code> bokstavelig</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Sett inn variabler i tekst</h3>
+            <div class="code-example">$navn = "Ola"
+$alder = 16
+"Hei $navn, du er $alder år."</div>
+
+            <h3>Sett inn et uttrykk: <code>$( ... )</code></h3>
+            <p>Hvis du trenger å regne ut noe inne i en streng:</p>
+            <div class="code-example">"Du er $($alder + 1) år neste år."
+"Filen er $($fil.Length / 1MB) MB"</div>
+
+            <h3>Sammensetting med <code>+</code></h3>
+            <div class="code-example">$førsteNavn = "Anna"
+$etternavn = "Hansen"
+$fullt = $førsteNavn + " " + $etternavn</div>
+
+            <h3>Format-operatoren <code>-f</code></h3>
+            <p>Som <code>printf</code> i andre språk: en mal med plassholdere:</p>
+            <div class="code-example">"{0} er {1} år gammel" -f "Anna", 17
+
+# Tall med 2 desimaler
+"{0:N2}" -f 3.14159           # 3,14
+
+# Tall med tusenskille
+"{0:N0}" -f 1234567           # 1 234 567
+
+# Dato
+"{0:yyyy-MM-dd}" -f (Get-Date)</div>
+
+            <h3>Streng-metoder</h3>
+            <p>Strenger er objekter (husk Modul 3!) med innebygde metoder:</p>
+            <div class="code-example">$tekst = "  Hei verden!  "
+$tekst.Trim()              # "Hei verden!"
+$tekst.ToUpper()           # "  HEI VERDEN!  "
+$tekst.ToLower()           # "  hei verden!  "
+$tekst.Replace("Hei", "Hopp")
+$tekst.Length
+
+"a,b,c,d".Split(",")       # array: "a","b","c","d"
+"En lang setning".Substring(0, 5)  # "En la"</div>
+
+            <h3>Sjekke innhold</h3>
+            <div class="code-example">"rapport_2026.docx".StartsWith("rapport")    # True
+"rapport_2026.docx".EndsWith(".docx")       # True
+"rapport_2026.docx".Contains("2026")        # True</div>
+
+            <h3>Multilinje-strenger (here-strings)</h3>
+            <p>Allerede møtt i Modul 2:</p>
+            <div class="code-example">$brev = @"
+Kjære $navn,
+
+Du må huske å rydde rommet ditt.
+
+Hilsen mor
+"@
+$brev | Set-Content brev.txt</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Tekstbehandling i praksis</h3>
+                <ol>
+                    <li>Lag en variabel <code>$tekst</code> = «Han heter Per og er 14 år gammel.».</li>
+                    <li>Erstatt «Per» med «Pål» og skriv ut.</li>
+                    <li>Gjør hele teksten med store bokstaver.</li>
+                    <li>Tell antall tegn.</li>
+                    <li>Splitt setningen på mellomrom og vis hvert ord på egen linje (bruk <code>%</code> fra Modul 3).</li>
+                    <li>Bruk <code>-f</code> til å skrive ut «Filstørrelse: 12,34 MB» med to desimaler.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS&gt;</span> $tekst = "Han heter Per og er 14 år gammel."
+<span class="ps-prompt">PS&gt;</span> $tekst.Replace("Per", "Pål")
+<span class="ps-prompt">PS&gt;</span> $tekst.ToUpper()
+<span class="ps-prompt">PS&gt;</span> $tekst.Length
+<span class="ps-prompt">PS&gt;</span> $tekst.Split(" ") | % { $_ }
+<span class="ps-prompt">PS&gt;</span> "Filstørrelse: {0:N2} MB" -f 12.345</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Bruk <code>-replace</code> (operator, ikke metode) — den støtter regex: <code>"hei123" -replace "\d+", "###"</code>.</li>
+                    <li>Sjekk om en filtype er gyldig: <code>$navn -match '\.(jpg|png|gif)$'</code>.</li>
+                    <li>Skriv ut dagens dato i tre forskjellige formater med <code>-f</code>.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet forskjellen på <code>"..."</code> og <code>'...'</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har satt inn variabler i en tekst.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>$( ... )</code> for å regne inni en streng.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt minst tre streng-metoder.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har brukt <code>-f</code> til formattering.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul4_les2_strenger';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

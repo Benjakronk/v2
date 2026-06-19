@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: If/else og sammenligning</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 3: If/else og sammenligning</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Bruke <code>if</code>, <code>elseif</code> og <code>else</code> for å ta valg</li>
+                    <li>Kombinere betingelser med <code>-and</code>, <code>-or</code>, <code>-not</code></li>
+                    <li>Bruke <code>switch</code> for mange valg</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>If: gjør noe hvis det er sant</h3>
+            <div class="code-example">$alder = 17
+
+if ($alder -ge 18) {
+    "Du kan stemme."
+}</div>
+
+            <h3>If/else: A eller B</h3>
+            <div class="code-example">if ($alder -ge 18) {
+    "Voksen"
+} else {
+    "Mindreårig"
+}</div>
+
+            <h3>If/elseif/else: flere muligheter</h3>
+            <div class="code-example">if ($alder -lt 13) {
+    "Barn"
+} elseif ($alder -lt 20) {
+    "Tenåring"
+} elseif ($alder -lt 67) {
+    "Voksen"
+} else {
+    "Pensjonist"
+}</div>
+
+            <h3>Sammenligningsoperatorene (repetisjon fra Modul 3)</h3>
+            <p>Du så disse i <code>Where-Object</code>. De fungerer på akkurat samme måte i <code>if</code>:</p>
+            <ul>
+                <li><code>-eq</code>, <code>-ne</code> — lik / ikke lik</li>
+                <li><code>-gt</code>, <code>-ge</code> — større, større eller lik</li>
+                <li><code>-lt</code>, <code>-le</code> — mindre, mindre eller lik</li>
+                <li><code>-like</code>, <code>-notlike</code> — jokertegn-match</li>
+                <li><code>-match</code>, <code>-notmatch</code> — regex-match</li>
+                <li><code>-contains</code>, <code>-in</code> — er verdi i en liste</li>
+            </ul>
+
+            <h3>Kombinere</h3>
+            <div class="code-example">if ($alder -ge 13 -and $alder -le 19) {
+    "Du er tenåring"
+}
+
+if ($navn -eq "Anna" -or $navn -eq "Ola") {
+    "Hei venn!"
+}
+
+if (-not (Test-Path .\config.txt)) {
+    "Mangler config!"
+}</div>
+
+            <h3>switch: flere valg på én gang</h3>
+            <div class="code-example">$dag = (Get-Date).DayOfWeek
+
+switch ($dag) {
+    "Saturday" { "Helg!" }
+    "Sunday"   { "Helg!" }
+    default    { "Hverdag" }
+}</div>
+
+            <h3>Sjekke om en fil finnes før du gjør noe</h3>
+            <p>Et veldig vanlig mønster:</p>
+            <div class="code-example">$fil = ".\rapport.txt"
+
+if (Test-Path $fil) {
+    Get-Content $fil
+} else {
+    "Filen $fil finnes ikke."
+}</div>
+
+            <div class="tip notification-box">
+                Det er ingen <code>?:</code>-operator i Windows PowerShell 5.1. I PS 7+ finnes ternær: <code>$tekst = $alder -ge 18 ? "voksen" : "barn"</code>.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Bygg en filsorterer</h3>
+                <p>Skriv en blokk som tar utgangspunkt i en variabel <code>$fil</code> (et filobjekt fra <code>Get-Item</code> eller <code>Get-ChildItem</code>) og <strong>skriver ut</strong>:</p>
+                <ul>
+                    <li>«Stor fil» hvis over 10 MB</li>
+                    <li>«Middels fil» hvis over 1 MB</li>
+                    <li>«Liten fil» ellers</li>
+                </ul>
+                <p>Test den med en stor og en liten fil.</p>
+                <p>Bonus: skriv også ut «Logg-fil» hvis filtypen er <code>.log</code> uansett størrelse.</p>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">$fil = Get-Item .\testfil.txt
+
+if ($fil.Extension -eq ".log") {
+    "Logg-fil"
+} elseif ($fil.Length -gt 10MB) {
+    "Stor fil"
+} elseif ($fil.Length -gt 1MB) {
+    "Middels fil"
+} else {
+    "Liten fil"
+}</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Kombiner med <code>ForEach-Object</code>: gå gjennom alle filer i en mappe og skriv kategori for hver.</li>
+                    <li>Skriv en <code>switch</code> som mapper filtyper til kategorier: <code>.jpg/.png</code> → "Bilde", <code>.mp3/.wav</code> → "Lyd", osv.</li>
+                    <li>Lag en if-blokk som gjør noe forskjellig avhengig av om <code>(Get-Date).Hour -lt 12</code> eller ikke.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har skrevet en <code>if/else</code>-blokk.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>elseif</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har kombinert betingelser med <code>-and</code> eller <code>-or</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har skrevet en <code>switch</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har brukt <code>Test-Path</code> sammen med <code>if</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul4_les3_if';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

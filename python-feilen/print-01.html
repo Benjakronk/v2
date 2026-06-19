@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print 01 – Glemte anførselstegn</title>
+  <style>
+    body { font-family:"Segoe UI",sans-serif; background:#0d1b2a; color:#eee; display:flex; flex-direction:column; align-items:center; padding:40px 20px; }
+    .oppgave-boks { background:#11253a; border:2px solid #ffd43b; border-radius:12px; padding:24px 32px; max-width:680px; width:100%; margin-bottom:24px; }
+    .oppgave-boks h2 { color:#ffd43b; margin-top:0; }
+    .oppgave-boks p { line-height:1.7; }
+    code { background:#0a1520; padding:2px 7px; border-radius:4px; font-family:"Cascadia Code","Consolas","Courier New",monospace; color:#9cdcfe; }
+    .kode-boks, .forventet { max-width:680px; width:100%; border-radius:10px; margin-bottom:20px; overflow:hidden; border:1px solid #243b52; }
+    .kode-tittel { background:#1b3350; color:#ffd43b; font-family:"Cascadia Code","Consolas",monospace; font-size:.85rem; padding:8px 16px; border-bottom:1px solid #243b52; }
+    pre { margin:0; padding:18px 20px; background:#0a1520; color:#e6e6e6; font-family:"Cascadia Code","Consolas","Courier New",monospace; font-size:.98rem; line-height:1.6; overflow-x:auto; white-space:pre; }
+    .forventet .f-tittel { background:#10331f; color:#7ee0a2; font-size:.85rem; padding:8px 16px; border-bottom:1px solid #1d5236; }
+    .forventet pre { background:#0a1a10; color:#a5d6a7; }
+    .term { color:#888; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🐍 Print 01 – Glemte anførselstegn</h2>
+    <p>Programmet skal skrive ut en hilsen, men det krasjer med en feilmelding.</p>
+    <p><strong>Din oppgave:</strong> Teksten mangler anførselstegn, så Python tror «Hei» er et variabelnavn. Rett opp feilen.</p>
+    <p>💡 Tekst (strenger) må stå inni anførselstegn: "..." eller '...'.</p>
+  </div>
+
+  <div class="kode-boks">
+    <div class="kode-tittel">📄 oppgave.py</div>
+    <pre>print(Hei verden)
+</pre>
+  </div>
+
+  <div class="forventet">
+    <div class="f-tittel">✅ Slik skal terminalen se ut når feilen er rettet</div>
+    <pre><span class="term">$ python oppgave.py</span>
+Hei verden</pre>
+  </div>
+
+<!-- Suite-fremgang + kopier-knapp (autogenerert av build-python-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier Python-koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#ffd43b;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier Python-koden</button>
+<script type="text/plain" id="suite-original-code">print(Hei verden)
+</script>
+<div style="max-width:680px;width:100%;margin:6px auto 50px;background:#11253a;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#ffd43b;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier Python-koden»</strong> øverst til venstre, lim koden inn i en ny <strong>.py</strong>-fil i VSCode (f.eks. <code>oppgave.py</code>), og kjør den i terminalen med <code>python oppgave.py</code>. Les feilmeldingen, rett feilen, og kjør på nytt til utskriften stemmer. Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg fant og fikset feilen i «Print 01 – Glemte anførselstegn»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='python-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen — Python';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='pyf';window.LESSON_ID='print_01';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+</body>
+</html>

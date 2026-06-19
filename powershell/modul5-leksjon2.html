@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Prosesser og tjenester</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 2: Prosesser og tjenester</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Liste prosesser med <code>Get-Process</code></li>
+                    <li>Stoppe en prosess som henger med <code>Stop-Process</code></li>
+                    <li>Liste og styre Windows-tjenester</li>
+                    <li>Starte programmer fra PowerShell med <code>Start-Process</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er en prosess?</h3>
+            <p>Et program som kjører akkurat nå. Hver Chrome-fane, Notisblokk, Spotify er en prosess. Oppgavebehandling viser dem grafisk; PowerShell viser dem som objekter du kan filtrere og bearbeide.</p>
+
+            <h3>Get-Process</h3>
+            <div class="code-example">Get-Process              # alle prosesser
+Get-Process chrome       # bare Chrome
+Get-Process | sort CPU -Desc | select -First 10</div>
+
+            <h3>Egenskaper</h3>
+            <p>Prosess-objektet har bl.a.:</p>
+            <ul>
+                <li><code>Id</code> — prosess-ID (PID)</li>
+                <li><code>Name</code> — navn</li>
+                <li><code>CPU</code> — CPU-tid brukt</li>
+                <li><code>WS</code> — minnebruk (Working Set, i byte)</li>
+                <li><code>StartTime</code> — når den startet</li>
+            </ul>
+
+            <h3>Stop-Process: drep en prosess</h3>
+            <div class="code-example"># Etter navn (alle med samme navn)
+Stop-Process -Name notepad
+
+# Etter PID
+Stop-Process -Id 12345
+
+# Med bekreftelse
+Stop-Process -Name notepad -Confirm</div>
+            <div class="warning-box notification-box">
+                Ikke drep tilfeldige prosesser. Du kan ødelegge ulagrede data eller — i verste fall — destabilisere Windows. Bruk <code>-WhatIf</code> hvis du er usikker.
+            </div>
+
+            <h3>Start-Process: åpne et program</h3>
+            <div class="code-example">Start-Process notepad
+Start-Process notepad .\rapport.txt
+Start-Process "https://www.nrk.no"      # åpner i standard nettleser</div>
+
+            <h3>Tjenester (services)</h3>
+            <p>Tjenester er programmer som kjører i bakgrunnen — for eksempel Windows Update, utskriftskøen, lyd-tjenesten.</p>
+            <div class="code-example">Get-Service              # alle
+Get-Service Spooler      # utskriftskøen
+Get-Service | ? Status -eq Running
+Get-Service | ? Status -eq Stopped | select Name, DisplayName</div>
+
+            <h3>Starte og stoppe tjenester</h3>
+            <div class="code-example">Start-Service -Name Spooler
+Stop-Service -Name Spooler
+Restart-Service -Name Spooler</div>
+            <p>Krever vanligvis at PowerShell kjøres som administrator.</p>
+
+            <h3>Praktisk: hvilke programmer bruker mest minne?</h3>
+            <div class="code-example">Get-Process |
+    sort WS -Descending |
+    select -First 10 Name, Id, @{n="MB"; e={[math]::Round($_.WS / 1MB, 1)}}</div>
+            <p>Dette er en pipeline-toppliste som du nå burde kjenne igjen fra Modul 3 — bare med prosesser i stedet for filer.</p>
+
+            <div class="tip notification-box">
+                <code>@{n="MB"; e={...}}</code> kalles en <em>kalkulert egenskap</em>. Du lager en ny kolonne med navn (<code>n</code>) og uttrykk (<code>e</code>). Slik unngår du å se rå byte-tall.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Bli systemadministrator i ti minutter</h3>
+                <ol>
+                    <li>List de 5 prosessene som bruker mest minne. Vis bare <code>Name</code>, <code>Id</code> og minnet i MB.</li>
+                    <li>Hvor mange prosesser kjører totalt på maskinen din?</li>
+                    <li>Start en Notisblokk fra PowerShell, finn prosessen med <code>Get-Process notepad</code>, og stopp den igjen.</li>
+                    <li>List alle tjenester som er <strong>stoppet</strong>. Hvor mange er det?</li>
+                    <li>Finn tjenesten <code>Spooler</code> (utskriftskøen) og se hvilken status den har.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS&gt;</span> Get-Process | sort WS -Desc | select -First 5 Name, Id, @{n="MB"; e={[math]::Round($_.WS/1MB, 1)}}
+<span class="ps-prompt">PS&gt;</span> (Get-Process).Count
+<span class="ps-prompt">PS&gt;</span> Start-Process notepad
+<span class="ps-prompt">PS&gt;</span> Get-Process notepad
+<span class="ps-prompt">PS&gt;</span> Stop-Process -Name notepad
+<span class="ps-prompt">PS&gt;</span> (Get-Service | ? Status -eq Stopped).Count
+<span class="ps-prompt">PS&gt;</span> Get-Service Spooler</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Bruk <code>Start-Process</code> til å åpne <code>cmd.exe</code> som administrator: bruk <code>-Verb runAs</code>.</li>
+                    <li>Finn ut hvor lenge en prosess har kjørt: <code>(Get-Date) - $proc.StartTime</code>.</li>
+                    <li>Lag et lite skript som dreper alle Notisblokk-prosesser.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har listet alle prosesser med <code>Get-Process</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har stoppet en prosess.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har startet et program med <code>Start-Process</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har sett tjenester med <code>Get-Service</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har laget en topp-N-liste med pipeline.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul5_les2_prosesser';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

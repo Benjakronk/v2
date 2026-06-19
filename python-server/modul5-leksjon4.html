@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: fetch DELETE — slettknapp</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 4: fetch DELETE — slettknapp</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Legge en slett-knapp på hver rad i listen</li>
+                    <li>Sende DELETE-forespørsel til backend</li>
+                    <li>Oppdatere listen etter sletting</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Endre <code>lastTing()</code> så hver rad får en knapp</h3>
+            <div class="code-example">async function lastTing() {
+    status.textContent = "Laster…";
+    liste.innerHTML = "";
+
+    const r = await fetch(`${API}/ting`);
+    const ting = await r.json();
+
+    if (ting.length === 0) {
+        status.textContent = "Skapet er tomt.";
+        return;
+    }
+    status.textContent = "";
+
+    for (const t of ting) {
+        const li = document.createElement("li");
+        li.innerHTML = `
+            &lt;span&gt;
+                &lt;strong&gt;${t.navn}&lt;/strong&gt;
+                &lt;span class="kategori-tag"&gt;${t.kategori}&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;button class="slett-btn" data-id="${t.id}"&gt;✕&lt;/button&gt;
+        `;
+        liste.appendChild(li);
+    }
+}</div>
+
+            <h3>Hva er <code>data-id</code>?</h3>
+            <p><code>data-*</code>-attributter lar oss «feste» informasjon på et HTML-element. Når brukeren trykker, kan vi lese id-en igjen og vite hvilken ting som skal slettes.</p>
+
+            <h3>Lytt på klikk i listen</h3>
+            <p>I stedet for å feste én lytter pr. knapp, fester vi <em>én</em> lytter på <code>&lt;ul&gt;</code> og bruker <strong>event delegation</strong>:</p>
+            <div class="code-example">liste.addEventListener("click", async (e) =&gt; {
+    if (!e.target.classList.contains("slett-btn")) return;
+
+    const id = e.target.dataset.id;
+    if (!confirm("Slette denne tingen?")) return;
+
+    const r = await fetch(`${API}/ting/${id}`, { method: "DELETE" });
+
+    if (r.ok) {
+        await lastTing();
+    } else {
+        alert("Kunne ikke slette.");
+    }
+});</div>
+
+            <h3>Forklaring</h3>
+            <ul>
+                <li><code>e.target</code> — elementet som ble klikket.</li>
+                <li><code>classList.contains("slett-btn")</code> — bare reagér hvis brukeren klikket på sletteknappen, ikke andre deler av raden.</li>
+                <li><code>e.target.dataset.id</code> — leser <code>data-id="3"</code> som <code>"3"</code>.</li>
+                <li><code>confirm(...)</code> — innebygd JS-dialog for ja/nei.</li>
+                <li>URL-en blir <code>/ting/3</code> — det er endepunktet du laget i Modul 4 leksjon 5.</li>
+            </ul>
+
+            <h3>Stilre slette-knappen i <code>style.css</code></h3>
+            <div class="code-example">.slett-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.slett-btn:hover { background: #c0392b; }</div>
+
+            <h3>Test</h3>
+            <ol>
+                <li>Last frontend.</li>
+                <li>Klikk × på en av tingene.</li>
+                <li>Bekreft i dialog-en.</li>
+                <li>Listen oppdaterer — tingen er borte. Refresh siden — fortsatt borte (sletet i databasen).</li>
+            </ol>
+
+            <div class="checkpoint notification-box">
+                Frontend kan nå <strong>lese, lage og slette</strong> ting via API-et ditt. Det er en komplett liten webapp.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Oppdater <code>lastTing()</code> til å bygge inn slettknappen.</li>
+                    <li>Legg til klikk-lytteren med event delegation.</li>
+                    <li>Stilre slettknappen.</li>
+                    <li>Test å slette 2-3 ting.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Hele <code>app.js</code> så langt:</p>
+                    <div class="code-example">const API = "http://127.0.0.1:5000";
+
+const form        = document.getElementById("ny-form");
+const navnInput   = document.getElementById("nytt-navn");
+const kategoriSel = document.getElementById("ny-kategori");
+const liste       = document.getElementById("ting-liste");
+const status      = document.getElementById("status");
+
+async function lastTing() {
+    status.textContent = "Laster…";
+    liste.innerHTML = "";
+    const r = await fetch(`${API}/ting`);
+    const ting = await r.json();
+    if (ting.length === 0) { status.textContent = "Skapet er tomt."; return; }
+    status.textContent = "";
+    for (const t of ting) {
+        const li = document.createElement("li");
+        li.innerHTML = `
+            &lt;span&gt;&lt;strong&gt;${t.navn}&lt;/strong&gt;
+              &lt;span class="kategori-tag"&gt;${t.kategori}&lt;/span&gt;&lt;/span&gt;
+            &lt;button class="slett-btn" data-id="${t.id}"&gt;✕&lt;/button&gt;
+        `;
+        liste.appendChild(li);
+    }
+}
+
+form.addEventListener("submit", async (e) =&gt; {
+    e.preventDefault();
+    const navn = navnInput.value.trim();
+    const kategori = kategoriSel.value;
+    if (!navn) return;
+    const r = await fetch(`${API}/ting`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ navn, kategori })
+    });
+    if (r.ok) { navnInput.value = ""; await lastTing(); }
+    else { const f = await r.json(); alert("Feil: " + f.feil); }
+});
+
+liste.addEventListener("click", async (e) =&gt; {
+    if (!e.target.classList.contains("slett-btn")) return;
+    const id = e.target.dataset.id;
+    if (!confirm("Slette denne tingen?")) return;
+    const r = await fetch(`${API}/ting/${id}`, { method: "DELETE" });
+    if (r.ok) await lastTing();
+    else alert("Kunne ikke slette.");
+});
+
+lastTing();</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Hver rad har en × -knapp.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Klikk åpner en bekreftelsesdialog.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Etter vellykket sletting blir listen oppdatert.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Refresh viser at sletting er permanent.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul5_les4_fetchdel';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

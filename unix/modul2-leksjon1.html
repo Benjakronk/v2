@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Opprette filer og mapper</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 1: Opprette filer og mapper</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage en tom fil med <code>touch</code></li>
+                    <li>Lage en mappe med <code>mkdir</code></li>
+                    <li>Lage flere nivåer på én gang med <code>mkdir -p</code></li>
+                    <li>Bruke gode navngivningsregler i terminalen</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Nå som du finner fram i filsystemet, er neste steg å lage nye filer og mapper.</p>
+
+            <h3>Lage en fil: <code>touch</code></h3>
+            <div class="code-example">touch notater.txt
+touch fil1.txt fil2.txt fil3.txt</div>
+            <p><code>touch</code> lager en tom fil hvis den ikke finnes. Hvis fila allerede finnes, oppdaterer den «sist endret»-tida på fila uten å endre innholdet — det er det den egentlig er laget for.</p>
+
+            <div class="tip notification-box">
+                Du kan lage mange filer på én linje ved å skille navnene med mellomrom: <code>touch a.txt b.txt c.txt</code>.
+            </div>
+
+            <h3>Lage en mappe: <code>mkdir</code></h3>
+            <div class="code-example">mkdir prosjekter
+mkdir Bilder Videoer Dokumenter</div>
+
+            <h3>Lage flere nivåer: <code>mkdir -p</code></h3>
+            <p>Hva hvis du vil lage <code>~/skole/2026/matte/oppgaver/</code> og ingen av mellommappene finnes? Med vanlig <code>mkdir</code> får du feil. Med <code>-p</code> (<em>parents</em>) lager den hele kjeden:</p>
+            <div class="code-example">mkdir -p ~/skole/2026/matte/oppgaver</div>
+
+            <div class="good-practice notification-box">
+                Bruk <code>-p</code> i skript. Da feiler ikke kommandoen om mappa allerede finnes.
+            </div>
+
+            <h3>Navngivningsregler i terminalen</h3>
+            <ul>
+                <li><strong>Unngå mellomrom</strong> i filnavn — bruk <code>-</code> eller <code>_</code> i stedet. <code>min-fil.txt</code> er mye enklere å skrive enn <code>"min fil.txt"</code>.</li>
+                <li><strong>Vær case-sensitiv-bevisst.</strong> På Linux er <code>Notater.txt</code> og <code>notater.txt</code> to ulike filer. På macOS er filsystemet ofte ikke case-sensitivt, men det er det <em>som standard</em> — bygg vaner som virker overalt.</li>
+                <li><strong>Filendelser</strong> (<code>.txt</code>, <code>.sh</code>, <code>.png</code>) er bare en konvensjon. Unix bryr seg ikke — operativsystemet leser filinnholdet for å avgjøre type. Men endelser hjelper deg og programmene rundt deg.</li>
+                <li><strong>Punktum først</strong> = skjult fil. Ikke ved et uhell skriv <code>.viktig.txt</code> hvis du ikke ville hatt en skjult fil.</li>
+            </ul>
+
+            <div class="warning-box notification-box">
+                Hvis du <em>må</em> ha mellomrom i navnet, bruk anførselstegn: <code>mkdir "Mine bilder"</code>. Du kan også escape mellomrommet: <code>mkdir Mine\ bilder</code>.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Lag mappa for kurset</h3>
+                <ol>
+                    <li>Gå til hjemmemappa.</li>
+                    <li>Lag mappa <code>terminal-kurs</code>.</li>
+                    <li>Gå inn i den.</li>
+                    <li>Lag tre tomme filer: <code>notater.txt</code>, <code>oppgave.txt</code>, <code>todo.txt</code>.</li>
+                    <li>Lag underkjeden <code>~/terminal-kurs/leksjoner/modul1/</code> med <em>én</em> kommando.</li>
+                    <li>List alt med <code>ls -la ~/terminal-kurs</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> cd ~
+<span class="unix-prompt">elev@laptop:~$</span> mkdir terminal-kurs
+<span class="unix-prompt">elev@laptop:~$</span> cd terminal-kurs
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> touch notater.txt oppgave.txt todo.txt
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> mkdir -p ~/terminal-kurs/leksjoner/modul1
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> ls -la ~/terminal-kurs
+<span class="unix-output">total 0
+drwxr-xr-x  6 elev  staff  192 May  6 11:00 .
+drwxr-xr-x  9 elev  staff  288 May  6 11:00 ..
+drwxr-xr-x  3 elev  staff   96 May  6 11:00 leksjoner
+-rw-r--r--  1 elev  staff    0 May  6 11:00 notater.txt
+-rw-r--r--  1 elev  staff    0 May  6 11:00 oppgave.txt
+-rw-r--r--  1 elev  staff    0 May  6 11:00 todo.txt</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Bruk <code>touch -t 202401011200 fortidsfil.txt</code> for å gi en fil en helt annen «sist endret»-tid. Sjekk med <code>ls -l</code>.</li>
+                    <li>Lag fem filer på én gang med <em>brace expansion</em>: <code>touch fil{1..5}.txt</code>. Hvor mange filer ble laget?</li>
+                    <li>Hva skjer hvis du kjører <code>mkdir prosjekter</code> to ganger?</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har laget en tom fil med <code>touch</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har laget en mappe med <code>mkdir</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>mkdir -p</code> for nestede mapper.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg vet hvorfor mellomrom i filnavn er upraktisk.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har laget kursmappa for resten av leksjonene.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul2_les1_opprette';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

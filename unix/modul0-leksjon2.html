@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Bli kjent med vinduet</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 2: Bli kjent med vinduet</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Vite hvor du finner terminalen på Linux og macOS</li>
+                    <li>Forstå forskjellen på <code>$</code> (vanlig bruker) og <code>#</code> (root)</li>
+                    <li>Bruke noen avgjørende tastatursnarveier (<kbd>Tab</kbd>, <kbd>↑</kbd>, <kbd>Ctrl+C</kbd>)</li>
+                    <li>Avbryte og rydde i vinduet uten å lukke det</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hvor finner du terminalen?</h3>
+            <p>Avhengig av hvilket system du sitter på:</p>
+            <table class="demo-table">
+                <thead><tr><th>System</th><th>Standardprogram</th><th>Hvordan åpne</th></tr></thead>
+                <tbody>
+                    <tr><td>macOS</td><td>Terminal.app</td><td><kbd>Cmd + Space</kbd> → skriv «Terminal»</td></tr>
+                    <tr><td>macOS (alternativ)</td><td>iTerm2</td><td>Last ned fra iterm2.com — mer fleksibel</td></tr>
+                    <tr><td>Ubuntu / GNOME</td><td>GNOME Terminal</td><td><kbd>Ctrl + Alt + T</kbd></td></tr>
+                    <tr><td>KDE</td><td>Konsole</td><td>Programmenyen → Konsole</td></tr>
+                    <tr><td>Server (SSH)</td><td>—</td><td>Du er allerede i terminalen når du logger inn</td></tr>
+                </tbody>
+            </table>
+
+            <div class="tip notification-box">
+                I VS Code kan du åpne et terminalvindu med <kbd>Ctrl + `</kbd> (backtick). Det bruker samme skall som systemet ditt.
+            </div>
+
+            <h3>Vanlig bruker (<code>$</code>) vs. root (<code>#</code>)</h3>
+            <p>Hvis ledeteksten ender på <code>$</code> (eller <code>%</code> i zsh), er du en vanlig bruker. Du kan gjøre alt i <em>din egen</em> hjemmemappe, men du får ikke endre systemfiler. Hvis ledeteksten ender på <code>#</code>, kjører du som <strong>root</strong> — administratoren som kan endre <em>alt</em>. Det er kraftig og farlig.</p>
+
+            <div class="warning-box notification-box">
+                Du bør så å si aldri jobbe som root i hverdagen. Hvis du trenger root-tilgang for én kommando, sett <code>sudo</code> foran den: <code>sudo apt install ...</code>. Da blir du spurt om passordet ditt og kjører bare den ene kommandoen som administrator.
+            </div>
+
+            <h3>Tastatursnarveier du må kunne</h3>
+            <table class="demo-table">
+                <thead><tr><th>Snarvei</th><th>Hva den gjør</th></tr></thead>
+                <tbody>
+                    <tr><td><kbd>Tab</kbd></td><td>Auto-fullfør kommando eller filnavn</td></tr>
+                    <tr><td><kbd>Tab</kbd> <kbd>Tab</kbd></td><td>Vis alle alternativer hvis flere passer</td></tr>
+                    <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Bla gjennom forrige kommandoer</td></tr>
+                    <tr><td><kbd>Ctrl + C</kbd></td><td>Avbryt kommandoen som kjører</td></tr>
+                    <tr><td><kbd>Ctrl + L</kbd></td><td>Tøm skjermen (samme som <code>clear</code>)</td></tr>
+                    <tr><td><kbd>Ctrl + A</kbd></td><td>Hopp til starten av linja</td></tr>
+                    <tr><td><kbd>Ctrl + E</kbd></td><td>Hopp til slutten av linja</td></tr>
+                    <tr><td><kbd>Ctrl + R</kbd></td><td>Søk bakover i historien</td></tr>
+                    <tr><td><kbd>Ctrl + D</kbd></td><td>Logg ut / lukk skallet (på tom linje)</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Hva skjer hvis noe henger?</h3>
+            <p>Hvis du har skrevet en kommando som ikke vil bli ferdig — kanskje du skrev <code>cat</code> uten filnavn, og terminalen bare står og «venter» — trykk <kbd>Ctrl + C</kbd>. Det avbryter den kjørende kommandoen og gir deg ledeteksten tilbake.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Øv på snarveier</h3>
+                <ol>
+                    <li>Åpne terminalen.</li>
+                    <li>Skriv <code>ec</code> og trykk <kbd>Tab</kbd>. Hva fullfører den til?</li>
+                    <li>Skriv <code>echo Hei</code> og kjør. Trykk så <kbd>↑</kbd> for å hente kommandoen tilbake.</li>
+                    <li>Bytt «Hei» til «Hade» med pil-tastene, og kjør på nytt.</li>
+                    <li>Skriv <code>cat</code> uten argumenter og trykk Enter. Den henger. Trykk <kbd>Ctrl + C</kbd> for å avbryte.</li>
+                    <li>Trykk <kbd>Ctrl + L</kbd> for å tømme skjermen.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> ec<span class="unix-comment">[Tab]</span>
+<span class="unix-prompt">elev@laptop:~$</span> echo Hei
+<span class="unix-output">Hei</span>
+<span class="unix-prompt">elev@laptop:~$</span> echo Hade
+<span class="unix-output">Hade</span>
+<span class="unix-prompt">elev@laptop:~$</span> cat
+<span class="unix-comment">^C</span>
+<span class="unix-prompt">elev@laptop:~$</span> <span class="unix-comment"># Ctrl+L her — skjerm tømt</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Trykk <kbd>Ctrl + R</kbd> og skriv «echo». Hva skjer? Trykk <kbd>Enter</kbd> for å kjøre, eller <kbd>Esc</kbd> for å avbryte.</li>
+                    <li>Søk opp hvordan du endrer fonten i terminalen din. En bredere skrift gjør koden lettere å lese.</li>
+                    <li>Prøv <code>history | tail -20</code> for å se de 20 siste kommandoene dine.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet hvor jeg åpner terminalen på maskinen min.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet forskjellen på <code>$</code> og <code>#</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <kbd>Tab</kbd>-fullføring.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt <kbd>↑</kbd> for å hente forrige kommando.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har avbrutt en kommando med <kbd>Ctrl + C</kbd>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul0_les2_vinduet';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

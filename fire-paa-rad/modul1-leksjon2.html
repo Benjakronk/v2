@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: Et rutenett — liste i liste</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 2: Et rutenett — liste i liste</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå at et rutenett (2D-array) er en <strong>liste av lister</strong></li>
+                    <li>Lage konstantene <code>RADER</code>, <code>KOLONNER</code>, <code>TOM</code>, <code>ROD</code> og <code>GUL</code></li>
+                    <li>Hente ut én celle med <code>brett[rad][kol]</code> — rad først, kolonne etterpå</li>
+                    <li>Vite at rad <code>0</code> er øverst og rad <code>5</code> er nederst</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Forrige leksjon lagde vi <strong>én</strong> rad — en liste med 7 tall. Men brettet har <strong>6 rader</strong> oppå hverandre. Hvordan lagrer vi flere rader? Svaret: vi lager en <strong>liste der hver verdi selv er en liste</strong>. Det kalles et 2D-array, eller bare et rutenett.</p>
+
+            <h3>En liste av lister</h3>
+            <p>Tenk deg at hver rad er en liste, og så legger vi alle radene inn i én stor liste:</p>
+            <div class="code-example">let brett = [
+    [0, 0, 0, 0, 0, 0, 0],   // rad 0  (øverst)
+    [0, 0, 0, 0, 0, 0, 0],   // rad 1
+    [0, 0, 0, 0, 0, 0, 0],   // rad 2
+    [0, 0, 0, 0, 0, 0, 0],   // rad 3
+    [0, 0, 0, 0, 0, 0, 0],   // rad 4
+    [0, 0, 0, 0, 0, 0, 0],   // rad 5  (nederst)
+];</div>
+            <p>Den ytre lista har 6 verdier (én per rad). Hver av de seks verdiene er selv en liste med 7 tall (én per kolonne). Til sammen: 6 × 7 = <strong>42 plasser</strong>.</p>
+
+            <h3>Konstantene vi bruker resten av kurset</h3>
+            <p>I stedet for å huske «6», «7», «0», «1» og «2» overalt, lager vi <strong>navn</strong> på dem med <code>const</code>. Det gjør koden lesbar — <code>ROD</code> er mye tydeligere enn <code>1</code>. Disse fem konstantene skriver du øverst i <code>spill.js</code>:</p>
+            <div class="code-example">const RADER = 6;
+const KOLONNER = 7;
+const TOM = 0;     // 0 betyr en tom plass
+const ROD = 1;     // 1 betyr en rød brikke (spiller 1)
+const GUL = 2;     // 2 betyr en gul brikke (spiller 2)</div>
+            <div class="good-practice notification-box">
+                Konstanter med STORE bokstaver er en vanlig vane for verdier som aldri endres. Når du senere leser <code>brett[rad][kol] === ROD</code>, ser du med en gang at det betyr «er denne cellen rød?».
+            </div>
+
+            <h3>Hente ut én celle: <code>brett[rad][kol]</code></h3>
+            <p>For å peke på én enkelt plass i rutenettet trenger vi <strong>to</strong> tall: hvilken rad, og hvilken kolonne. Vi skriver <strong>rad først</strong>, så kolonne:</p>
+            <div class="code-example">let verdi = brett[rad][kol];</div>
+            <p>Hvorfor i den rekkefølgen? Fordi <code>brett</code> er en liste av rader. <code>brett[2]</code> gir oss <em>rad 2</em> (som er en hel liste). Så plukker vi kolonnen ut av den raden: <code>brett[2][3]</code> er kolonne 3 i rad 2.</p>
+            <div class="tip notification-box">
+                Les det høyt: «brett — rad to — kolonne tre». Den første parentesen velger raden, den andre velger plassen i raden.
+            </div>
+
+            <h3>Rad 0 er øverst, rad 5 er nederst</h3>
+            <p>Dette er viktig for «Fire på rad»: vi tegner brettet ovenfra og ned. <strong>Rad 0 er den øverste linjen</strong>, og <strong>rad 5 er bunnen</strong>. Når en brikke faller, lander den så langt <em>ned</em> som mulig — altså i raden med <em>høyest</em> nummer som fortsatt er tom.</p>
+            <p>Se på dette lille brettet (bare 2 rader for å spare plass), og finn cellene:</p>
+            <div class="code-example">let brett = [
+    [0, 0, 0, 0, 0, 0, 0],   // rad 0
+    [0, 2, 1, 0, 0, 0, 0],   // rad 1
+];
+
+console.log(brett[0][0]);   // 0  (øverst til venstre — tom)
+console.log(brett[1][1]);   // 2  (rad 1, kolonne 1 — gul)
+console.log(brett[1][2]);   // 1  (rad 1, kolonne 2 — rød)</div>
+            <div class="c4-demo">
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle gul"></div><div class="c4-celle rod"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+            </div>
+            <div class="checkpoint notification-box">
+                Med <code>brett[rad][kol]</code> kan vi lese eller skrive hvilken som helst plass på brettet. Det er hele datamodellen vår. Nå mangler vi bare en smart måte å lage de 6 radene på — det kommer i neste leksjon med løkker.
+            </div>
+
+            <div class="exercise">
+                <h4>Liten øvelse: finn cellen</h4>
+                <p>Gitt dette lille rutenettet — hva er <code>brett[5][0]</code>? Og hva ville <code>brett[5][6]</code> vært?</p>
+                <div class="code-example">let brett = [
+    [0, 0, 0, 0, 0, 0, 0],   // rad 0
+    [0, 0, 0, 0, 0, 0, 0],   // rad 1
+    [0, 0, 0, 0, 0, 0, 0],   // rad 2
+    [0, 0, 0, 0, 0, 0, 0],   // rad 3
+    [0, 0, 0, 0, 0, 0, 0],   // rad 4
+    [1, 0, 0, 0, 0, 0, 2],   // rad 5  (nederst)
+];</div>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p><code>brett[5][0]</code> er <code>1</code> — rad 5 (nederste rad), kolonne 0 (helt til venstre): en rød brikke. <code>brett[5][6]</code> er <code>2</code> — samme rad, kolonne 6 (helt til høyre): en gul brikke. Rad først, kolonne sist!</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <p>Skriv i <code>spill.js</code>:</p>
+                <ol>
+                    <li>Skriv de fem konstantene øverst: <code>RADER</code>, <code>KOLONNER</code>, <code>TOM</code>, <code>ROD</code>, <code>GUL</code> (med verdiene 6, 7, 0, 1, 2).</li>
+                    <li>Lag et lite eksempel-brett med <strong>2 rader</strong> for hånd, der det ligger en gul brikke i rad 1, kolonne 2.</li>
+                    <li>Skriv ut <code>brett[0][0]</code> (skal bli 0 — en tom plass øverst til venstre).</li>
+                    <li>Skriv ut <code>brett[1][2]</code> (skal bli 2 — den gule brikken).</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">const RADER = 6;
+const KOLONNER = 7;
+const TOM = 0;
+const ROD = 1;
+const GUL = 2;
+
+let brett = [
+    [0, 0, 0, 0, 0, 0, 0],   // rad 0
+    [0, 0, 2, 0, 0, 0, 0],   // rad 1 — gul i kolonne 2
+];
+
+console.log(brett[0][0]);   // 0
+console.log(brett[1][2]);   // 2</div>
+                    <p>Vi skrev brettet for hånd her bare for å øve. I neste leksjon lar vi en løkke lage alle 6 radene automatisk, så vi slipper å taste 42 nuller.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg forstår at et rutenett er en liste av lister.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har skrevet de fem konstantene <code>RADER</code>, <code>KOLONNER</code>, <code>TOM</code>, <code>ROD</code>, <code>GUL</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet at <code>brett[rad][kol]</code> er rad først, kolonne sist.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg vet at rad 0 er øverst og rad 5 er nederst.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg fikk skrevet ut riktige verdier fra mitt lille eksempel-brett.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har datamodellen i hodet. Nå bruker vi løkker til å bygge hele brettet uten å taste 42 nuller.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul1_les2_rutenett';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

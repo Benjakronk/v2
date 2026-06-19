@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Samle alt + uavgjort + game over</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 5: Samle alt + uavgjort + game over</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Legge til en <code>spilletErSlutt</code>-bryter som stopper spillet</li>
+                    <li>Vise en melding på skjermen med et <code>#melding</code>-element</li>
+                    <li>Skrive <code>brettErFullt()</code> og oppdage <strong>uavgjort</strong></li>
+                    <li>Koble vinnersjekken inn i <code>gjorTrekk()</code> — og se hele to-spiller-spillet ferdig!</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Vinnersjekken er klar, men spillet bryr seg ikke om den ennå — det fortsetter selv etter at noen har fire på rad. Nå <strong>kobler vi alt sammen</strong>: vi stopper spillet ved seier, viser hvem som vant, og oppdager uavgjort. Etter denne leksjonen har du et <strong>komplett spill for to spillere</strong>.</p>
+
+            <h3>En bryter: <code>spilletErSlutt</code></h3>
+            <p>Vi trenger å huske om spillet er ferdig, så ingen kan slippe flere brikker etter at noen har vunnet. Det gjør vi med en <strong>boolsk</strong> variabel (sann/usann) øverst, sammen med de andre tilstandsvariablene:</p>
+            <div class="code-example">let spilletErSlutt = false;</div>
+            <p>Den starter på <code>false</code> (spillet er i gang). Når noen vinner eller det blir uavgjort, setter vi den til <code>true</code>.</p>
+
+            <h3>Et sted å vise meldingen</h3>
+            <p>Vi vil skrive «Rød vant!» eller «Uavgjort!» på skjermen. Da trenger vi et HTML-element å skrive i. Legg til en tom <code>div</code> i <code>index.html</code>, rett under brettet:</p>
+            <div class="code-example">&lt;body&gt;
+    &lt;h1&gt;Fire på rad&lt;/h1&gt;
+    &lt;div id="brett"&gt;&lt;/div&gt;
+    &lt;div id="melding"&gt;&lt;/div&gt;
+    &lt;script src="spill.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</div>
+            <p>I <code>spill.js</code> finner vi det elementet på samme måte som <code>brettEl</code>:</p>
+            <div class="code-example">const meldingEl = document.getElementById("melding");</div>
+            <p>Og vi gir det litt stil i <code>style.css</code> så meldingen blir tydelig:</p>
+            <div class="code-example">#melding { font-size: 1.4em; font-weight: bold; min-height: 1.5em; color: #facc15; }</div>
+            <div class="tip notification-box">
+                <code>min-height: 1.5em;</code> sørger for at <code>#melding</code> tar plass selv når den er tom. Da hopper ikke brettet opp og ned når en melding dukker opp eller forsvinner.
+            </div>
+
+            <h3>Funksjonen <code>brettErFullt()</code></h3>
+            <p>Uavgjort betyr at brettet er fullt uten en vinner. Hvordan vet vi at det er fullt? Hvis det er plass igjen et sted, er den øverste ruta (<code>rad 0</code>) i den kolonnen tom. Så det holder å sjekke om <strong>alle de øverste rutene</strong> er fylt:</p>
+            <div class="code-example">function brettErFullt() {
+    for (let kol = 0; kol &lt; KOLONNER; kol++) {
+        if (brett[0][kol] === TOM) return false;
+    }
+    return true;
+}</div>
+            <p>Vi går gjennom alle kolonnene. Finner vi <strong>én</strong> tom topp-rute, er brettet ikke fullt → <code>return false</code> med en gang. Kommer vi gjennom alle uten å finne en tom, er brettet fullt → <code>return true</code>.</p>
+            <div class="checkpoint notification-box">
+                Vi sjekker bare rad 0 fordi gravitasjonen fyller kolonnene nedenfra. Er topp-ruta fylt, må alt under også være fylt. Smart og raskt!
+            </div>
+
+            <h3>Oppgrader <code>gjorTrekk()</code></h3>
+            <p>Nå kobler vi alt inn i <code>gjorTrekk()</code>. Fra Modul 2 gjorde den: finn ledig rad → legg brikke → tegn → bytt tur. Nå legger vi til to sjekker <strong>etter</strong> at brikken er tegnet, og en sperre helt på toppen:</p>
+            <div class="code-example">function gjorTrekk(kol) {
+    if (spilletErSlutt) return;
+    const rad = finnLedigRad(kol);
+    if (rad === -1) return;
+
+    brett[rad][kol] = aktivSpiller;
+    tegnBrett();
+
+    if (sjekkVinner(rad, kol)) {
+        spilletErSlutt = true;
+        const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+        meldingEl.textContent = navn + " vant! 🎉";
+        return;
+    }
+
+    if (brettErFullt()) {
+        spilletErSlutt = true;
+        meldingEl.textContent = "Uavgjort!";
+        return;
+    }
+
+    byttTur();
+}</div>
+            <p>Linje for linje, det nye:</p>
+            <ul>
+                <li><code>if (spilletErSlutt) return;</code> øverst — er spillet ferdig, gjør vi ingenting. Ingen flere brikker etter en seier.</li>
+                <li>Etter at brikken er lagt og tegnet, spør vi <code>sjekkVinner(rad, kol)</code>. Hvis sann: sett <code>spilletErSlutt = true</code>, finn navnet på spilleren som nettopp trakk, skriv «… vant! 🎉», og <code>return</code> (vi bytter <strong>ikke</strong> tur).</li>
+                <li><code>const navn = aktivSpiller === ROD ? "Rød" : "Gul";</code> — en kort «hvis–ellers» (ternæroperatoren): er <code>aktivSpiller</code> lik <code>ROD</code>, blir navnet «Rød», ellers «Gul».</li>
+                <li>Ingen vant? Da sjekker vi <code>brettErFullt()</code>. Er det fullt: «Uavgjort!» og <code>return</code>.</li>
+                <li>Bare hvis ingen vant <em>og</em> brettet ikke er fullt, kjører vi <code>byttTur()</code> som vanlig.</li>
+            </ul>
+            <div class="checkpoint notification-box">
+                Rekkefølgen er viktig: vi sjekker <strong>vinner først</strong>, så uavgjort, og bytter tur <strong>sist</strong>. Slik unngår vi å bytte tur etter at spillet er over, og en vinner på siste brikke blir riktig oppdaget som seier (ikke uavgjort).
+            </div>
+
+            <h3><code>byttTur()</code> er fortsatt bare en bryter</h3>
+            <p><code>byttTur()</code> endrer seg ikke i denne modulen — den veksler bare hvem som har tur:</p>
+            <div class="code-example">function byttTur() {
+    aktivSpiller = (aktivSpiller === ROD) ? GUL : ROD;
+}</div>
+            <div class="tip notification-box">
+                Vi viser ennå ikke «hvem sin tur det er» på skjermen — det (turvisning) kommer i Modul 4. Her holder vi <code>byttTur()</code> så enkel som mulig.
+            </div>
+
+            <h3>Sperr klikket også</h3>
+            <p>Til slutt: når spillet er slutt, skal klikk på brettet heller ikke gjøre noe. Vi legger samme sperre i klikk-lytteren:</p>
+            <div class="code-example">brettEl.addEventListener("click", (e) =&gt; {
+    if (spilletErSlutt) return;
+    const kol = Number(e.target.dataset.kolonne);
+    if (Number.isNaN(kol)) return;
+    gjorTrekk(kol);
+});</div>
+
+            <h3>🎉 Hele <code>spill.js</code> så langt</h3>
+            <p>Nå har vi fortjent å se <strong>alt sammen</strong>. Dette er hele <code>spill.js</code> akkurat nå — et fullt fungerende <strong>to-spiller-spill</strong> med gravitasjon, turbytte, vinnersjekk, seiermelding og uavgjort:</p>
+            <div class="code-example">// ===== Konstanter =====
+const RADER = 6;
+const KOLONNER = 7;
+const TOM = 0;
+const ROD = 1;
+const GUL = 2;
+
+// ===== Tilstand =====
+let brett = [];
+let aktivSpiller = ROD;
+let spilletErSlutt = false;
+
+// ===== HTML-elementer =====
+const brettEl = document.getElementById("brett");
+const meldingEl = document.getElementById("melding");
+
+// ===== Datamodellen =====
+function lagBrett() {
+    brett = [];
+    for (let rad = 0; rad &lt; RADER; rad++) {
+        const radListe = [];
+        for (let kol = 0; kol &lt; KOLONNER; kol++) {
+            radListe.push(TOM);
+        }
+        brett.push(radListe);
+    }
+}
+
+// ===== Tegn brettet =====
+function tegnBrett() {
+    brettEl.innerHTML = "";
+    for (let rad = 0; rad &lt; RADER; rad++) {
+        for (let kol = 0; kol &lt; KOLONNER; kol++) {
+            const celle = document.createElement("div");
+            celle.className = "celle";
+            if (brett[rad][kol] === ROD) celle.classList.add("rod");
+            else if (brett[rad][kol] === GUL) celle.classList.add("gul");
+            celle.dataset.rad = rad;
+            celle.dataset.kolonne = kol;
+            brettEl.appendChild(celle);
+        }
+    }
+}
+
+// ===== Gravitasjon =====
+function finnLedigRad(kol) {
+    for (let rad = RADER - 1; rad &gt;= 0; rad--) {
+        if (brett[rad][kol] === TOM) {
+            return rad;
+        }
+    }
+    return -1;   // kolonnen er full
+}
+
+// ===== Et trekk =====
+function gjorTrekk(kol) {
+    if (spilletErSlutt) return;
+    const rad = finnLedigRad(kol);
+    if (rad === -1) return;
+
+    brett[rad][kol] = aktivSpiller;
+    tegnBrett();
+
+    if (sjekkVinner(rad, kol)) {
+        spilletErSlutt = true;
+        const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+        meldingEl.textContent = navn + " vant! 🎉";
+        return;
+    }
+
+    if (brettErFullt()) {
+        spilletErSlutt = true;
+        meldingEl.textContent = "Uavgjort!";
+        return;
+    }
+
+    byttTur();
+}
+
+// ===== Bytt tur =====
+function byttTur() {
+    aktivSpiller = (aktivSpiller === ROD) ? GUL : ROD;
+}
+
+// ===== Vinnersjekk =====
+function tellRetning(rad, kol, dRad, dKol, spiller) {
+    let antall = 0;
+    let r = rad + dRad;
+    let k = kol + dKol;
+    while (r &gt;= 0 &amp;&amp; r &lt; RADER &amp;&amp; k &gt;= 0 &amp;&amp; k &lt; KOLONNER &amp;&amp; brett[r][k] === spiller) {
+        antall++;
+        r += dRad;
+        k += dKol;
+    }
+    return antall;
+}
+
+function sjekkVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    if (spiller === TOM) return false;
+    const retninger = [
+        [[0, 1], [0, -1]],    // vannrett
+        [[1, 0], [-1, 0]],    // loddrett
+        [[1, 1], [-1, -1]],   // diagonal ↘ / ↖
+        [[1, -1], [-1, 1]],   // diagonal ↙ / ↗
+    ];
+    for (const [a, b] of retninger) {
+        const total = 1
+            + tellRetning(rad, kol, a[0], a[1], spiller)
+            + tellRetning(rad, kol, b[0], b[1], spiller);
+        if (total &gt;= 4) return true;
+    }
+    return false;
+}
+
+function brettErFullt() {
+    for (let kol = 0; kol &lt; KOLONNER; kol++) {
+        if (brett[0][kol] === TOM) return false;
+    }
+    return true;
+}
+
+// ===== Klikk på brettet =====
+brettEl.addEventListener("click", (e) =&gt; {
+    if (spilletErSlutt) return;
+    const kol = Number(e.target.dataset.kolonne);
+    if (Number.isNaN(kol)) return;
+    gjorTrekk(kol);
+});
+
+// ===== Start =====
+lagBrett();
+tegnBrett();</div>
+            <div class="checkpoint notification-box">
+                Dette er et <strong>helt spill</strong> for to spillere på samme maskin. To venner kan sette seg foran skjermen og spille en ekte runde fire på rad — med seier og uavgjort. I Modul 4 gjør vi det penere (turvisning, marker vinnerbrikkene, poengtavle), og i Modul 5 bygger vi en datamaskin å spille mot alene.
+            </div>
+
+            <div class="exercise">
+                <h3>Liten øvelse: hvorfor sperren øverst?</h3>
+                <p>Hvorfor har vi <code>if (spilletErSlutt) return;</code> helt øverst i <code>gjorTrekk()</code>? Hva kunne skjedd uten den, etter at noen har vunnet?</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>Uten sperren kunne spillerne fortsatt slippe brikker etter seieren. Da ville brettet endre seg etter at vinneren er kåret, meldingen kunne bli overskrevet, og en allerede avgjort kamp ville rote seg til. <code>if (spilletErSlutt) return;</code> sørger for at <code>gjorTrekk()</code> gjør <strong>ingenting</strong> når spillet er over — brettet fryses i sluttstillingen.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg <code>let spilletErSlutt = false;</code> øverst blant tilstandsvariablene.</li>
+                    <li>Legg <code>&lt;div id="melding"&gt;&lt;/div&gt;</code> under brettet i <code>index.html</code>, og <code>const meldingEl = document.getElementById("melding");</code> i <code>spill.js</code>. Legg <code>#melding</code>-regelen i <code>style.css</code>.</li>
+                    <li>Skriv <code>brettErFullt()</code>.</li>
+                    <li>Oppgrader <code>gjorTrekk()</code> med sperren øverst og vinner- og uavgjort-grenene.</li>
+                    <li>Legg <code>if (spilletErSlutt) return;</code> i klikk-lytteren.</li>
+                    <li><strong>Spill en hel runde til to:</strong> få fire på rad og se «Rød vant! 🎉» eller «Gul vant! 🎉». Sjekk at brettet fryser etterpå.</li>
+                    <li><strong>Test uavgjort:</strong> fyll hele brettet uten fire på rad — du skal se «Uavgjort!». (Tips: det er lettere å teste uavgjort ved å sette brikker fra konsollen.)</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Den komplette <code>spill.js</code> for denne modulen er nettopp den du ser i fagstoffet over («Hele <code>spill.js</code> så langt»). De viktigste nye bitene:</p>
+                    <div class="code-example">let spilletErSlutt = false;
+const meldingEl = document.getElementById("melding");
+
+function brettErFullt() {
+    for (let kol = 0; kol &lt; KOLONNER; kol++) {
+        if (brett[0][kol] === TOM) return false;
+    }
+    return true;
+}
+
+function gjorTrekk(kol) {
+    if (spilletErSlutt) return;
+    const rad = finnLedigRad(kol);
+    if (rad === -1) return;
+
+    brett[rad][kol] = aktivSpiller;
+    tegnBrett();
+
+    if (sjekkVinner(rad, kol)) {
+        spilletErSlutt = true;
+        const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+        meldingEl.textContent = navn + " vant! 🎉";
+        return;
+    }
+
+    if (brettErFullt()) {
+        spilletErSlutt = true;
+        meldingEl.textContent = "Uavgjort!";
+        return;
+    }
+
+    byttTur();
+}</div>
+                    <p>Og <code>index.html</code> har nå <code>&lt;div id="melding"&gt;&lt;/div&gt;</code> mellom brettet og script-taggen. Spiller du en runde der rød får fire på rad nederst, ser du noe slikt:</p>
+                    <div class="c4-demo">
+                        <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                        <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                        <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                        <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                        <div class="c4-celle"></div><div class="c4-celle gul"></div><div class="c4-celle gul"></div><div class="c4-celle gul"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                        <div class="c4-celle"></div><div class="c4-celle rod vinner"></div><div class="c4-celle rod vinner"></div><div class="c4-celle rod vinner"></div><div class="c4-celle rod vinner"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    </div>
+                    <p>Meldingen viser «Rød vant! 🎉», og brettet fryser — flere klikk gjør ingenting. Du har et komplett to-spiller-spill!</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har <code>let spilletErSlutt = false;</code> og et <code>#melding</code>-element (HTML, CSS og <code>meldingEl</code>).</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har skrevet <code>brettErFullt()</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> <code>gjorTrekk()</code> har sperren øverst og både vinner- og uavgjort-grenen.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har spilt en runde til seier og sett seiermeldingen, og brettet fryser etterpå.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har testet at fullt brett uten vinner gir «Uavgjort!».</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer — Modul 3 er ferdig!</strong> Du har bygd <strong>et komplett spill for to spillere</strong>: gravitasjon, turbytte, vinnersjekk i alle fire retninger, seiermelding og uavgjort. I Modul 4 gjør vi to-spiller-versjonen ordentlig fin med turvisning, markerte vinnerbrikker og poengtavle.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul3_les5_samle';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

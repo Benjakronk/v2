@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: Marker de vinnende brikkene</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 2: Marker de vinnende brikkene</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Finne en bestemt celle på skjermen med <code>querySelector</code> og en attributt-velger</li>
+                    <li>Bygge tekst med <em>backticks</em> (maler) for å peke på <code>data-rad</code> og <code>data-kolonne</code></li>
+                    <li>Skrive <code>markerVinner()</code> som finner de fire vinnerbrikkene og lar dem lyse opp</li>
+                    <li>Forstå hvorfor vi samler celler i <strong>begge</strong> retninger fra den siste brikken</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Når noen vinner, står det riktignok «Rød vant!» i meldingsfeltet — men hvilke fire brikker var det egentlig som vant? Nå lar vi de fire seierbrikkene <strong>lyse opp</strong> med en hvit glød, så det er tydelig hvor raden gikk.</p>
+
+            <h3>En CSS-klasse for vinnerne</h3>
+            <p>Først lager vi utseendet. Vi legger til en regel i <code>style.css</code> som gir en celle en hvit glød når den har klassen <code>vinner</code>:</p>
+            <div class="code-example">.celle.vinner { box-shadow: 0 0 0 4px white, 0 0 16px 4px white; }</div>
+            <p>Nå er planen enkel: <em>finn de fire vinnerbrikkene og gi hver av dem klassen <code>vinner</code></em>. Da tegner CSS-en gløden automatisk. Her er et brett der de fire gule lyser:</p>
+            <div class="c4-demo">
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle rod"></div><div class="c4-celle rod"></div><div class="c4-celle"></div><div class="c4-celle rod"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle gul vinner"></div><div class="c4-celle gul vinner"></div><div class="c4-celle gul vinner"></div><div class="c4-celle gul vinner"></div><div class="c4-celle rod"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+            </div>
+
+            <h3>Hvordan finne riktig celle på skjermen?</h3>
+            <p>Husk fra Modul 1 at <code>tegnBrett()</code> gir hver celle to data-attributter:</p>
+            <div class="code-example">celle.dataset.rad = rad;
+celle.dataset.kolonne = kol;</div>
+            <p>I HTML blir det til <code>data-rad="5"</code> og <code>data-kolonne="3"</code>. Det betyr at vi kan <strong>søke opp</strong> en celle ut fra hvilken rad og kolonne den er. Til det bruker vi <code>querySelector</code> med en <em>attributt-velger</em>:</p>
+            <div class="code-example">const celle = brettEl.querySelector('[data-rad="5"][data-kolonne="3"]');</div>
+            <p>Dette betyr: «finn elementet inni <code>brettEl</code> som har både <code>data-rad="5"</code> og <code>data-kolonne="3"</code>». Det finnes nøyaktig én slik celle — brikken nederst i kolonne 3.</p>
+            <div class="tip notification-box">
+                <code>getElementById</code> finner ett element ut fra <code>id</code>. <code>querySelector</code> er mer fleksibel: den tar en hvilken som helst CSS-velger, også attributt-velgere som <code>[data-rad="5"]</code>. Vi søker innenfor <code>brettEl</code> så vi bare leter blant brettets celler.
+            </div>
+
+            <h3>Bygg velgeren med backticks</h3>
+            <p>Tallene 5 og 3 over er hardkodet. Men vi vil søke etter <em>variable</em> rader og kolonner. Da bruker vi <strong>backticks</strong> (<code>`...`</code>) — en spesiell type tekst der vi kan lime inn variabler med <code>${...}</code>:</p>
+            <div class="code-example">const vr = 5;   // vinner-rad
+const vk = 3;   // vinner-kolonne
+const velger = `[data-rad="${vr}"][data-kolonne="${vk}"]`;
+// velger blir: [data-rad="5"][data-kolonne="3"]</div>
+            <p>Backtick-teksten setter inn verdien av <code>vr</code> og <code>vk</code> der <code>${...}</code> står. Det er mye ryddigere enn å lime sammen biter med <code>+</code> og masse anførselstegn. Så finner vi cellen og gir den klassen:</p>
+            <div class="code-example">const celle = brettEl.querySelector(`[data-rad="${vr}"][data-kolonne="${vk}"]`);
+if (celle) celle.classList.add("vinner");</div>
+
+            <h3>Hvilke fire celler skal lyse?</h3>
+            <p>Vi vet allerede at det <em>finnes</em> fire på rad (<code>sjekkVinner</code> sa ja). Nå må vi finne ut <strong>hvilke</strong> fire. Vi starter på brikken som nettopp ble lagt, og leter langs hver av de fire grunnretningene:</p>
+            <div class="code-example">const retninger = [[0, 1], [1, 0], [1, 1], [1, -1]];
+//                vannrett  loddrett  diag↘   diag↙</div>
+            <p>Legg merke til at dette er bare <strong>fire</strong> retninger, ikke åtte. Grunnen er at vi for hver retning går <em>begge veier</em> ut fra brikken: <code>[0, 1]</code> dekker både høyre og venstre, fordi vi også leter langs <code>[0, -1]</code> ved å trekke fra i stedet for å legge til.</p>
+
+            <h3>Funksjonen <code>markerVinner()</code></h3>
+            <p>For hver retning samler vi en liste <code>celler</code> som starter med den lagte brikken. Så går vi framover så lenge naboen har samme farge, og deretter bakover på samme måte. Hvis lista til slutt har minst fire celler, har vi funnet vinnerlinja — vi lyser dem opp og er ferdige:</p>
+            <div class="code-example">function markerVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    const retninger = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    for (const [dRad, dKol] of retninger) {
+        const celler = [[rad, kol]];
+        let r = rad + dRad, k = kol + dKol;
+        while (r &gt;= 0 && r &lt; RADER && k &gt;= 0 && k &lt; KOLONNER && brett[r][k] === spiller) {
+            celler.push([r, k]); r += dRad; k += dKol;
+        }
+        r = rad - dRad; k = kol - dKol;
+        while (r &gt;= 0 && r &lt; RADER && k &gt;= 0 && k &lt; KOLONNER && brett[r][k] === spiller) {
+            celler.push([r, k]); r -= dRad; k -= dKol;
+        }
+        if (celler.length &gt;= 4) {
+            for (const [vr, vk] of celler) {
+                const celle = brettEl.querySelector(`[data-rad="${vr}"][data-kolonne="${vk}"]`);
+                if (celle) celle.classList.add("vinner");
+            }
+            return;
+        }
+    }
+}</div>
+            <p>Den første <code>while</code>-løkka går <em>framover</em> (legger til <code>dRad</code>/<code>dKol</code>), den andre går <em>bakover</em> (trekker fra). Begge stopper så snart de går utenfor brettet eller treffer en annen farge. <code>return</code> til slutt sørger for at vi ikke fortsetter å lete etter flere linjer når vi har funnet én.</p>
+            <div class="checkpoint notification-box">
+                <code>markerVinner</code> er nær i slekt med <code>tellRetning</code>/<code>sjekkVinner</code> fra Modul 3. Forskjellen: der <em>telte</em> vi for å avgjøre om noen vant, her <em>samler</em> vi de faktiske cellene så vi kan tegne dem.
+            </div>
+
+            <h3>Kall den når noen vinner</h3>
+            <p>Vi kaller <code>markerVinner(rad, kol)</code> i vinner-grenen av <code>gjorTrekk</code> — rett etter at vi har satt <code>spilletErSlutt</code>:</p>
+            <div class="code-example">if (sjekkVinner(rad, kol)) {
+    spilletErSlutt = true;
+    markerVinner(rad, kol);
+    const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+    meldingEl.textContent = navn + " vant! 🎉";
+    return;
+}</div>
+
+            <div class="exercise">
+                <h3>Liten øvelse: hvorfor begge veier?</h3>
+                <p>Tenk deg fire røde på rad vannrett i kolonnene 2, 3, 4, 5. Spilleren la den <strong>siste</strong> brikken i kolonne 4 — altså <em>midt inne</em> i rekka. Hvis vi bare lette <em>framover</em> (mot høyre) fra kolonne 4, hvor mange brikker ville vi funnet? Hvorfor trenger vi også å lete bakover?</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>Framover fra kolonne 4 finner vi bare kolonne 4 og 5 — to brikker. Vi ville aldri nådd fire, og ingen lyste opp. Den siste brikken kan havne hvor som helst i rekka, også i midten. Derfor leter vi <strong>både framover og bakover</strong> fra den, og legger sammen begge sider. Da finner vi hele rekka uansett hvor den siste brikken landet.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg <code>.celle.vinner { box-shadow: 0 0 0 4px white, 0 0 16px 4px white; }</code> i <code>style.css</code>.</li>
+                    <li>Skriv funksjonen <code>markerVinner(rad, kol)</code> i <code>spill.js</code>, akkurat som over.</li>
+                    <li>Kall <code>markerVinner(rad, kol)</code> i vinner-grenen av <code>gjorTrekk</code>, rett etter <code>spilletErSlutt = true;</code>.</li>
+                    <li><strong>Test:</strong> spill til noen får fire på rad. De fire brikkene skal nå lyse hvitt — prøv både en vannrett, en loddrett og en diagonal seier.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p><strong><code>style.css</code></strong>:</p>
+                    <div class="code-example">.celle.vinner { box-shadow: 0 0 0 4px white, 0 0 16px 4px white; }</div>
+                    <p><strong><code>spill.js</code></strong> — funksjonen:</p>
+                    <div class="code-example">function markerVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    const retninger = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    for (const [dRad, dKol] of retninger) {
+        const celler = [[rad, kol]];
+        let r = rad + dRad, k = kol + dKol;
+        while (r &gt;= 0 && r &lt; RADER && k &gt;= 0 && k &lt; KOLONNER && brett[r][k] === spiller) {
+            celler.push([r, k]); r += dRad; k += dKol;
+        }
+        r = rad - dRad; k = kol - dKol;
+        while (r &gt;= 0 && r &lt; RADER && k &gt;= 0 && k &lt; KOLONNER && brett[r][k] === spiller) {
+            celler.push([r, k]); r -= dRad; k -= dKol;
+        }
+        if (celler.length &gt;= 4) {
+            for (const [vr, vk] of celler) {
+                const celle = brettEl.querySelector(`[data-rad="${vr}"][data-kolonne="${vk}"]`);
+                if (celle) celle.classList.add("vinner");
+            }
+            return;
+        }
+    }
+}</div>
+                    <p>Og vinner-grenen i <code>gjorTrekk</code>:</p>
+                    <div class="code-example">if (sjekkVinner(rad, kol)) {
+    spilletErSlutt = true;
+    markerVinner(rad, kol);
+    const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+    meldingEl.textContent = navn + " vant! 🎉";
+    return;
+}</div>
+                    <p>Det er viktig at <code>markerVinner</code> kalles <em>før</em> <code>return</code> — ellers hopper vi ut av funksjonen før brikkene rekker å lyse.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har lagt til <code>.celle.vinner</code>-regelen i <code>style.css</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg forstår <code>querySelector</code> med en attributt-velger som <code>[data-rad="5"]</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg forstår backticks og <code>${...}</code> til å bygge velgeren.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg vet hvorfor vi samler celler både framover og bakover.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> De fire vinnerbrikkene lyser opp når noen vinner.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Seieren synes nå tydelig på brettet. I neste leksjon lager vi en poengtavle og en «Nytt spill»-knapp.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul4_les2_marker_vinner';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

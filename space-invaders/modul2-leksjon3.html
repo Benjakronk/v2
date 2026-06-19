@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Kollisjonsdeteksjon</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 3: Kollisjonsdeteksjon</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå rektangel-mot-rektangel-kollisjon (AABB)</li>
+                    <li>Detektere når en kule treffer en fiende</li>
+                    <li>Fjerne både kula og fienden ved treff</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>AABB — Axis-Aligned Bounding Box</h3>
+            <p>To rektangler overlapper når <em>alle</em> disse er sanne:</p>
+            <ul>
+                <li>Venstre kant av A er lenger til venstre enn høyre kant av B</li>
+                <li>Høyre kant av A er lenger til høyre enn venstre kant av B</li>
+                <li>Topp kant av A er over bunnkanten av B</li>
+                <li>Bunnkant av A er under toppkanten av B</li>
+            </ul>
+
+            <h3>I kode</h3>
+            <div class="code-example">function kolliderer(a, b) {
+    return a.x &lt; b.x + b.bredde &amp;&amp;
+           a.x + a.bredde &gt; b.x &amp;&amp;
+           a.y &lt; b.y + b.høyde &amp;&amp;
+           a.y + a.høyde &gt; b.y;
+}</div>
+
+            <h3>Hvordan tenke om dette?</h3>
+            <p>Tenk på det <em>motsatte</em>: når kolliderer de <strong>ikke</strong>?</p>
+            <ul>
+                <li>A er helt til venstre for B (A er ferdig før B starter)</li>
+                <li>A er helt til høyre for B</li>
+                <li>A er helt over B</li>
+                <li>A er helt under B</li>
+            </ul>
+            <p>Hvis ingen av disse er sanne — så overlapper de.</p>
+
+            <h3>Sjekk alle kuler mot alle fiender</h3>
+            <div class="code-example">function sjekkKollisjoner() {
+    for (let i = kuler.length - 1; i &gt;= 0; i--) {
+        const k = kuler[i];
+        for (const f of fiender) {
+            if (!f.levende) continue;
+            if (kolliderer(k, f)) {
+                f.levende = false;
+                kuler.splice(i, 1);   // fjern kula
+                break;                // én kule treffer én fiende
+            }
+        }
+    }
+}</div>
+
+            <h3>Hvorfor baklengs i kuler-løkka?</h3>
+            <p>Vi sletter elementer fra arrayen mens vi løper gjennom den. Hvis vi går forfra og bruker indeks, hopper vi over elementer. Baklengs er trygt — vi har allerede passert det vi sletter.</p>
+
+            <h3>Hvorfor <code>levende = false</code> i stedet for <code>splice</code>?</h3>
+            <p>Vi bruker <code>levende</code>-flagget for fiender (i stedet for å slette dem fra arrayen) fordi:</p>
+            <ul>
+                <li>Posisjonen i arrayen påvirker kollisjonsdeteksjonens tidskompleksitet — men 50 elementer er ingenting.</li>
+                <li>Hvis vi slettet ville de gjenværende fiendenes indekser endret seg, og det blir vanskelig hvis du senere vil ha logikk basert på rad/kolonne.</li>
+                <li>Det er enklere å resette formasjonen mellom bølger ved å sette <code>levende = true</code>.</li>
+            </ul>
+
+            <h3>Kall fra spillSteg</h3>
+            <div class="code-example">function spillSteg() {
+    ctx.clearRect(0, 0, lerret.width, lerret.height);
+
+    oppdaterSpiller();
+    oppdaterKuler();
+    fjernDødeKuler();
+    oppdaterFiender();
+    sjekkKollisjoner();          // 👈 ny
+
+    tegnFiender();
+    tegnSpiller();
+    tegnKuler();
+
+    requestAnimationFrame(spillSteg);
+}</div>
+
+            <h3>Test</h3>
+            <p>Skyt mot fiendene. Når en kule treffer en fiende: begge forsvinner. </p>
+
+            <div class="tip notification-box">
+                Du kan teste at AABB-funksjonen er riktig ved å logge i konsollen: <code>console.log(kolliderer({x:0,y:0,bredde:10,høyde:10}, {x:5,y:5,bredde:10,høyde:10}))</code> skal gi <code>true</code>.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Skriv <code>kolliderer</code>-funksjonen.</li>
+                    <li>Skriv <code>sjekkKollisjoner</code>.</li>
+                    <li>Kall den fra <code>spillSteg</code>.</li>
+                    <li>Skyt fiender og bekreft at de forsvinner.</li>
+                    <li>Test at formasjonen fortsetter å bevege seg riktig selv etter at fiender forsvinner — kant-detekteringen skal fortsatt funke.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">// game.js — nye deler
+function kolliderer(a, b) {
+    return a.x &lt; b.x + b.bredde &amp;&amp;
+           a.x + a.bredde &gt; b.x &amp;&amp;
+           a.y &lt; b.y + b.høyde &amp;&amp;
+           a.y + a.høyde &gt; b.y;
+}
+
+function sjekkKollisjoner() {
+    for (let i = kuler.length - 1; i &gt;= 0; i--) {
+        const k = kuler[i];
+        for (const f of fiender) {
+            if (!f.levende) continue;
+            if (kolliderer(k, f)) {
+                f.levende = false;
+                kuler.splice(i, 1);
+                break;
+            }
+        }
+    }
+}</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har en <code>kolliderer</code>-funksjon.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Kuler ødelegger fiender ved treff.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Både kula og fienden forsvinner.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Formasjonen fortsetter å fungere selv med hull i.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg forstår hvorfor vi løper baklengs i kuler-løkka.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du kan nå nedkjempe romvesnene!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul2_les3_kollisjon';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 6: README og bruksanvisning</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 6 · Leksjon 3: README og bruksanvisning</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Skrive en README.md som forklarer hvordan andre kjører prosjektet</li>
+                    <li>Liste opp avhengigheter, kontroller, kreditter</li>
+                    <li>Inkludere et skjermbilde eller en GIF</li>
+                </ul>
+            </div>
+
+            <div class="checkpoint notification-box">
+                En ekte utvikler skriver alltid README. Den er det første andre ser. Dette er kanskje den viktigste leksjonen i hele kurset.
+            </div>
+
+            <h2>Hva er Markdown?</h2>
+            <p>Markdown er en enkel måte å skrive formatert tekst. Filer slutter på <code>.md</code> og GitHub viser dem som pen HTML automatisk.</p>
+            <ul>
+                <li><code># Tittel</code> → stor overskrift</li>
+                <li><code>## Underseksjon</code> → mellomstor overskrift</li>
+                <li><code>**fet**</code> → <strong>fet</strong></li>
+                <li><code>*kursiv*</code> → <em>kursiv</em></li>
+                <li><code>`kode`</code> → <code>kode</code></li>
+                <li>Tre backticks lager en kodeblokk.</li>
+            </ul>
+            <p>(Husker du <code>powershell-kurs</code> hadde noe om filtyper? <code>.md</code> er en av de helt vanlige.)</p>
+
+            <div class="step-guide">
+                <h3>Steg 1: Lag README.md i rotmappa</h3>
+                <ol>
+                    <li>I <code>invaders/</code>, lag en ny fil <code>README.md</code>.</li>
+                    <li>Start med en tittel og en kort beskrivelse:
+                        <div class="code-example"># Romvesen-invasjonen 👾
+
+Et personlig Space Invaders-spill med leaderboard. Frontend i HTML5 canvas + JavaScript, backend i Python (Flask) + SQLite.</div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 2: Forutsetninger</h3>
+                <ol>
+                    <li>Liste opp hva som må være installert:
+                        <div class="code-example">## Forutsetninger
+
+- Python 3.10 eller nyere
+- En moderne nettleser (Chrome, Firefox, Edge)
+- Litt tålmodighet for å forstå CORS</div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 3: Hvordan starte serveren</h3>
+                <ol>
+                    <li>Vis stegene presist:
+                        <div class="code-example">## Start serveren
+
+```powershell
+cd invaders-server
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install flask flask-cors
+python app.py
+```
+
+Serveren kjører på `http://127.0.0.1:5000`.</div>
+                    </li>
+                    <li>Inkluder mac/Linux-versjon:
+                        <div class="code-example">På Mac/Linux:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install flask flask-cors
+python app.py
+```</div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 4: Hvordan åpne spillet</h3>
+                <ol>
+                    <li>Forklar:
+                        <div class="code-example">## Spille
+
+Åpne `invaders-frontend/index.html` i nettleseren. Spillet starter umiddelbart hvis serveren kjører.</div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 5: Kontroller</h3>
+                <ol>
+                    <li>Bruk en tabell:
+                        <div class="code-example">## Kontroller
+
+| Tast | Handling |
+|------|----------|
+| ← / A | Beveg venstre |
+| → / D | Beveg høyre |
+| Mellomrom | Skyte (på start-skjermen: starte spillet) |
+| P | Pause |
+| R | Restart (etter game over) |</div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 6: Skjermbilde eller GIF</h3>
+                <ol>
+                    <li>Ta et skjermbilde av spillet ditt og lagre det som <code>skjermbilde.png</code> i <code>invaders/</code>.</li>
+                    <li>Bonus: lag en GIF med <a href="https://www.screentogif.com/" target="_blank">ScreenToGif</a> (Windows) eller liknende.</li>
+                    <li>Inkluder i README:
+                        <div class="code-example">## Skjermbilde
+
+![Spillet](skjermbilde.png)</div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 7: Kreditter</h3>
+                <ol>
+                    <li>Hvis du brukte sprites, lyder eller fonter fra noen — krediter dem:
+                        <div class="code-example">## Kreditter
+
+- Skip-sprite: Kenney.nl (CC0)
+- Eksplosjonslyd: OpenGameArt-bruker XYZ
+- Inspirasjon: det originale Space Invaders (Tomohiro Nishikado, 1978)</div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 8: Hvordan tilpasse</h3>
+                <ol>
+                    <li>Skriv en kort seksjon om hvordan andre kan endre bølger, farger, etc.:
+                        <div class="code-example">## Tilpasse
+
+- Bølger: rediger `invaders-frontend/bolger.json`.
+- Farger: konstanter øverst i `game.js`.
+- Sprites: bytt ut filene i `invaders-frontend/sprites/`.</div>
+                    </li>
+                </ol>
+            </div>
+
+            <h3>Eksempel-README struktur (komplett)</h3>
+            <div class="code-example"># Romvesen-invasjonen 👾
+
+[en setning som selger spillet ditt]
+
+## Skjermbilde
+![](skjermbilde.png)
+
+## Forutsetninger
+...
+
+## Start serveren
+...
+
+## Spille
+...
+
+## Kontroller
+| ... |
+
+## Tilpasse
+...
+
+## Kreditter
+...
+
+## Lisens
+Laget av [DITT NAVN] som skoleprosjekt. Fri bruk.</div>
+
+            <h3>Test README-en</h3>
+            <p>Den enkleste måten å teste: gi den til en venn som ikke har sett prosjektet. Be dem prøve å starte det. Hva mangler? Hva forklarer du dårlig?</p>
+
+            <div class="checkpoint notification-box">
+                Du er ferdig med kurset! Du har bygget et fullstendig fullstack-spill — fra blank canvas til server, database og dokumentasjon. Det er en stor prestasjon. Vis det fram!
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> README.md finnes i rotmappa.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Forutsetninger er listet.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Eksakte kommandoer for å starte serveren.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Kontroller-tabell.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Et skjermbilde eller GIF er inkludert.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check6"> Eventuelle kilder er kreditert.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check7"> Jeg har testet at noen andre kan kjøre spillet ut fra README-en alene.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Hele kurset er ferdig — du har bygget et komplett fullstack-spill!</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul6_les3_readme';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

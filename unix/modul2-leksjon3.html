@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Slette trygt</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 3: Slette trygt</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Slette filer med <code>rm</code></li>
+                    <li>Slette mapper med <code>rm -r</code> eller <code>rmdir</code></li>
+                    <li>Bruke <code>-i</code> for å bli spurt før sletting</li>
+                    <li>Forstå hvorfor <code>rm -rf /</code> er ekstremt farlig</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <div class="warning-box notification-box">
+                <strong>Det finnes ingen Papirkurv i terminalen.</strong> Når du sletter med <code>rm</code>, er fila vekk. For alltid. Ikke i <code>~/.Trash</code>, ikke i Papirkurven på Skrivebordet, men borte. Les denne leksjonen sakte.
+            </div>
+
+            <h3><code>rm</code> — slett en fil</h3>
+            <div class="code-example">rm gammel-fil.txt
+rm fil1.txt fil2.txt fil3.txt</div>
+
+            <h3><code>rm -i</code> — spør før sletting</h3>
+            <div class="code-example">rm -i viktig-fil.txt
+# rm: remove regular file 'viktig-fil.txt'? y</div>
+            <p>Du svarer <code>y</code> for å slette eller <code>n</code> for å la den være.</p>
+
+            <h3><code>rm -r</code> — slett en mappe og alt i den</h3>
+            <div class="code-example">rm -r gammel-mappe</div>
+            <p>Det rekursive <code>-r</code>-flagget får <code>rm</code> til å gå inn i mappa, slette alt der, og så slette selve mappa.</p>
+
+            <h3><code>rm -rf</code> — slett uten å spørre, selv om noe er beskyttet</h3>
+            <div class="code-example">rm -rf node_modules</div>
+            <p><code>-f</code> (<em>force</em>) gjør at <code>rm</code> ikke ber om bekreftelse selv for skrivebeskyttede filer, og ikke gir feil hvis fila ikke finnes. Sammen med <code>-r</code> er det den klassiske «slett alt under denne mappa»-kommandoen som utviklere kjører ofte (f.eks. for å rydde i prosjekter).</p>
+
+            <div class="bad-practice notification-box">
+                <code>rm -rf /</code> — <em>aldri</em> kjør dette. Det prøver å slette alt på maskinen, fra rota og nedover. Moderne <code>rm</code> har en sperre (<code>--no-preserve-root</code> kreves for å virkelig gjøre det), men ikke regn med det. Vær <em>spesielt</em> forsiktig hvis du har en <code>$VAR</code> i stien — hvis variabelen er tom, blir <code>rm -rf /$VAR/cache</code> til <code>rm -rf //cache</code>!
+            </div>
+
+            <div class="good-practice notification-box">
+                Vaner som beskytter deg:
+                <ul>
+                    <li>Kjør <code>ls</code> på det du <em>tror</em> du vil slette, før du kjører <code>rm</code>.</li>
+                    <li>Bruk <code>rm -i</code> som standard — du kan alltid bruke <code>rm -f</code> når du er sikker.</li>
+                    <li>Lag alias: <code>alias rm='rm -i'</code>.</li>
+                    <li>Sjekk for tomme variabler: <code>${VAR:?Var er tom}</code> stopper kommandoen om <code>VAR</code> er tom.</li>
+                </ul>
+            </div>
+
+            <h3><code>rmdir</code> — slett bare en TOM mappe</h3>
+            <p><code>rmdir</code> sletter bare mapper som er tomme. Den nekter ellers. Det er en sikkerhetsfunksjon.</p>
+            <div class="code-example">rmdir tom-mappe
+rmdir ikke-tom-mappe   # feiler hvis mappa har innhold</div>
+
+            <h3>Wildcards og <code>rm</code> — pass på!</h3>
+            <p><code>rm *.txt</code> sletter alle txt-filer i nåværende mappe. Det er kraftig, men:</p>
+            <div class="code-example"># Skriv ALDRI dette ved et uhell:
+rm * .txt    # mellomrom mellom * og .txt
+
+# Det betyr "slett alt i mappa, og slett en fil som heter .txt"!
+# Du mente:
+rm *.txt</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Trygg sletting</h3>
+                <ol>
+                    <li>Stå i <code>~/terminal-kurs</code>.</li>
+                    <li>Lag tre tomme test-filer: <code>touch test1.txt test2.txt test3.txt</code>.</li>
+                    <li>Slett <code>test1.txt</code> med <code>rm -i test1.txt</code>. Bekreft med <code>y</code>.</li>
+                    <li>Slett <code>test2.txt</code> og <code>test3.txt</code> med ett wildcard-uttrykk: <code>rm test*.txt</code>.</li>
+                    <li>Lag mappa <code>tom</code>, og slett den med <code>rmdir</code>.</li>
+                    <li>Lag mappa <code>full</code> med en fil i. Prøv <code>rmdir full</code> — den feiler. Slett med <code>rm -r full</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> touch test1.txt test2.txt test3.txt
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> rm -i test1.txt
+<span class="unix-output">remove test1.txt? y</span>
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> rm test*.txt
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> mkdir tom
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> rmdir tom
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> mkdir full
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> touch full/innhold.txt
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> rmdir full
+<span class="unix-output">rmdir: full: Directory not empty</span>
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> rm -r full</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Søk opp programmet <code>trash-cli</code> (Linux) eller <code>trash</code> (macOS via Homebrew). Det legger filer i Papirkurven i stedet for å rive dem helt vekk.</li>
+                    <li>Bruk <code>rm -v</code> for å se hvilke filer som blir slettet.</li>
+                    <li>Hva skjer med <code>rm</code> hvis du prøver å slette en fil du ikke har skrivetilgang til? Test i <code>/etc</code> (som <em>ikke</em> root).</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet at <code>rm</code> sletter for alltid.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har slettet en fil med <code>rm -i</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har slettet en mappe med <code>rm -r</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har sett at <code>rmdir</code> nekter ikke-tomme mapper.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet hvorfor <code>rm -rf /</code> er livsfarlig.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul2_les3_slette';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

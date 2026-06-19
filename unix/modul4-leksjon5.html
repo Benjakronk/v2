@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: Lage og kjøre .sh-skript</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 5: Lage og kjøre .sh-skript</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage et bash-skript med shebang</li>
+                    <li>Gjøre skriptet kjørbart med <code>chmod +x</code></li>
+                    <li>Kjøre skriptet med <code>./skript.sh</code></li>
+                    <li>Lese argumenter (<code>$1</code>, <code>$2</code>, <code>$@</code>, <code>$#</code>)</li>
+                    <li>Bruke <code>set -euo pipefail</code> for tryggere skript</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Hittil har vi skrevet kommandoer i terminalen. Et <strong>skript</strong> er en fil med kommandoer som kjøres etter hverandre. Det betyr du kan automatisere noe du gjør ofte.</p>
+
+            <h3>Shebangen <code>#!</code></h3>
+            <p>Første linje av et bash-skript skal være:</p>
+            <div class="code-example">#!/bin/bash</div>
+            <p>Det forteller systemet hvilket program som skal kjøre fila. <code>#!</code> kalles <em>shebang</em>. Uten den må du eksplisitt kjøre fila som <code>bash skript.sh</code>.</p>
+
+            <h3>Lag et skript</h3>
+            <div class="code-example">cat &gt; hei.sh &lt;&lt;'EOF'
+#!/bin/bash
+echo "Hei, $USER!"
+echo "Klokka er $(date +%H:%M)"
+echo "Du står i: $(pwd)"
+EOF</div>
+
+            <h3>Gjør det kjørbart</h3>
+            <p>Nye filer er ikke kjørbare. Du må gi tilgangen <code>x</code> (execute):</p>
+            <div class="code-example">chmod +x hei.sh
+ls -l hei.sh</div>
+            <p>Ser du <code>-rwxr-xr-x</code>? <code>x</code>-ene betyr at fila kan kjøres.</p>
+
+            <h3>Kjør det</h3>
+            <div class="code-example">./hei.sh</div>
+
+            <p>Hvorfor <code>./</code>? Husker du fra Modul 1: nåværende mappe ligger ikke i <code>$PATH</code>. <code>./</code> sier eksplisitt «kjør denne fila her».</p>
+
+            <h3>Argumenter til skriptet</h3>
+            <table class="demo-table">
+                <thead><tr><th>Variabel</th><th>Hva den er</th></tr></thead>
+                <tbody>
+                    <tr><td><code>$0</code></td><td>Selve skriptnavnet</td></tr>
+                    <tr><td><code>$1</code>, <code>$2</code>, ...</td><td>Første, andre... argument</td></tr>
+                    <tr><td><code>$@</code></td><td>Alle argumenter (som liste)</td></tr>
+                    <tr><td><code>$#</code></td><td>Antall argumenter</td></tr>
+                    <tr><td><code>$$</code></td><td>PID til skriptet</td></tr>
+                </tbody>
+            </table>
+
+            <div class="code-example">cat &gt; hilse.sh &lt;&lt;'EOF'
+#!/bin/bash
+echo "Hei, $1!"
+echo "Du sendte $# argumenter"
+echo "Alle: $@"
+EOF
+chmod +x hilse.sh
+./hilse.sh Anna Bjørn Carl</div>
+
+            <h3>Sjekke at argument er gitt</h3>
+            <div class="code-example">if [[ $# -lt 1 ]]; then
+    echo "Bruk: $0 &lt;navn&gt;"
+    exit 1
+fi</div>
+            <p><code>exit 1</code> avslutter skriptet med en feilkode.</p>
+
+            <h3>Korte intro til <code>getopts</code></h3>
+            <p>Hvis du vil ha flagg som <code>-v</code> eller <code>-d MAPPE</code>:</p>
+            <div class="code-example">while getopts "vd:" opt; do
+    case $opt in
+        v) verbose=1 ;;
+        d) mappe=$OPTARG ;;
+        *) echo "Ukjent flagg"; exit 1 ;;
+    esac
+done</div>
+
+            <h3>Trygge skript: <code>set -euo pipefail</code></h3>
+            <p>Sett dette helt øverst (rett under shebangen):</p>
+            <div class="code-example">#!/bin/bash
+set -euo pipefail</div>
+
+            <table class="demo-table">
+                <thead><tr><th>Flagg</th><th>Betyr</th></tr></thead>
+                <tbody>
+                    <tr><td><code>-e</code></td><td>Avslutt straks en kommando feiler</td></tr>
+                    <tr><td><code>-u</code></td><td>Feil hvis du bruker en variabel som ikke er satt</td></tr>
+                    <tr><td><code>-o pipefail</code></td><td>Hele pipelinen feiler hvis noen del feiler (ikke bare siste)</td></tr>
+                </tbody>
+            </table>
+
+            <div class="good-practice notification-box">
+                Bruk <code>set -euo pipefail</code> i alle dine skript. Det fanger opp små feil tidlig i stedet for å la dem snike seg gjennom.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Lag <code>hilse.sh</code></h3>
+                <ol>
+                    <li>Lag fila <code>hilse.sh</code> med shebang og <code>set -euo pipefail</code>.</li>
+                    <li>Skriptet skal ta ett argument (et navn) og skrive «Hei, NAVN! I dag er DATO».</li>
+                    <li>Hvis ingen argumenter er gitt, skal det skrive «Bruk: ./hilse.sh &lt;navn&gt;» og avslutte med <code>exit 1</code>.</li>
+                    <li>Gjør det kjørbart med <code>chmod +x</code>.</li>
+                    <li>Test: <code>./hilse.sh Benjamin</code>.</li>
+                    <li>Test uten argument: <code>./hilse.sh</code>. Sjekk exit-koden med <code>echo $?</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> cat &gt; hilse.sh &lt;&lt;'EOF'
+#!/bin/bash
+set -euo pipefail
+
+if [[ $# -lt 1 ]]; then
+    echo "Bruk: $0 &lt;navn&gt;"
+    exit 1
+fi
+
+navn=$1
+i_dag=$(date +%Y-%m-%d)
+echo "Hei, $navn! I dag er $i_dag"
+EOF
+<span class="unix-prompt">elev@laptop:~$</span> chmod +x hilse.sh
+<span class="unix-prompt">elev@laptop:~$</span> ./hilse.sh Benjamin
+<span class="unix-output">Hei, Benjamin! I dag er 2026-05-06</span>
+<span class="unix-prompt">elev@laptop:~$</span> ./hilse.sh
+<span class="unix-output">Bruk: ./hilse.sh &lt;navn&gt;</span>
+<span class="unix-prompt">elev@laptop:~$</span> echo $?
+<span class="unix-output">1</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Utvid <code>hilse.sh</code> til å ta flere navn og hilse på alle: bruk <code>for navn in "$@"; do ...</code>.</li>
+                    <li>Legg til et <code>-v</code>-flagg med <code>getopts</code> som gjør utskriften mer detaljert.</li>
+                    <li>Flytt skriptet til <code>~/bin/</code> og legg <code>~/bin</code> i <code>$PATH</code>. Da kan du kjøre <code>hilse Benjamin</code> uten <code>./</code>.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har laget et skript med <code>#!/bin/bash</code> som første linje.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har gjort skriptet kjørbart med <code>chmod +x</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har lest <code>$1</code> og <code>$#</code> i et skript.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg vet hvorfor <code>./skript.sh</code> trengs (ikke bare <code>skript.sh</code>).</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har lagt <code>set -euo pipefail</code> i et skript.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført Modul 4!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul4_les5_skript';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

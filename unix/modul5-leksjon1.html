@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Søke i filer</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 1: Søke i filer (grep, find)</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Søke etter <em>innhold</em> i filer rekursivt med <code>grep -r</code></li>
+                    <li>Finne <em>filer</em> etter navn, type og alder med <code>find</code></li>
+                    <li>Kjøre kommandoer på resultatet med <code>find -exec</code></li>
+                    <li>Kombinere <code>find</code> + <code>grep</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>To verktøy svarer på to nesten like spørsmål:</p>
+            <ul>
+                <li>«Hvilke filer <em>inneholder</em> ordet X?» → <code>grep</code></li>
+                <li>«Hvor er fila som <em>heter</em> X?» → <code>find</code></li>
+            </ul>
+
+            <h3><code>grep -r</code> for innhold</h3>
+            <p>Husker du <code>grep</code> fra Modul 3? Med <code>-r</code> går den gjennom hele mappetreet:</p>
+            <div class="code-example">grep -rn "TODO" ~/prosjekter
+grep -rl "passord" ~/Documents     # bare filnavn (ikke innhold)
+grep -ri --include="*.py" "import" .
+grep -r --exclude-dir=node_modules "test" .</div>
+
+            <div class="tip notification-box">
+                <code>--include</code>/<code>--exclude</code> begrenser hvilke filer det skal letes i. Praktisk i prosjektmapper med store undermapper du ikke bryr deg om.
+            </div>
+
+            <h3><code>find</code> for filnavn og egenskaper</h3>
+            <div class="code-example">find ~ -name "*.txt"               # alle .txt-filer i hjemmemappa
+find . -name "rapport*"            # alt som starter med "rapport"
+find /etc -type f                  # bare vanlige filer
+find ~ -type d -name "node_modules"  # bare mapper</div>
+
+            <table class="demo-table">
+                <thead><tr><th>Test</th><th>Betyr</th></tr></thead>
+                <tbody>
+                    <tr><td><code>-name "MØNSTER"</code></td><td>Filnavn matcher mønsteret</td></tr>
+                    <tr><td><code>-iname "MØNSTER"</code></td><td>... uavhengig av store/små</td></tr>
+                    <tr><td><code>-type f</code></td><td>Bare vanlige filer</td></tr>
+                    <tr><td><code>-type d</code></td><td>Bare mapper</td></tr>
+                    <tr><td><code>-mtime -7</code></td><td>Endret de siste 7 dagene</td></tr>
+                    <tr><td><code>-mtime +30</code></td><td>Eldre enn 30 dager</td></tr>
+                    <tr><td><code>-size +10M</code></td><td>Større enn 10 MB</td></tr>
+                    <tr><td><code>-empty</code></td><td>Tom fil eller mappe</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Kjør noe på hver fil: <code>-exec</code></h3>
+            <div class="code-example"># Vis innholdet av alle .conf-filer i /etc
+find /etc -name "*.conf" -exec cat {} \;
+
+# Slett alle .tmp-filer
+find . -name "*.tmp" -exec rm {} \;
+
+# Mer effektivt: kjør én kommando på alle samtidig
+find . -name "*.tmp" -exec rm {} +</div>
+
+            <p><code>{}</code> blir erstattet med filnavnet. <code>\;</code> avslutter <code>-exec</code>-blokka. <code>+</code> i stedet for <code>\;</code> samler alle filene i én kommando (raskere).</p>
+
+            <div class="warning-box notification-box">
+                <strong>BSD vs. GNU find:</strong> macOS bruker BSD-versjonen, Linux GNU. Mest funker likt, men f.eks. <code>find -printf</code> finnes bare på Linux. På macOS, hold deg til <code>-print</code>, <code>-exec</code> og standard tester.
+            </div>
+
+            <h3>Kombiner: <code>find</code> + <code>grep</code></h3>
+            <div class="code-example"># Finn .py-filer som inneholder ordet "TODO"
+find . -name "*.py" -exec grep -l "TODO" {} \;
+
+# Eller mer idiomatisk:
+grep -rl --include="*.py" "TODO" .</div>
+
+            <h3>Eksempler fra hverdagen</h3>
+            <div class="code-example"># Filer du har endret i dag
+find ~/prosjekter -mtime -1
+
+# Stor filer som tar mye plass
+find ~ -type f -size +100M
+
+# Tomme mapper du kan slette
+find ~ -type d -empty
+
+# Antall .py-filer i prosjektet
+find . -name "*.py" | wc -l</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Finn og søk</h3>
+                <ol>
+                    <li>Bruk <code>find</code> til å liste alle <code>.txt</code>-filer i hjemmemappa.</li>
+                    <li>Finn alle filer endret de siste 7 dagene: <code>find ~ -mtime -7 -type f</code>.</li>
+                    <li>Søk rekursivt etter ordet «TODO» i hjemmemappa, vis bare filnavn: <code>grep -rl "TODO" ~/</code>.</li>
+                    <li>Bruk <code>find -exec</code> til å skrive ut linjeantall i alle <code>.txt</code>-filer: <code>find . -name "*.txt" -exec wc -l {} \;</code>.</li>
+                    <li>Finn filer som er over 1 MB: <code>find ~ -size +1M</code>.</li>
+                    <li>Tell antall <code>.html</code>-filer i kursmappa di: <code>find ~/terminal-kurs -name "*.html" | wc -l</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> find ~ -name "*.txt"
+<span class="unix-output">/home/elev/handleliste.txt
+/home/elev/notater.txt
+/home/elev/terminal-kurs/notater.txt</span>
+<span class="unix-prompt">elev@laptop:~$</span> find ~ -mtime -7 -type f | head
+<span class="unix-output">/home/elev/handleliste.txt
+/home/elev/.bash_history
+...</span>
+<span class="unix-prompt">elev@laptop:~$</span> grep -rl "TODO" ~/
+<span class="unix-output">/home/elev/notater.txt</span>
+<span class="unix-prompt">elev@laptop:~$</span> find . -name "*.txt" -exec wc -l {} \;
+<span class="unix-output">      4 ./handleliste.txt
+      3 ./notater.txt</span>
+<span class="unix-prompt">elev@laptop:~$</span> find ~ -size +1M
+<span class="unix-output">/home/elev/Downloads/installasjon.dmg</span>
+<span class="unix-prompt">elev@laptop:~$</span> find ~/terminal-kurs -name "*.html" | wc -l
+<span class="unix-output">      24</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Søk opp <code>fd</code> og <code>ripgrep</code> (<code>rg</code>) — moderne alternativer til <code>find</code> og <code>grep</code> som er raskere og har bedre standardvalg.</li>
+                    <li>Bruk <code>find ... -delete</code> for å slette i ett steg (men vær forsiktig — test først med <code>-print</code>).</li>
+                    <li>Skriv en pipeline som finner de 5 største filene i hjemmemappa: <code>find ~ -type f -exec ls -lS {} + | sort -k5 -rn | head -5</code>.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har søkt etter innhold med <code>grep -r</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har funnet filer med <code>find -name</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>-mtime</code> for å finne nylige filer.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt <code>-exec</code> for å kjøre noe på treff.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet når jeg bruker <code>grep</code> og når jeg bruker <code>find</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul5_les1_select-string';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

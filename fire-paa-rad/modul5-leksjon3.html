@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: La KI-en vinne hvis den kan</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 3: La KI-en vinne hvis den kan</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå «prøv-og-angre»-mønsteret (gjør et trekk i tankene, og ta det tilbake)</li>
+                    <li>Simulere et GUL-trekk i hver kolonne og sjekke om det vinner</li>
+                    <li>Alltid <strong>angre</strong> test-trekket så brettet forblir uendret</li>
+                    <li>Oppgradere <code>kiVelgTrekk()</code>: vinn hvis mulig, ellers velg tilfeldig</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>KI-en vår spiller, men helt tilfeldig — den ser ikke engang at den kan vinne. Nå gjør vi den smartere med sin første <em>regel</em>: <strong>hvis et trekk gir fire på rad akkurat nå, så ta det!</strong> For å finne ut det, må KI-en «prøve» et trekk uten å egentlig spille det.</p>
+
+            <h3>Prøv-og-angre: gjør et trekk i tankene</h3>
+            <p>I forrige leksjon snakket vi om å «forestille seg» brettet etter et trekk. Nå gjør vi det på ekte — men forsiktig. Triks: vi legger en brikke i <code>brett</code>-arrayen, sjekker det vi lurer på, og <strong>fjerner brikken igjen</strong> så brettet blir akkurat som før.</p>
+            <div class="code-example">const rad = finnLedigRad(kol);   // hvor ville brikken landet?
+brett[rad][kol] = GUL;           // legg en GUL-brikke der (på prøve)
+const vinner = sjekkVinner(rad, kol);   // ville dette vunnet?
+brett[rad][kol] = TOM;           // ANGRE: ta brikken bort igjen</div>
+            <p>Dette kalles <strong>make/unmake</strong> på engelsk — «gjør og ta tilbake». Vi gjør trekket, leser av svaret (<code>vinner</code> blir <code>true</code> eller <code>false</code>), og setter cellen tilbake til <code>TOM</code>. Etterpå er <code>brett</code> nøyaktig som det var. Vi har bare «tenkt» — ikke spilt.</p>
+            <div class="warn notification-box">
+                <strong>Det aller viktigste:</strong> du <em>må</em> sette cellen tilbake til <code>TOM</code> etter testen. Glemmer du det, blir test-brikken liggende, og brettet ditt fylles med spøkelsesbrikker som ødelegger alt. Les av svaret <em>før</em> du angrer, og angre <em>alltid</em>.
+            </div>
+
+            <h3>Sjekk hver kolonne for en vinner</h3>
+            <p>For å finne et vinnertrekk går vi gjennom alle gyldige kolonner og prøver et GUL-trekk i hver. Så snart en av dem gir fire på rad, returnerer vi den kolonnen med en gang:</p>
+            <div class="code-example">const valg = gyldigeKolonner();
+// 1. Vinn hvis mulig
+for (const kol of valg) {
+    const rad = finnLedigRad(kol);
+    brett[rad][kol] = GUL;
+    const vinner = sjekkVinner(rad, kol);
+    brett[rad][kol] = TOM;
+    if (vinner) return kol;
+}</div>
+            <p><code>for (const kol of valg)</code> går gjennom hvert kolonnenummer i listen. For hver: finn raden, legg en prøve-GUL, sjekk om den vant, angre. Er <code>vinner</code> sann, hopper vi rett ut av funksjonen med <code>return kol</code> — vi trenger ikke lete videre når vi har funnet et vinnertrekk.</p>
+
+            <h3>Fall tilbake på tilfeldig</h3>
+            <p>Hva om <em>ingen</em> kolonne vinner med en gang? Da gjør vi som før — velger tilfeldig. Den nye <code>kiVelgTrekk()</code> ser slik ut:</p>
+            <div class="code-example">function kiVelgTrekk() {
+    const valg = gyldigeKolonner();
+    // 1. Vinn hvis mulig
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = GUL;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return kol;
+    }
+    // ellers: velg tilfeldig (foreløpig)
+    return valg[Math.floor(Math.random() * valg.length)];
+}</div>
+            <p>Legg merke til oppbygningen: <strong>først</strong> en regel som kan gi et svar tidlig (<code>return</code>), og <strong>helt til slutt</strong> et trygt standardvalg hvis ingen regel slo til. I de neste leksjonene legger vi flere regler <em>mellom</em> vinner-sjekken og den tilfeldige bunnen.</p>
+            <div class="checkpoint notification-box">
+                Hele KI-en bruker fortsatt bare funksjoner du allerede har skrevet: <code>gyldigeKolonner</code>, <code>finnLedigRad</code> og <code>sjekkVinner</code>. Det «smarte» er bare måten vi <em>kombinerer</em> dem på.
+            </div>
+
+            <div class="exercise">
+                <h3>Liten øvelse: hvorfor angre?</h3>
+                <p>Hva ville skjedd hvis vi <strong>glemte</strong> linja <code>brett[rad][kol] = TOM;</code> etter testen, og prøvde alle 7 kolonnene?</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>Da ville hver test-brikke blitt liggende. Etter løkka hadde KI-en lagt opptil 7 ekte GUL-brikker på brettet — uten å ha spilt et eneste ekte trekk. Brettet ville vært fullt av feil, vinnersjekken kunne slått til på spøkelsesbrikker, og spillet ville knekt. Derfor <strong>må</strong> hver test angres med <code>brett[rad][kol] = TOM;</code> før vi går videre.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Oppgrader <code>kiVelgTrekk()</code> med vinner-løkka øverst, og behold den tilfeldige bunnen.</li>
+                    <li>Pass på at hver test angres med <code>brett[rad][kol] = TOM;</code> <em>før</em> <code>if (vinner) return kol;</code>.</li>
+                    <li><strong>Test:</strong> i KI-modus, hjelp KI-en med å få tre gule på rad (slipp brikker så gul får tre ved siden av hverandre med en ledig fjerdeplass). På sitt neste trekk skal KI-en fullføre og vinne.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">function kiVelgTrekk() {
+    const valg = gyldigeKolonner();
+    // 1. Vinn hvis mulig
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = GUL;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return kol;
+    }
+    // ellers: velg tilfeldig (foreløpig)
+    return valg[Math.floor(Math.random() * valg.length)];
+}</div>
+                    <p>Eksempel: KI-en (gul) har tre på rad vannrett i kolonnene 1, 2, 3 på nederste rad, og kolonne 4 er ledig. Når KI-en tester kolonne 4, legger den en prøve-gul der, <code>sjekkVinner</code> finner fire på rad, og funksjonen returnerer 4. Brettet ble angret før returen, så det ekte trekket gjøres rent av <code>gjorTrekk(4)</code> etterpå:</p>
+                    <div class="c4-demo">
+                        <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                        <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                        <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                        <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                        <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                        <div class="c4-celle rod"></div><div class="c4-celle gul vinner"></div><div class="c4-celle gul vinner"></div><div class="c4-celle gul vinner"></div><div class="c4-celle gul vinner"></div><div class="c4-celle rod"></div><div class="c4-celle rod"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg forstår «prøv-og-angre»: legg en brikke, sjekk, ta den bort igjen.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet hvorfor cellen <strong>må</strong> settes tilbake til <code>TOM</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har lagt vinner-løkka øverst i <code>kiVelgTrekk()</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Den tilfeldige bunnen er fortsatt der som fallback.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> KI-en fullfører og vinner når den har en åpen fire-på-rad-mulighet.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> KI-en tar vinnersjansene sine nå. I neste leksjon lærer den å stoppe <em>deg</em> fra å vinne.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul5_les3_vinn';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

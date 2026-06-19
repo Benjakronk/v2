@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Steg 16 – HTML-tagene vises som tekst!</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0d0d1a; color: #e2e8f0; margin: 0; padding: 0; }
+    .oppgave-boks { background: #1a1040; border-bottom: 3px solid #a78bfa; padding: 18px 28px; }
+    .oppgave-boks .steg { font-size: 0.78rem; color: #6d28d9; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+    .oppgave-boks h2 { color: #a78bfa; margin: 0 0 10px; font-size: 1.1rem; }
+    .oppgave-boks p { margin: 5px 0; line-height: 1.6; font-size: 0.93rem; color: #c4b5fd; }
+    .oppgave-boks code { background: #120820; padding: 1px 6px; border-radius: 3px; font-family: 'Courier New', monospace; color: #e879f9; font-size: 0.88em; }
+    .hint { background: #120820; border-left: 3px solid #7c3aed; padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 0.88rem; color: #a78bfa; }
+    .app { max-width: 700px; margin: 24px auto; padding: 0 20px 40px; }
+    .app-header { text-align: center; padding: 24px 0 16px; border-bottom: 1px solid #1e1a3a; margin-bottom: 24px; }
+    .app-header h1 { color: #f59e0b; font-size: 1.8rem; margin: 0 0 4px; }
+    .app-header p  { color: #4b5563; margin: 0; font-size: 0.9rem; }
+    .fremdrift { height: 4px; background: #1e1a3a; border-radius: 2px; margin-bottom: 20px; overflow: hidden; }
+    .fremdrift-bar { height: 100%; background: linear-gradient(90deg, #7c3aed, #f59e0b); border-radius: 2px; }
+    .seksjon { background: #111827; border: 1px solid #1e1a3a; border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
+    .seksjon h3 { color: #f59e0b; margin: 0 0 14px; font-size: 1rem; }
+    .felt-rad { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .felt-gruppe { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 140px; }
+    .felt-gruppe label { font-size: 0.82rem; color: #6b7280; }
+    input[type="text"], select { background: #0d0d1a; border: 2px solid #1e1a3a; border-radius: 8px; color: #e2e8f0; padding: 9px 12px; font-size: 0.95rem; width: 100%; outline: none; font-family: inherit; }
+    input[type="text"]:focus, select:focus { border-color: #7c3aed; }
+    .knapp { background: #7c3aed; color: white; border: none; padding: 9px 22px; font-size: 0.95rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-family: inherit; }
+    .knapp:hover { background: #6d28d9; }
+    .knapp.liten { padding: 6px 14px; font-size: 0.85rem; }
+    .knapp.roed { background: #991b1b; }
+    .knapp.groen { background: #166534; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .stat-kort { background: #0d0d1a; border: 1px solid #1e1a3a; border-radius: 8px; padding: 10px; text-align: center; }
+    .stat-kort .stat-navn { font-size: 0.75rem; color: #6b7280; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .stat-kort .stat-verdi { font-size: 1.5rem; font-weight: bold; color: #f59e0b; }
+    .utstyr-liste { list-style: none; padding: 0; margin: 0 0 12px; }
+    .utstyr-liste li { background: #0d0d1a; border: 1px solid #1e1a3a; border-radius: 6px; padding: 8px 12px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+    .karakterkort { background: linear-gradient(135deg, #1e1040, #0d0d1a); border: 2px solid #7c3aed; border-radius: 14px; padding: 22px 26px; display: none; }
+    .karakterkort.synlig { display: block; }
+    .karakterkort .kk-navn { font-size: 1.6rem; font-weight: bold; color: #f59e0b; margin-bottom: 2px; }
+    .karakterkort .kk-klasse { font-size: 0.9rem; color: #a78bfa; margin-bottom: 14px; }
+    .karakterkort .kk-stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .karakterkort .kk-stat { background: #0d0d1a; border-radius: 6px; padding: 6px 12px; font-size: 0.85rem; }
+    .karakterkort .kk-stat span { color: #f59e0b; font-weight: bold; }
+    .melding { padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; margin-top: 10px; display: none; }
+    .melding.suksess { background: #14532d; color: #86efac; border: 1px solid #22c55e; display: block; }
+    .melding.feil    { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; display: block; }
+
+  </style>
+</head>
+<body>
+<div class="oppgave-boks">
+  <div class="steg">Steg 16 av 30</div>
+  <h2>🔧 HTML-tagene vises som tekst!</h2>
+  <p>Utstyrslisten skal vises med HTML-elementer (<code>&lt;li&gt;</code>-tagger). Men <code>innerText</code> viser HTML-koden som ren tekst. Bytt til <code>innerHTML</code>.</p>
+  <div class="hint">💡 Se på hjelpetekst-elementet like over — det bruker <code>innerHTML</code> for å vise <strong>-tagger. Gjør det samme for utstyrslisten.</div>
+</div>
+<div class="app">
+  <div class="fremdrift"><div class="fremdrift-bar" style="width:53%"></div></div>
+  <div class="app-header">
+    <h1 style="color:#f59e0b">⚔️ Karakter-editoren</h1>
+    <p style="color:#a78bfa">Bygg din helt</p>
+  </div>
+  <div class="seksjon">
+    <h3>🎒 Utstyrsliste</h3>
+    <p id="hjelp" style="font-size:0.85rem;color:#6b7280"></p>
+    <ul id="utstyr-liste" class="utstyr-liste"></ul>
+    <div class="felt-rad">
+      <div class="felt-gruppe"><input type="text" id="utstyr-input" placeholder="Legg til utstyr..."></div>
+    </div>
+    <button class="knapp" onclick="leggTilOgVis()">+ Legg til</button>
+  </div>
+</div>
+<script>
+let utstyr = ["⚔️ Sverd", "🛡️ Skjold", "🧪 Helsedrikk"];
+
+// Riktig – bruker innerHTML for å vise formatert tekst
+document.getElementById("hjelp").innerHTML = "Klikk <strong>+ Legg til</strong> for å utvide inventaret ditt.";
+
+function visListe() {
+  let html = "";
+  for (let i = 0; i < utstyr.length; i++) {
+    html += "<li>" + utstyr[i] + "</li>";
+  }
+  // FEIL: innerText viser HTML-koden som rå tekst!
+  document.getElementById("utstyr-liste").innerText = html;
+}
+
+function leggTilOgVis() {
+  let nytt = document.getElementById("utstyr-input").value;
+  if (nytt) { utstyr.push(nytt); document.getElementById("utstyr-input").value = ""; }
+  visListe();
+}
+
+visListe();
+</script>
+</body>
+</html>

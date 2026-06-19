@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1 · Leksjon 3: Operatorer og uttrykk</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 3: Operatorer og uttrykk</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare hva en <strong>operator</strong> og et <strong>uttrykk</strong> er</li>
+                    <li>Kjenne <strong>aritmetiske</strong>, <strong>sammenlignings-</strong> og <strong>logiske</strong> operatorer</li>
+                    <li>Forstå forskjellen på <code>=</code> og <code>==</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Nå som vi har verdier i variabler, vil vi gjøre noe med dem — regne, sammenligne og ta
+            valg. Til det bruker vi <strong>operatorer</strong>.</p>
+
+            <h3>Operatorer og uttrykk</h3>
+            <p>En <strong>operator</strong> er et symbol som gjør noe med verdier, for eksempel
+            <code>+</code>, <code>-</code>, <code>*</code> eller <code>></code>. Når vi kombinerer verdier
+            og operatorer, lager vi et <strong>uttrykk</strong> — kode som regnes ut til <em>én</em> verdi.</p>
+
+            <div class="code-example">3 + 4   →  7
+10 / 2  →  5</div>
+
+            <h3>Tre typer operatorer</h3>
+            <ul>
+                <li><strong>Aritmetiske operatorer</strong> er regneoperatorene <code>+ − * /</code>.
+                De gir et tall som svar.</li>
+                <li><strong>Sammenligningsoperatorer</strong> som <code>></code>, <code>&lt;</code> og
+                <code>==</code> sammenligner to verdier og gir en <em>boolsk</em> verdi (sann eller usann).
+                For eksempel: <code>5 > 3</code> → sann.</li>
+                <li><strong>Logiske operatorer</strong> — «og», «eller», «ikke» — kombinerer
+                sanne/usanne verdier. «Det regner OG jeg har paraply» er bare sant hvis begge deler
+                stemmer.</li>
+            </ul>
+
+            <h3>= og == er ikke det samme!</h3>
+            <p>Dette er en klassisk felle. Ett likhetstegn (<code>=</code>) betyr <strong>tilordning</strong>
+            — «legg denne verdien i boksen». To likhetstegn (<code>==</code>) betyr <strong>«er lik?»</strong>
+            — det er en sammenligning som gir sann eller usann.</p>
+
+            <div class="analogy">Tenk på <code>=</code> som å fylle på en kopp, og <code>==</code> som å
+            spørre «er de to koppene like fulle?». Det ene <em>gjør</em> noe, det andre <em>spør</em> om noe.</div>
+
+            <div class="ordbok">
+                <h3>📖 Nye ord i denne leksjonen</h3>
+                <dl>
+                    <dt>Operator <span class="en">(operator)</span></dt>
+                    <dd>Et symbol som utfører en operasjon på verdier, som + eller >.</dd>
+
+                    <dt>Uttrykk <span class="en">(expression)</span></dt>
+                    <dd>En kombinasjon av verdier og operatorer som regnes ut til én verdi.</dd>
+
+                    <dt>Aritmetisk operator <span class="en">(arithmetic operator)</span></dt>
+                    <dd>Regneoperatorer som + − * /.</dd>
+
+                    <dt>Sammenligningsoperator <span class="en">(comparison operator)</span></dt>
+                    <dd>Operatorer som sammenligner og gir sann/usann, som >, &lt; og ==.</dd>
+
+                    <dt>Logisk operator <span class="en">(logical operator)</span></dt>
+                    <dd>«og», «eller», «ikke» — kombinerer sanne/usanne verdier.</dd>
+                </dl>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva en operator og et uttrykk er</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kjenner de tre typene operatorer</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg forstår forskjellen på = og ==</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Bra jobbet! Leksjonen er fullført, og du har fått flere nye ord i ordboken.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul1_les3_operatorer';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

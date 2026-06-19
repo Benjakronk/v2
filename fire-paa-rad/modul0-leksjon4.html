@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Funksjoner</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 4: Funksjoner</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage en funksjon og kalle på den</li>
+                    <li>Sende inn verdier (parametere) til en funksjon</li>
+                    <li>Få en verdi <em>tilbake</em> med <code>return</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er en funksjon?</h3>
+            <p>En funksjon er en <strong>oppskrift med navn</strong>. Du skriver den én gang, og kan «kalle» på den så mange ganger du vil. Hele spillet vårt blir en samling funksjoner: <code>lagBrett</code>, <code>tegnBrett</code>, <code>gjorTrekk</code>, <code>sjekkVinner</code> …</p>
+            <div class="code-example">function hils() {
+    console.log("Velkommen til Fire på rad!");
+}
+
+hils();   // kjører funksjonen — skriver ut meldingen
+hils();   // kan kalles igjen, og igjen</div>
+            <p>To deler:</p>
+            <ul>
+                <li><strong>Definere</strong> funksjonen: <code>function hils() { ... }</code> — dette <em>kjører ingenting</em>, det bare beskriver oppskriften.</li>
+                <li><strong>Kalle</strong> funksjonen: <code>hils()</code> — nå kjøres koden inni. Det er parentesene som starter den.</li>
+            </ul>
+            <div class="warning-box notification-box">
+                Å skrive <code>hils</code> uten parentes <em>kjører ikke</em> funksjonen — det peker bare på den. Du må ha med <code>()</code> for å starte den.
+            </div>
+
+            <h3>Parametere: sende informasjon inn</h3>
+            <p>Ofte vil vi gi funksjonen noe å jobbe med. Det gjør vi med <strong>parametere</strong> — navn i parentesen:</p>
+            <div class="code-example">function hilsPaa(navn) {
+    console.log("Hei, " + navn + "!");
+}
+
+hilsPaa("Kari");   // Hei, Kari!
+hilsPaa("Ola");    // Hei, Ola!</div>
+            <p>Her er <code>navn</code> en plassholder. Når vi kaller <code>hilsPaa("Kari")</code>, blir <code>navn</code> lik <code>"Kari"</code> inni funksjonen.</p>
+
+            <h3><code>return</code>: få et svar tilbake</h3>
+            <p>Noen funksjoner skal <em>regne ut</em> noe og gi svaret tilbake. Da bruker vi <code>return</code>:</p>
+            <div class="code-example">function leggSammen(a, b) {
+    return a + b;
+}
+
+let sum = leggSammen(3, 4);
+console.log(sum);   // 7</div>
+            <p>Funksjonen <code>leggSammen</code> tar to tall, legger dem sammen, og <code>return</code>-erer resultatet. Vi fanger svaret i variabelen <code>sum</code>.</p>
+            <div class="tip notification-box">
+                Tenk på forskjellen slik: en funksjon som bare <code>console.log</code>-er <em>gjør</em> noe (viser tekst). En funksjon med <code>return</code> <em>svarer</em> med en verdi du kan bruke videre. I spillet vil <code>finnLedigRad(kol)</code> svare med et radnummer.
+            </div>
+
+            <h3>Hvorfor funksjoner?</h3>
+            <p>Tre grunner, alle viktige i et større prosjekt som dette:</p>
+            <ul>
+                <li><strong>Gjenbruk:</strong> skriv tegne-koden én gang, kall den hver gang brettet endrer seg.</li>
+                <li><strong>Orden:</strong> hver funksjon har én jobb. Lett å finne feil.</li>
+                <li><strong>Lesbarhet:</strong> <code>sjekkVinner()</code> forteller hva som skjer, uten at du må lese all koden inni.</li>
+            </ul>
+
+            <div class="exercise">
+                <h4>Liten øvelse: hva returneres?</h4>
+                <div class="code-example">function doble(tall) {
+    return tall * 2;
+}
+let svar = doble(5);
+console.log(svar + 1);</div>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p><code>11</code>. <code>doble(5)</code> returnerer 10, vi legger den i <code>svar</code>, og skriver ut 10 + 1 = 11.</p>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <h4>Liten øvelse: kall den riktig</h4>
+                <p>Denne koden skriver ingenting ut. Hvorfor?</p>
+                <div class="code-example">function start() {
+    console.log("Spillet starter!");
+}
+start;</div>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>Siste linje mangler parentes. <code>start;</code> peker bare på funksjonen uten å kjøre den. Det må stå <code>start();</code> for at meldingen skal skrives ut.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <p>I <code>spill.js</code>:</p>
+                <ol>
+                    <li>Lag en funksjon <code>annenSpiller(spiller)</code> som returnerer <code>"gul"</code> hvis <code>spiller</code> er <code>"rød"</code>, og <code>"rød"</code> ellers. (Hint: en <code>if/else</code>, eller prøv <code>return spiller === "rød" ? "gul" : "rød";</code>.)</li>
+                    <li>Test den: <code>console.log(annenSpiller("rød"));</code> skal gi <code>gul</code>, og <code>annenSpiller("gul")</code> skal gi <code>rød</code>.</li>
+                    <li>Lag en funksjon <code>antallRuter(rader, kolonner)</code> som returnerer rader ganger kolonner, og skriv ut <code>antallRuter(6, 7)</code>.</li>
+                </ol>
+                <div class="tip notification-box">
+                    <code>===</code> betyr «er nøyaktig lik». <code>spiller === "rød"</code> er <code>true</code> eller <code>false</code>. Vi går grundig gjennom <code>if</code> og sammenligninger i Modul 2 — her holder det å bruke mønsteret.
+                </div>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">function annenSpiller(spiller) {
+    if (spiller === "rød") {
+        return "gul";
+    } else {
+        return "rød";
+    }
+}
+
+console.log(annenSpiller("rød"));   // gul
+console.log(annenSpiller("gul"));   // rød
+
+function antallRuter(rader, kolonner) {
+    return rader * kolonner;
+}
+
+console.log(antallRuter(6, 7));     // 42</div>
+                    <p>Denne <code>annenSpiller</code>-ideen er nøyaktig slik vi bytter tur senere — bare at vi da bruker tallene 1 og 2 i stedet for tekst.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan definere en funksjon og kalle den med <code>()</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan sende en verdi inn som parameter.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet hva <code>return</code> gjør.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> <code>annenSpiller</code> og <code>antallRuter</code> virker.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Modul 0 er ferdig!</strong> Du kan nok JavaScript til å bygge brettet. Videre til Modul 1!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul0_les4_funksjoner';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: Løkker</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 4: Løkker (for, while, until)</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Skrive <code>for</code>-løkker over filer og tall</li>
+                    <li>Bruke <code>while</code> og <code>until</code></li>
+                    <li>Bruke <code>break</code> og <code>continue</code></li>
+                    <li>Forstå brace-utvidelse <code>{1..10}</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Du så <code>for f in *.txt</code> i Modul 3. Her tar vi det videre.</p>
+
+            <h3><code>for</code> over en liste</h3>
+            <div class="code-example">for navn in Anna Bjørn Carl; do
+    echo "Hei, $navn"
+done</div>
+
+            <h3><code>for</code> over filer</h3>
+            <div class="code-example">for f in *.txt; do
+    echo "Behandler: $f"
+    wc -l "$f"
+done</div>
+
+            <h3><code>for</code> over en talllrekke (brace-utvidelse)</h3>
+            <div class="code-example">for i in {1..10}; do
+    echo "Tall: $i"
+done
+
+# Med stigning på 2:
+for i in {0..20..2}; do
+    echo $i
+done</div>
+
+            <div class="tip notification-box">
+                Brace-utvidelse fungerer også for å lage filer raskt: <code>touch fil{1..5}.txt</code> lager <code>fil1.txt</code> til <code>fil5.txt</code>.
+            </div>
+
+            <h3>C-stil <code>for</code></h3>
+            <p>Hvis du kjenner C/Java/JavaScript:</p>
+            <div class="code-example">for ((i=0; i&lt;10; i++)); do
+    echo $i
+done</div>
+
+            <h3><code>while</code> — kjør så lenge betingelsen er sann</h3>
+            <div class="code-example">teller=1
+while [[ $teller -le 5 ]]; do
+    echo "Runde $teller"
+    teller=$((teller + 1))
+done</div>
+
+            <h3><code>until</code> — kjør INNTIL betingelsen blir sann</h3>
+            <div class="code-example">teller=1
+until [[ $teller -gt 5 ]]; do
+    echo "Runde $teller"
+    teller=$((teller + 1))
+done</div>
+
+            <h3><code>while read</code> — fra Modul 3</h3>
+            <div class="code-example">while read linje; do
+    echo "Fant: $linje"
+done &lt; handleliste.txt</div>
+
+            <h3><code>break</code> og <code>continue</code></h3>
+            <table class="demo-table">
+                <thead><tr><th>Nøkkelord</th><th>Effekt</th></tr></thead>
+                <tbody>
+                    <tr><td><code>break</code></td><td>Avbryt løkka helt</td></tr>
+                    <tr><td><code>continue</code></td><td>Hopp til neste runde</td></tr>
+                </tbody>
+            </table>
+            <div class="code-example">for i in {1..10}; do
+    if [[ $i -eq 5 ]]; then
+        break          # stopper på 5
+    fi
+    echo $i
+done
+
+for i in {1..10}; do
+    if (( i % 2 == 0 )); then
+        continue       # hopp over partall
+    fi
+    echo $i
+done</div>
+
+            <h3>Aritmetikk: <code>$((...))</code></h3>
+            <div class="code-example">a=5
+b=3
+echo $((a + b))      # 8
+echo $((a * b))      # 15
+echo $((a / b))      # 1 (heltallsdeling)
+echo $((a % b))      # 2 (rest)</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Tabeller og batch</h3>
+                <ol>
+                    <li>Skriv ut tallene 1 til 5 med en <code>for</code>-løkke.</li>
+                    <li>Skriv ut bare partallene fra 1 til 20 (bruk <code>continue</code> eller <code>{0..20..2}</code>).</li>
+                    <li>Lag fem filer <code>oppgave1.txt</code> til <code>oppgave5.txt</code> med en <code>for</code>-løkke (eller brace-utvidelse).</li>
+                    <li>Bruk <code>while</code> til å skrive ut «Runde N» fra 1 til 3.</li>
+                    <li>Skriv 5x5 multiplikasjonstabellen med to nestede <code>for</code>-løkker.</li>
+                    <li>Avslutt en løkke med <code>break</code> så snart du finner et tall over 100.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> for i in {1..5}; do echo $i; done
+<span class="unix-output">1
+2
+3
+4
+5</span>
+<span class="unix-prompt">elev@laptop:~$</span> for i in {0..20..2}; do echo $i; done
+<span class="unix-output">0
+2
+...
+20</span>
+<span class="unix-prompt">elev@laptop:~$</span> for i in {1..5}; do touch oppgave$i.txt; done
+<span class="unix-prompt">elev@laptop:~$</span> teller=1; while [[ $teller -le 3 ]]; do echo "Runde $teller"; teller=$((teller + 1)); done
+<span class="unix-output">Runde 1
+Runde 2
+Runde 3</span>
+<span class="unix-prompt">elev@laptop:~$</span> for i in {1..5}; do for j in {1..5}; do printf "%4d" $((i*j)); done; echo; done
+<span class="unix-output">   1   2   3   4   5
+   2   4   6   8  10
+   3   6   9  12  15
+   4   8  12  16  20
+   5  10  15  20  25</span>
+<span class="unix-prompt">elev@laptop:~$</span> for i in {1..200}; do
+&gt;   if [[ $i -gt 100 ]]; then break; fi
+&gt; done
+&gt; echo "Stoppet på $i"
+<span class="unix-output">Stoppet på 101</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Lag en evig løkke (<code>while true; do ... done</code>) som skriver klokka hvert 2. sekund (<code>sleep 2</code>). Avbryt med <kbd>Ctrl+C</kbd>.</li>
+                    <li>Lag en for-løkke som finner alle <code>.txt</code>-filer og rapporterer hvor mange linjer hver har.</li>
+                    <li>Skriv en løkke som leser linjer fra <code>/etc/passwd</code> og skriver ut alle linjer der UID (felt 3) er over 1000.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har brukt <code>for</code> over en liste.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>{1..N}</code>-syntaksen.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har skrevet en <code>while</code>-løkke.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt <code>break</code> eller <code>continue</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har gjort regning med <code>$((...))</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul4_les4_lokker';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

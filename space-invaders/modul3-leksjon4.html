@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Start-, pause- og game-over-skjermer</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 4: Start-, pause- og game-over-skjermer</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Bruke en tilstand-maskin: <code>"start" | "spiller" | "pause" | "over"</code></li>
+                    <li>Bytte mellom skjermene basert på tastetrykk</li>
+                    <li>Restarte spillet uten å laste siden</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hvorfor en tilstand-variabel?</h3>
+            <p>Vi har allerede <code>spillOver</code>. Det fungerer for to tilstander, men nå vil vi ha fire (start-skjerm, spiller, pause, over). Det er enklere med én streng:</p>
+            <div class="code-example">let tilstand = "start";    // "start" | "spiller" | "pause" | "over"</div>
+
+            <h3>Tegn riktig skjerm i hver tilstand</h3>
+            <div class="code-example">function spillSteg() {
+    ctx.clearRect(0, 0, lerret.width, lerret.height);
+
+    if (tilstand === "spiller") {
+        oppdaterSpiller();
+        oppdaterKuler();
+        fjernDødeKuler();
+        oppdaterFiender();
+        fiendeSkyterKanskje();
+        oppdaterFiendeKuler();
+        sjekkKollisjoner();
+        sjekkSpillerTreff();
+        sjekkBolgeFerdig();
+    }
+
+    tegnFiender();
+    tegnSpiller();
+    tegnKuler();
+    tegnFiendeKuler();
+    tegnHUD();
+
+    if (tilstand === "start") tegnStartSkjerm();
+    if (tilstand === "pause") tegnPauseSkjerm();
+    if (tilstand === "over")  tegnGameOverSkjerm();
+
+    requestAnimationFrame(spillSteg);
+}</div>
+
+            <h3>De tre overlay-funksjonene</h3>
+            <div class="code-example">function overlay() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
+    ctx.fillRect(0, 0, lerret.width, lerret.height);
+    ctx.textAlign = "center";
+}
+
+function tegnStartSkjerm() {
+    overlay();
+    ctx.fillStyle = "#d946ef";
+    ctx.font = "bold 36px monospace";
+    ctx.fillText("ROMVESEN-INVASJONEN", lerret.width / 2, 150);
+    ctx.fillStyle = "white";
+    ctx.font = "18px monospace";
+    ctx.fillText("Trykk MELLOMROM for å starte", lerret.width / 2, 220);
+    ctx.font = "14px monospace";
+    ctx.fillText("Pil/A/D for å bevege", lerret.width / 2, 260);
+    ctx.fillText("Mellomrom for å skyte • P for pause", lerret.width / 2, 285);
+    ctx.textAlign = "left";
+}
+
+function tegnPauseSkjerm() {
+    overlay();
+    ctx.fillStyle = "#34d399";
+    ctx.font = "bold 40px monospace";
+    ctx.fillText("PAUSE", lerret.width / 2, lerret.height / 2);
+    ctx.fillStyle = "white";
+    ctx.font = "16px monospace";
+    ctx.fillText("Trykk P for å fortsette", lerret.width / 2, lerret.height / 2 + 40);
+    ctx.textAlign = "left";
+}
+
+function tegnGameOverSkjerm() {
+    overlay();
+    ctx.fillStyle = "#d946ef";
+    ctx.font = "bold 40px monospace";
+    ctx.fillText("GAME OVER", lerret.width / 2, lerret.height / 2 - 30);
+    ctx.fillStyle = "white";
+    ctx.font = "20px monospace";
+    ctx.fillText("Poeng: " + poeng + "  •  Bølge: " + bolge, lerret.width / 2, lerret.height / 2 + 10);
+    ctx.font = "16px monospace";
+    ctx.fillText("Trykk R for å spille igjen", lerret.width / 2, lerret.height / 2 + 50);
+    ctx.textAlign = "left";
+}</div>
+
+            <h3>Tilstandsoverganger</h3>
+            <p>Vi lytter på <code>keydown</code> for å bytte tilstand:</p>
+            <div class="code-example">window.addEventListener("keydown", e =&gt; {
+    if (tilstand === "start" &amp;&amp; e.key === " ") {
+        startNySpill();
+    } else if (tilstand === "spiller" &amp;&amp; (e.key === "p" || e.key === "P")) {
+        tilstand = "pause";
+    } else if (tilstand === "pause" &amp;&amp; (e.key === "p" || e.key === "P")) {
+        tilstand = "spiller";
+    } else if (tilstand === "over" &amp;&amp; (e.key === "r" || e.key === "R")) {
+        startNySpill();
+    }
+});</div>
+
+            <h3>Restart-funksjon</h3>
+            <div class="code-example">function startNySpill() {
+    poeng = 0;
+    bolge = 1;
+    spiller.liv = 3;
+    spiller.x = 280;
+    fiendeFart = 1;
+    fiendeRetning = 1;
+    kuler.length = 0;
+    fiendeKuler.length = 0;
+    byggFormasjon();
+    tilstand = "spiller";
+}</div>
+
+            <h3>Sett game over via tilstand</h3>
+            <p>I <code>sjekkSpillerTreff</code>: bytt <code>spillOver = true</code> med <code>tilstand = "over"</code>. Du kan også fjerne <code>spillOver</code>-variabelen helt — den er overflødig nå.</p>
+
+            <div class="warning-box notification-box">
+                Pass på at <code>keydown</code>-listeneren for tilstandsbytte ikke blokkerer den eksisterende <code>taster</code>-handleren. De er to <em>ulike</em> listenere — begge fyrer.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Innfør <code>tilstand</code>-variabel.</li>
+                    <li>Skriv de tre tegnefunksjonene.</li>
+                    <li>Legg til keydown-handler for tilstandsovergangene.</li>
+                    <li>Skriv <code>startNySpill</code>.</li>
+                    <li>Test full syklus: start → spille → pause → spille → game over → restart.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">// game.js — nye deler (sammendratt)
+let tilstand = "start";
+
+function startNySpill() {
+    poeng = 0;
+    bolge = 1;
+    spiller.liv = 3;
+    spiller.x = (lerret.width - spiller.bredde) / 2;
+    fiendeFart = 1;
+    fiendeRetning = 1;
+    kuler.length = 0;
+    fiendeKuler.length = 0;
+    byggFormasjon();
+    tilstand = "spiller";
+}
+
+window.addEventListener("keydown", e =&gt; {
+    if (tilstand === "start" &amp;&amp; e.key === " ") startNySpill();
+    else if (tilstand === "spiller" &amp;&amp; (e.key === "p" || e.key === "P")) tilstand = "pause";
+    else if (tilstand === "pause" &amp;&amp; (e.key === "p" || e.key === "P")) tilstand = "spiller";
+    else if (tilstand === "over" &amp;&amp; (e.key === "r" || e.key === "R")) startNySpill();
+});
+
+// I sjekkSpillerTreff: bytt spillOver = true med tilstand = "over"</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Spillet starter med en startskjerm.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Mellomrom starter spillet.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> P toggler pause.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> R restarter etter game over.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Game over-skjermen viser poeng og bølge.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Spillet føles ferdig!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul3_les4_skjermer';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Velge og sortere</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 3: Velge og sortere</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Velge ut bestemte egenskaper med <code>Select-Object</code></li>
+                    <li>Begrense antall resultater med <code>-First</code> og <code>-Last</code></li>
+                    <li>Sortere stigende og synkende med <code>Sort-Object</code></li>
+                    <li>Telle og oppsummere med <code>Measure-Object</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Select-Object: plukk ut bare de kolonnene du vil ha</h3>
+            <div class="code-example"># Bare navn og størrelse
+ls -File | Select-Object Name, Length
+
+# Aliaset:
+ls -File | select Name, Length</div>
+
+            <h3>-First og -Last</h3>
+            <div class="code-example">ls | select -First 10        # de 10 første
+ls | select -Last 5          # de 5 siste</div>
+
+            <h3>Sort-Object</h3>
+            <div class="code-example">ls | sort Length             # minste først (stigende)
+ls | sort Length -Descending # største først</div>
+
+            <h3>Sortere på flere felt</h3>
+            <div class="code-example">ls | sort Extension, Length -Descending</div>
+            <p>Først grupperes etter <code>Extension</code>, deretter sorteres hver gruppe etter <code>Length</code>, største først.</p>
+
+            <h3>Klassikeren: top 5 største filer</h3>
+            <div class="code-example">ls -Recurse -File |
+    sort Length -Descending |
+    select -First 5 Name, Length</div>
+            <p>Dette er ferdighet du vil bruke <em>resten av livet</em> som PC-bruker.</p>
+
+            <h3>Measure-Object: tell, summer, gjennomsnitt</h3>
+            <div class="code-example"># Hvor mange filer?
+(ls -File).Count
+
+# Total størrelse i bytes
+ls -File | Measure-Object Length -Sum
+
+# Største, minste, gjennomsnitt
+ls -File | Measure-Object Length -Maximum -Minimum -Average</div>
+
+            <p>Resultatet av <code>Measure-Object</code> er et objekt med egenskaper som <code>.Sum</code>, <code>.Average</code>, osv. — bruk parentes:</p>
+            <div class="code-example">$total = (ls -File | Measure-Object Length -Sum).Sum
+"Total: $total bytes"</div>
+
+            <h3>Group-Object: tell per kategori</h3>
+            <div class="code-example"># Hvor mange filer per filtype?
+ls -File | Group-Object Extension</div>
+            <div class="ps-terminal"><span class="ps-output">Count Name        Group
+----- ----        -----
+    8 .txt        {fil1.txt, fil2.txt, ...}
+    3 .log        {app.log, error.log, ...}
+    1 .md         {notat.md}</span></div>
+
+            <h3>Sammenstilling: hverdagslige spørsmål</h3>
+            <table class="demo-table">
+                <thead><tr><th>Spørsmål</th><th>Linje</th></tr></thead>
+                <tbody>
+                    <tr><td>De 5 nyligst endrede filene</td><td><code>ls -File | sort LastWriteTime -Desc | select -First 5</code></td></tr>
+                    <tr><td>Total diskplass i Documents (MB)</td><td><code>(ls ~\Documents -Recurse -File | measure Length -Sum).Sum / 1MB</code></td></tr>
+                    <tr><td>Hvilke filtyper er det mest av?</td><td><code>ls -File | group Extension | sort Count -Desc</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Bli detektiv i Windows-mappa</h3>
+                <ol>
+                    <li>Finn de <strong>10 største filene</strong> i <code>C:\Windows</code> (uten <code>-Recurse</code>). Vis bare navn og størrelse.</li>
+                    <li>Hvor mange filer ligger i <code>C:\Windows</code>? (Bare i selve mappa, ikke undermapper.)</li>
+                    <li>Hva er den totale størrelsen på filene i mappa, i megabyte?</li>
+                    <li>Hvilken filtype er det flest av i <code>C:\Windows\System32</code>?</li>
+                    <li>Vis de <strong>5 sist endrede</strong> filene i Documents-mappa di.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS&gt;</span> ls C:\Windows -File | sort Length -Desc | select -First 10 Name, Length
+<span class="ps-prompt">PS&gt;</span> (ls C:\Windows -File).Count
+<span class="ps-prompt">PS&gt;</span> (ls C:\Windows -File | measure Length -Sum).Sum / 1MB
+<span class="ps-prompt">PS&gt;</span> ls C:\Windows\System32 -File | group Extension | sort Count -Desc | select -First 1
+<span class="ps-prompt">PS&gt;</span> ls ~\Documents -File | sort LastWriteTime -Desc | select -First 5</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Lag en topp-10-liste over filer i hele <code>C:\Users</code>, kombinerer <code>-Recurse</code>, <code>sort</code> og <code>select</code>. Begrens på en eller annen måte slik at det ikke tar evigheter.</li>
+                    <li>Bruk <code>Select-Object -Unique</code> for å fjerne duplikater i en liste.</li>
+                    <li>Bruk <code>Sort-Object Name -Unique</code> for å få ut unike navn — hva er forskjellen mot forrige?</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har brukt <code>Select-Object</code> for å plukke kolonner.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>-First</code> og/eller <code>-Last</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>Sort-Object</code> både stigende og synkende.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt <code>Measure-Object</code> til å summere eller telle.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har brukt <code>Group-Object</code> minst én gang.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul3_les3_select';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

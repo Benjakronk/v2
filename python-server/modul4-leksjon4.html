@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: POST /ting</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 4: POST /ting — legg til</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage et POST-endepunkt</li>
+                    <li>Lese JSON fra request-kroppen</li>
+                    <li>Returnere 201 med den nye id-en</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er forskjellen på GET og POST?</h3>
+            <ul>
+                <li><strong>GET</strong>: leser data. Kan skrives rett i adresselinjen i nettleseren.</li>
+                <li><strong>POST</strong>: skaper noe nytt. Sender vanligvis JSON i kroppen — kan ikke skrives i adresselinjen.</li>
+            </ul>
+            <p>Vi tester POST med kommandolinja eller fra frontend (Modul 5). Nettleserens adresselinje sender kun GET.</p>
+
+            <h3>Endepunktet</h3>
+            <div class="code-example">from datetime import date
+from flask import request
+
+@app.route("/ting", methods=["POST"])
+def legg_til():
+    data = request.get_json()
+    navn = data.get("navn")
+    kategori = data.get("kategori")
+    lagt_til = date.today().isoformat()  # f.eks. "2026-05-05"
+
+    db = get_db()
+    cursor = db.execute(
+        "INSERT INTO ting (navn, kategori, lagt_til) VALUES (?, ?, ?)",
+        (navn, kategori, lagt_til)
+    )
+    db.commit()
+
+    ny_id = cursor.lastrowid
+    return jsonify({
+        "id": ny_id,
+        "navn": navn,
+        "kategori": kategori,
+        "lagt_til": lagt_til
+    }), 201</div>
+
+            <h3>Forklaring</h3>
+            <ul>
+                <li><code>request.get_json()</code> — leser JSON-kroppen som en Python-dict.</li>
+                <li><code>data.get("navn")</code> — like trygt som <code>data["navn"]</code> men gir <code>None</code> hvis nøkkelen mangler.</li>
+                <li><code>date.today().isoformat()</code> — dagens dato som tekst.</li>
+                <li><code>cursor.lastrowid</code> — id-en som SQLite ga den nye raden.</li>
+                <li><code>return jsonify(...), 201</code> — JSON pluss statuskode 201 (Created).</li>
+            </ul>
+
+            <h3>To routes med samme URL</h3>
+            <p>Du har nå <em>to</em> funksjoner med <code>@app.route("/ting", ...)</code>: en for GET, en for POST. Det er greit fordi metodene er forskjellige.</p>
+
+            <h3>Test fra kommandolinja med <code>curl</code></h3>
+            <p>I et nytt PowerShell-vindu (mens serveren kjører):</p>
+            <div class="terminal"><span class="prompt">PS&gt;</span> curl -Method POST -ContentType "application/json" `
+    -Uri http://127.0.0.1:5000/ting `
+    -Body '{"navn": "Vannflaske", "kategori": "utstyr"}'</div>
+            <p>Du skal få tilbake noe sånt som:</p>
+            <div class="terminal"><span class="output">{
+  "id": 7,
+  "navn": "Vannflaske",
+  "kategori": "utstyr",
+  "lagt_til": "2026-05-05"
+}</span></div>
+
+            <h3>Sjekk i databasen</h3>
+            <p>Refresh <code>http://127.0.0.1:5000/ting</code> — den nye tingen er der.</p>
+
+            <div class="tip notification-box">
+                Bakåpostparenteser <code>`</code> i PowerShell betyr «fortsetter på neste linje». Som <code>\</code> i bash. (Husker du fra PowerShell-kurset? — det er samme tegn som brukes ofte i flere PS-kurs-eksempler.)
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg til <code>POST /ting</code>-routen.</li>
+                    <li>Test med <code>curl</code> som over — legg til 2 ulike ting.</li>
+                    <li>Sjekk at de dukker opp på <code>GET /ting</code>.</li>
+                    <li>Test også at <code>"lagt_til"</code> får dagens dato.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Se kodeblokka over — det er hele endepunktet. Test:</p>
+                    <div class="terminal"><span class="prompt">PS&gt;</span> curl -Method POST -ContentType "application/json" `
+    -Uri http://127.0.0.1:5000/ting `
+    -Body '{"navn":"Lader","kategori":"utstyr"}'
+
+<span class="prompt">PS&gt;</span> curl -Method POST -ContentType "application/json" `
+    -Uri http://127.0.0.1:5000/ting `
+    -Body '{"navn":"Yoghurt","kategori":"mat"}'</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har laget POST /ting.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har testet med <code>curl</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Endepunktet returnerer status 201.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Den nye tingen vises i GET /ting etterpå.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul4_les4_post';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

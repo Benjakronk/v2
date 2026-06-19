@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: POST /score</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 3: POST /score</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lese JSON fra request body</li>
+                    <li>Validere input før vi rører databasen</li>
+                    <li>Skrive trygg <code>INSERT</code> med parameteriserte queries</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er en POST-forespørsel?</h3>
+            <p>GET henter data. POST <em>sender</em> data til serveren. Når frontenden vil lagre en score, sender den en POST med JSON i body-en.</p>
+
+            <h3>Hva nettleseren sender</h3>
+            <div class="code-example">POST /score HTTP/1.1
+Content-Type: application/json
+
+{
+    "navn": "ANNA",
+    "poeng": 4580
+}</div>
+
+            <h3>Lese det i Flask</h3>
+            <div class="code-example">from flask import Flask, request, jsonify
+from datetime import datetime
+
+@app.route("/score", methods=["POST"])
+def lagre_score():
+    data = request.get_json()
+
+    # validering
+    if not data:
+        return jsonify({"feil": "Mangler JSON"}), 400
+
+    navn = data.get("navn", "").strip()
+    poeng = data.get("poeng")
+
+    if not navn:
+        return jsonify({"feil": "Navn kan ikke være tomt"}), 400
+    if not isinstance(poeng, int) or poeng &lt; 0:
+        return jsonify({"feil": "Poeng må være et ikke-negativt heltall"}), 400
+
+    # legg inn
+    db = sqlite3.connect(DB_FILE)
+    db.execute(
+        "INSERT INTO score (navn, poeng, dato) VALUES (?, ?, ?)",
+        (navn, poeng, datetime.now().isoformat())
+    )
+    db.commit()
+    db.close()
+
+    return jsonify({"status": "ok", "navn": navn, "poeng": poeng}), 201</div>
+
+            <h3>Forklart</h3>
+            <ul>
+                <li><code>methods=["POST"]</code> — denne routen aksepterer bare POST.</li>
+                <li><code>request.get_json()</code> — parser JSON-body til en Python-dict.</li>
+                <li><code>data.get("navn", "")</code> — henter <code>navn</code> trygt (returnerer tom streng hvis det ikke finnes).</li>
+                <li><code>jsonify(...)</code> — returnerer Python-data som JSON med riktige headers.</li>
+                <li>Tallet etter komma (<code>400</code>, <code>201</code>) er HTTP statuskode.</li>
+            </ul>
+
+            <h3>HTTP-statuskoder vi bruker</h3>
+            <ul>
+                <li><strong>200 OK</strong> — generell suksess (default)</li>
+                <li><strong>201 Created</strong> — vi har laget noe nytt</li>
+                <li><strong>400 Bad Request</strong> — klienten sendte rot</li>
+                <li><strong>500 Internal Server Error</strong> — serveren kræsja</li>
+            </ul>
+
+            <h3>Parameteriserte queries — hvorfor</h3>
+            <div class="bad-practice notification-box">
+                <pre style="white-space: pre-wrap; margin: 0;">db.execute(f"INSERT INTO score (navn, poeng, dato) VALUES ('{navn}', {poeng}, '{dato}')")</pre>
+            </div>
+            <p>Hvis <code>navn</code> er <code>"Ola'); DROP TABLE score;--"</code>, sletter den hele tabellen. Det er <em>SQL injection</em>.</p>
+            <div class="good-practice notification-box">
+                <pre style="white-space: pre-wrap; margin: 0;">db.execute("INSERT ... VALUES (?, ?, ?)", (navn, poeng, dato))</pre>
+            </div>
+            <p>Med <code>?</code>-syntaxen og en tuple, behandler SQLite verdiene som <em>data</em>, ikke som SQL. Trygg.</p>
+            <p>(Husker du <code>python-server-kurs</code> Modul 3 leksjon 6? Samme greie der.)</p>
+
+            <h3>Test med curl eller Thunder Client</h3>
+            <p>Med VS Code-extensjonen Thunder Client, eller direkte med curl i terminalen:</p>
+            <div class="terminal"><span class="prompt">PS&gt;</span> curl -X POST http://127.0.0.1:5000/score `
+       -H "Content-Type: application/json" `
+       -d '{"navn":"ANNA","poeng":4580}'
+<span class="output">{"navn":"ANNA","poeng":4580,"status":"ok"}</span></div>
+
+            <p>Test også at validering virker:</p>
+            <div class="terminal"><span class="prompt">PS&gt;</span> curl -X POST http://127.0.0.1:5000/score `
+       -H "Content-Type: application/json" `
+       -d '{"navn":"","poeng":100}'
+<span class="output">{"feil":"Navn kan ikke være tomt"}</span></div>
+
+            <div class="tip notification-box">
+                Vi tester med curl/Thunder Client <em>før</em> vi kobler frontend. Det betyr at vi kan jobbe med backend isolert — én ny ting om gangen.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Importer <code>request</code>, <code>jsonify</code>, <code>datetime</code>.</li>
+                    <li>Skriv <code>lagre_score</code>-routen.</li>
+                    <li>Test med curl eller Thunder Client — to-tre gyldige scores.</li>
+                    <li>Test også ugyldig data: tomt navn, negativt poeng, manglende felter — bekreft 400-respons.</li>
+                    <li>Inspisér databasen (DB Browser eller neste leksjons GET) — bekreft at radene er lagret.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example"># app.py — utdrag (resten som før)
+from flask import Flask, request, jsonify
+from datetime import datetime
+import sqlite3
+
+# ...
+
+@app.route("/score", methods=["POST"])
+def lagre_score():
+    data = request.get_json()
+    if not data:
+        return jsonify({"feil": "Mangler JSON"}), 400
+
+    navn = data.get("navn", "").strip()
+    poeng = data.get("poeng")
+
+    if not navn:
+        return jsonify({"feil": "Navn kan ikke være tomt"}), 400
+    if not isinstance(poeng, int) or poeng &lt; 0:
+        return jsonify({"feil": "Poeng må være et ikke-negativt heltall"}), 400
+
+    db = sqlite3.connect(DB_FILE)
+    db.execute(
+        "INSERT INTO score (navn, poeng, dato) VALUES (?, ?, ?)",
+        (navn, poeng, datetime.now().isoformat())
+    )
+    db.commit()
+    db.close()
+
+    return jsonify({"status": "ok", "navn": navn, "poeng": poeng}), 201</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har en POST-route for <code>/score</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg validerer navn og poeng.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg bruker parameteriserte queries (?-syntaks).</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har testet med curl eller Thunder Client.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har bekreftet at ugyldig data gir 400-respons.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Serveren mottar score!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul4_les3_post_score';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

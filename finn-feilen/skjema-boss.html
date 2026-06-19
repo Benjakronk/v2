@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Skjemaer 11 – BOSS: Tre feil!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0c000f;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #160020;
+      border: 2px solid #ce93d8;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 640px;
+      width: 100%;
+      margin-bottom: 32px;
+      box-shadow: 0 0 28px rgba(206,147,216,0.15);
+    }
+    .oppgave-boks h2 { color: #ce93d8; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.7; }
+    .oppgave-boks ul { line-height: 2.2; }
+    code {
+      background: #0d0015;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #e040fb;
+    }
+    h1 { color: #ce93d8; font-size: 2rem; margin-bottom: 4px; }
+    .undertittel { color: #443355; margin-bottom: 28px; }
+    .panel {
+      background: #160020;
+      border: 1px solid #2a0040;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 580px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+    .panel h3 { color: #ce93d8; margin-top: 0; }
+    .panel p   { margin: 4px 0 12px; font-size: 0.95rem; color: #776688; }
+    label { display: block; margin-bottom: 4px; font-size: 0.9rem; color: #aaa; }
+    input {
+      padding: 10px 14px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 2px solid #9c27b0;
+      background: #0d0015;
+      color: #eee;
+      width: 100%;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+    }
+    button {
+      background-color: #7b1fa2;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 6px 6px 0 0;
+    }
+    .svar {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      min-height: 28px;
+      color: #ce93d8;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🔮 Skjemaer 11 – BOSS: Tre feil!</h2>
+    <p>Et magisk akademi har tre registreringspaneler. Alle tre er ødelagt. Finn og fiks <strong>tre feil</strong>.</p>
+    <ul>
+      <li>🐛 <strong>Panel 1:</strong> Viser noe rart i stedet for det du skriver</li>
+      <li>🐛 <strong>Panel 2:</strong> Gir feil svar på utregningen</li>
+      <li>🐛 <strong>Panel 3:</strong> Feltet tømmes ikke etter innsending</li>
+    </ul>
+    <p>💡 Bruk det du lærte i oppgave 01, 03 og 10.</p>
+  </div>
+
+  <h1>🏰 Akademiet</h1>
+  <p class="undertittel">Registreringssystemet</p>
+
+  <!-- PANEL 1: mangler .value -->
+  <div class="panel">
+    <h3>🧙 Panel 1 – Elevregistrering</h3>
+    <p>Skriv inn navnet på eleven og klikk</p>
+    <input type="text" id="elev-inn" placeholder="Elevnavn...">
+    <button onclick="registrerElev()">Registrer</button>
+    <div id="elev-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 2: mangler Number() -->
+  <div class="panel">
+    <h3>⚗️ Panel 2 – Trylledrikk-kalkulator</h3>
+    <p>Legg sammen gullet fra to oppdrag og se totalen</p>
+    <input type="number" id="gull-a" placeholder="Gull fra oppdrag 1...">
+    <input type="number" id="gull-b" placeholder="Gull fra oppdrag 2...">
+    <button onclick="beregnKostnad()">Beregn</button>
+    <div id="kostnad-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 3: feltet tømmes ikke -->
+  <div class="panel">
+    <h3>📜 Panel 3 – Trollformel-liste</h3>
+    <p>Legg til trollformler i listen – feltet skal tømmes etter hvert klikk</p>
+    <input type="text" id="formel-inn" placeholder="Skriv en trollformel...">
+    <button onclick="leggTilFormel()">Legg til</button>
+    <div id="formel-ut" class="svar"></div>
+  </div>
+
+  <script>
+    // PANEL 1 – FEIL: mangler .value
+    function registrerElev() {
+      let navn = document.getElementById("elev-inn");
+      document.getElementById("elev-ut").innerText = "✅ Registrert: " + navn;
+    }
+
+    // PANEL 2 – FEIL: mangler Number(), så + setter tallene sammen som tekst
+    function beregnKostnad() {
+      let a = document.getElementById("gull-a").value;
+      let b = document.getElementById("gull-b").value;
+      let total = a + b;
+      document.getElementById("kostnad-ut").innerText = "💰 Total: " + a + " + " + b + " = " + total + " gull";
+    }
+
+    // PANEL 3 – FEIL: feltet tømmes ikke
+    let formler = [];
+    function leggTilFormel() {
+      let formel = document.getElementById("formel-inn").value;
+      if (formel != "") {
+        formler.push(formel);
+        document.getElementById("formel-ut").innerText = formler.join(" | ");
+      }
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Skjemaer 11 – BOSS: Tre feil!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0c000f;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #160020;
+      border: 2px solid #ce93d8;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 640px;
+      width: 100%;
+      margin-bottom: 32px;
+      box-shadow: 0 0 28px rgba(206,147,216,0.15);
+    }
+    .oppgave-boks h2 { color: #ce93d8; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.7; }
+    .oppgave-boks ul { line-height: 2.2; }
+    code {
+      background: #0d0015;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #e040fb;
+    }
+    h1 { color: #ce93d8; font-size: 2rem; margin-bottom: 4px; }
+    .undertittel { color: #443355; margin-bottom: 28px; }
+    .panel {
+      background: #160020;
+      border: 1px solid #2a0040;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 580px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+    .panel h3 { color: #ce93d8; margin-top: 0; }
+    .panel p   { margin: 4px 0 12px; font-size: 0.95rem; color: #776688; }
+    label { display: block; margin-bottom: 4px; font-size: 0.9rem; color: #aaa; }
+    input {
+      padding: 10px 14px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 2px solid #9c27b0;
+      background: #0d0015;
+      color: #eee;
+      width: 100%;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+    }
+    button {
+      background-color: #7b1fa2;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 6px 6px 0 0;
+    }
+    .svar {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      min-height: 28px;
+      color: #ce93d8;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🔮 Skjemaer 11 – BOSS: Tre feil!</h2>
+    <p>Et magisk akademi har tre registreringspaneler. Alle tre er ødelagt. Finn og fiks <strong>tre feil</strong>.</p>
+    <ul>
+      <li>🐛 <strong>Panel 1:</strong> Viser noe rart i stedet for det du skriver</li>
+      <li>🐛 <strong>Panel 2:</strong> Gir feil svar på utregningen</li>
+      <li>🐛 <strong>Panel 3:</strong> Feltet tømmes ikke etter innsending</li>
+    </ul>
+    <p>💡 Bruk det du lærte i oppgave 01, 03 og 10.</p>
+  </div>
+
+  <h1>🏰 Akademiet</h1>
+  <p class="undertittel">Registreringssystemet</p>
+
+  <!-- PANEL 1: mangler .value -->
+  <div class="panel">
+    <h3>🧙 Panel 1 – Elevregistrering</h3>
+    <p>Skriv inn navnet på eleven og klikk</p>
+    <input type="text" id="elev-inn" placeholder="Elevnavn...">
+    <button onclick="registrerElev()">Registrer</button>
+    <div id="elev-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 2: mangler Number() -->
+  <div class="panel">
+    <h3>⚗️ Panel 2 – Trylledrikk-kalkulator</h3>
+    <p>Legg sammen gullet fra to oppdrag og se totalen</p>
+    <input type="number" id="gull-a" placeholder="Gull fra oppdrag 1...">
+    <input type="number" id="gull-b" placeholder="Gull fra oppdrag 2...">
+    <button onclick="beregnKostnad()">Beregn</button>
+    <div id="kostnad-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 3: feltet tømmes ikke -->
+  <div class="panel">
+    <h3>📜 Panel 3 – Trollformel-liste</h3>
+    <p>Legg til trollformler i listen – feltet skal tømmes etter hvert klikk</p>
+    <input type="text" id="formel-inn" placeholder="Skriv en trollformel...">
+    <button onclick="leggTilFormel()">Legg til</button>
+    <div id="formel-ut" class="svar"></div>
+  </div>
+
+  <script>
+    // PANEL 1 – FEIL: mangler .value
+    function registrerElev() {
+      let navn = document.getElementById("elev-inn");
+      document.getElementById("elev-ut").innerText = "✅ Registrert: " + navn;
+    }
+
+    // PANEL 2 – FEIL: mangler Number(), så + setter tallene sammen som tekst
+    function beregnKostnad() {
+      let a = document.getElementById("gull-a").value;
+      let b = document.getElementById("gull-b").value;
+      let total = a + b;
+      document.getElementById("kostnad-ut").innerText = "💰 Total: " + a + " + " + b + " = " + total + " gull";
+    }
+
+    // PANEL 3 – FEIL: feltet tømmes ikke
+    let formler = [];
+    function leggTilFormel() {
+      let formel = document.getElementById("formel-inn").value;
+      if (formel != "") {
+        formler.push(formel);
+        document.getElementById("formel-ut").innerText = formler.join(" | ");
+      }
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg klarte boss-utfordringen «Skjemaer 11 – BOSS: Tre feil!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='skjema_boss';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1 · Leksjon 1: Variabler og verdier</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 1: Variabler og verdier</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare hva en <strong>variabel</strong> er</li>
+                    <li>Forstå hva en <strong>verdi</strong> og en <strong>tilordning</strong> er</li>
+                    <li>Vite hvorfor <strong>gode navn</strong> er viktige</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Et program må kunne huske ting mens det jobber — for eksempel hvor mange poeng du har
+            i et spill, eller hva du heter. Til det bruker vi <strong>variabler</strong>.</p>
+
+            <h3>Hva er en variabel?</h3>
+            <p>En <strong>variabel</strong> er en navngitt plass i minnet der vi kan lagre noe. Tenk på
+            den som en liten boks med en lapp på. På lappen står <strong>navnet</strong>, og inni boksen
+            ligger <strong>verdien</strong> — selve innholdet.</p>
+
+            <div class="analogy">En variabel er som en merket eske. Lappen utenpå sier hva esken
+            heter (<code>alder</code>), og det som ligger inni er verdien (tallet 14). Du kan når som
+            helst åpne esken, se hva som er der, eller bytte ut innholdet.</div>
+
+            <h3>Tilordning — å legge noe i boksen</h3>
+            <p>Å gi en variabel en verdi kaller vi <strong>tilordning</strong>. Det skrives ofte med et
+            likhetstegn (<code>=</code>). Da betyr likhetstegnet ikke «er lik» slik som i matte — det
+            betyr «legg denne verdien i denne boksen».</p>
+
+            <div class="code-example">alder = 14
+navn = "Kari"</div>
+
+            <p>Her lager vi to variabler. Boksen <code>alder</code> får verdien 14, og boksen
+            <code>navn</code> får verdien "Kari".</p>
+
+            <h3>Verdien kan endres</h3>
+            <p>Det kalles en <em>variabel</em> nettopp fordi innholdet kan <strong>variere</strong>.
+            Du kan legge en ny verdi i boksen senere, og da forsvinner den gamle. Hvis det går et år,
+            kan vi gjøre <code>alder = 15</code>, og boksen husker nå 15 i stedet.</p>
+
+            <h3>Gode navn er viktige</h3>
+            <p>Navnet på en variabel kaller vi en <strong>identifikator</strong>. Du bestemmer selv hva
+            variablene dine skal hete, men det lønner seg å velge navn som beskriver innholdet.
+            <code>alder</code> er et mye bedre navn enn <code>x</code>, fordi hvem som helst med en
+            gang skjønner hva boksen inneholder.</p>
+
+            <div class="tip"><strong>Tips:</strong> Velg variabelnavn som du selv ville forstått om du
+            kom tilbake til koden om en måned.</div>
+
+            <div class="ordbok">
+                <h3>📖 Nye ord i denne leksjonen</h3>
+                <dl>
+                    <dt>Variabel <span class="en">(variable)</span></dt>
+                    <dd>En navngitt plass i minnet som holder på en verdi du kan bruke og endre.</dd>
+
+                    <dt>Verdi <span class="en">(value)</span></dt>
+                    <dd>Selve dataene en variabel inneholder, f.eks. tallet 14 eller teksten "Kari".</dd>
+
+                    <dt>Tilordning <span class="en">(assignment)</span></dt>
+                    <dd>Å gi en variabel en verdi, ofte skrevet med =.</dd>
+
+                    <dt>Identifikator / navn <span class="en">(identifier)</span></dt>
+                    <dd>Navnet vi gir en variabel.</dd>
+                </dl>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva en <em>variabel</em> er med egne ord</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg forstår hva en verdi og en tilordning er</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kan forklare hvorfor gode variabelnavn er viktige</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Bra jobbet! Leksjonen er fullført, og du har fått flere nye ord i ordboken.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul1_les1_variabel';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

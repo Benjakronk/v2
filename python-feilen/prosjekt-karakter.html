@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodeoppgave: Karakterkalkulator</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>📊 Kodeoppgave: Karakterkalkulator</h1>
+
+            <div class="learning-goals">
+                <h2>Nå bygger du selv</h2>
+                <p>Bygg et program som samler inn flere tall i en <strong>liste</strong>, går gjennom dem med
+                en <strong>løkke</strong>, og regner ut gjennomsnittet. Du kombinerer
+                <strong>lister</strong>, <strong>løkker</strong>, <strong>input</strong> og litt regning.</p>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <p>Lag en fil <code>karakter.py</code> og kjør den med <code>python karakter.py</code>.
+                Programmet skal:</p>
+                <ol>
+                    <li>Spørre etter karakterer (tall) én om gangen.</li>
+                    <li>Legge hver karakter inn i en liste.</li>
+                    <li>Stoppe når brukeren skriver <code>ferdig</code>.</li>
+                    <li>Regne ut og vise <strong>gjennomsnittet</strong>, den <strong>høyeste</strong> og <strong>antallet</strong>.</li>
+                </ol>
+
+                <h3>Slik kan du begynne</h3>
+                <div class="code-example">karakterer = []
+
+while True:
+    svar = input("Skriv en karakter (eller 'ferdig'): ")
+    if svar == "ferdig":
+        break
+    # Gjør svar om til et tall med int(...) og legg det i lista med .append(...)
+
+# Etter løkka: bruk sum(karakterer), len(karakterer) og max(karakterer)</div>
+
+                <h3>Slik kan en kjøring se ut</h3>
+                <div class="code-example">$ python karakter.py
+Skriv en karakter (eller 'ferdig'): 4
+Skriv en karakter (eller 'ferdig'): 6
+Skriv en karakter (eller 'ferdig'): 5
+Skriv en karakter (eller 'ferdig'): ferdig
+Antall: 3
+Gjennomsnitt: 5.0
+Høyeste: 6</div>
+
+                <h3>Klarer du mer?</h3>
+                <ul>
+                    <li>Skriv også ut den laveste karakteren med <code>min(...)</code>.</li>
+                    <li>Pass på at programmet ikke krasjer hvis brukeren skriver «ferdig» med en gang (tom liste).</li>
+                </ul>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Programmet samler karakterene i en liste</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Det regner ut gjennomsnittet riktig</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Det viser også antall og høyeste karakter</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg kan forklare hvordan jeg brukte lista og løkka</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Flott jobbet! Programmet ditt regner helt selv.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'prosjekt_karakter';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Kopiere, flytte og gi nytt navn</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 2: Kopiere, flytte og gi nytt navn</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Kopiere filer og mapper med <code>cp</code></li>
+                    <li>Flytte filer og mapper med <code>mv</code></li>
+                    <li>Gi nytt navn med samme <code>mv</code>-kommando</li>
+                    <li>Trygge vaner: <code>-i</code>-flagget</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Tre kommandoer dekker det meste:</p>
+
+            <h3><code>cp</code> — kopier</h3>
+            <div class="code-example"># Kopier én fil
+cp notater.txt sikkerhetskopi.txt
+
+# Kopier en fil til en annen mappe (samme navn)
+cp notater.txt ~/Documents/
+
+# Kopier en fil til en annen mappe og gi nytt navn
+cp notater.txt ~/Documents/notater-bk.txt
+
+# Kopier en hel mappe (med innhold)
+cp -r prosjekter prosjekter-kopi</div>
+
+            <div class="warning-box notification-box">
+                For å kopiere mapper må du bruke <code>-r</code> (<em>recursive</em>). Uten <code>-r</code> får du feilmeldingen «omitting directory».
+            </div>
+
+            <h3><code>mv</code> — flytt eller gi nytt navn</h3>
+            <p>I Unix er det å gi nytt navn det samme som å flytte fila — bare innenfor samme mappe.</p>
+            <div class="code-example"># Flytt fil
+mv notater.txt ~/Documents/
+
+# Gi nytt navn
+mv notater.txt notater-2026.txt
+
+# Flytt og gi nytt navn samtidig
+mv notater.txt ~/Documents/arkiv/notater-gammel.txt
+
+# Flytt en hel mappe (trenger IKKE -r — mv kan flytte mapper rett av)
+mv prosjekter ~/Documents/</div>
+
+            <h3>Trygt: <code>-i</code> spør før overskriving</h3>
+            <p>Både <code>cp</code> og <code>mv</code> overskriver eksisterende filer uten å spørre. Det kan ødelegge dagen din. Bruk <code>-i</code> for å bli spurt:</p>
+            <div class="code-example">cp -i notater.txt sikkerhetskopi.txt
+mv -i notater.txt notater-2026.txt</div>
+
+            <div class="good-practice notification-box">
+                Mange legger inn et alias i <code>~/.bashrc</code>: <code>alias cp='cp -i'</code> og <code>alias mv='mv -i'</code>. Da blir du alltid spurt — og du kan overstyre med <code>cp -f</code> hvis du virkelig vil overskrive.
+            </div>
+
+            <h3>Bevare metadata: <code>-p</code></h3>
+            <p>Med <code>cp -p</code> beholder kopien samme tilganger og tidsstempler som originalen. Nyttig for sikkerhetskopier.</p>
+            <div class="code-example">cp -rp prosjekter prosjekter-2026-bk</div>
+
+            <h3>Wildcards også her</h3>
+            <div class="code-example"># Kopier alle .txt-filer til Documents
+cp *.txt ~/Documents/
+
+# Flytt alle bilder
+mv *.jpg *.png ~/Bilder/</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Rydd og kopier</h3>
+                <ol>
+                    <li>Stå i <code>~/terminal-kurs</code> fra forrige leksjon.</li>
+                    <li>Kopier <code>notater.txt</code> til <code>notater-bk.txt</code>.</li>
+                    <li>Gi <code>notater-bk.txt</code> nytt navn til <code>notater-2026.txt</code>.</li>
+                    <li>Flytt <code>todo.txt</code> inn i <code>leksjoner/modul1/</code>.</li>
+                    <li>Lag mappa <code>arkiv</code> og kopier hele <code>leksjoner/</code> dit (med <code>-r</code>).</li>
+                    <li>Verifiser med <code>ls -R ~/terminal-kurs</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> cp notater.txt notater-bk.txt
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> mv notater-bk.txt notater-2026.txt
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> mv todo.txt leksjoner/modul1/
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> mkdir arkiv
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> cp -r leksjoner arkiv/
+<span class="unix-prompt">elev@laptop:~/terminal-kurs$</span> ls -R ~/terminal-kurs
+<span class="unix-output">arkiv  leksjoner  notater-2026.txt  notater.txt  oppgave.txt
+
+./arkiv:
+leksjoner
+
+./arkiv/leksjoner:
+modul1
+
+./arkiv/leksjoner/modul1:
+todo.txt
+...</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Bruk <code>cp -v</code> (<em>verbose</em>) — den skriver ut hver fil mens den kopieres. Praktisk i skript.</li>
+                    <li>Hva er forskjellen på <code>cp -r mappe/ ny/</code> og <code>cp -r mappe ny/</code> (uten skråstrek)?</li>
+                    <li>Søk opp <code>rsync</code>. Den er som <code>cp</code> men kraftigere — kan kopiere bare endringer over nettverk.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har kopiert en fil med <code>cp</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har kopiert en mappe med <code>cp -r</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har gitt en fil nytt navn med <code>mv</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har flyttet en fil til en annen mappe.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet at <code>cp</code> og <code>mv</code> overskriver uten advarsel.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul2_les2_kopiere';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

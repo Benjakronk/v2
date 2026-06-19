@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: If/else og sammenligning</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 3: If/else og sammenligning</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Skrive en <code>if</code>-test med <code>[[ ... ]]</code></li>
+                    <li>Bruke <code>-eq</code>, <code>-lt</code>, <code>==</code>, <code>!=</code></li>
+                    <li>Sjekke filer med <code>-f</code>, <code>-d</code>, <code>-z</code></li>
+                    <li>Forstå exit-koden <code>$?</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Grunnleggende <code>if</code></h3>
+            <div class="code-example">if [[ $alder -ge 18 ]]; then
+    echo "Du er voksen"
+else
+    echo "Du er mindreårig"
+fi</div>
+
+            <p>Strukturen er <code>if [[ test ]]; then ... else ... fi</code>. <code>fi</code> er <code>if</code> baklengs og avslutter blokka. Ja, det ser rart ut.</p>
+
+            <h3>Tall vs. tekst</h3>
+            <p>Bash bruker forskjellige operatorer for tall og strenger:</p>
+            <table class="demo-table">
+                <thead><tr><th>Operator</th><th>Type</th><th>Betydning</th></tr></thead>
+                <tbody>
+                    <tr><td><code>-eq</code></td><td>tall</td><td>er lik</td></tr>
+                    <tr><td><code>-ne</code></td><td>tall</td><td>er ikke lik</td></tr>
+                    <tr><td><code>-lt</code></td><td>tall</td><td>mindre enn</td></tr>
+                    <tr><td><code>-le</code></td><td>tall</td><td>mindre eller lik</td></tr>
+                    <tr><td><code>-gt</code></td><td>tall</td><td>større enn</td></tr>
+                    <tr><td><code>-ge</code></td><td>tall</td><td>større eller lik</td></tr>
+                    <tr><td><code>==</code> eller <code>=</code></td><td>tekst</td><td>er lik</td></tr>
+                    <tr><td><code>!=</code></td><td>tekst</td><td>er ikke lik</td></tr>
+                    <tr><td><code>-z</code></td><td>tekst</td><td>tom streng</td></tr>
+                    <tr><td><code>-n</code></td><td>tekst</td><td>ikke tom</td></tr>
+                </tbody>
+            </table>
+
+            <div class="code-example">if [[ $navn == "Benjamin" ]]; then
+    echo "Hei sjef"
+fi
+
+if [[ -z $tom ]]; then
+    echo "Variabelen er tom"
+fi</div>
+
+            <h3>Sjekke filer</h3>
+            <table class="demo-table">
+                <thead><tr><th>Test</th><th>Sann hvis ...</th></tr></thead>
+                <tbody>
+                    <tr><td><code>-f fil</code></td><td>... fila finnes og er en vanlig fil</td></tr>
+                    <tr><td><code>-d sti</code></td><td>... stien finnes og er en mappe</td></tr>
+                    <tr><td><code>-e sti</code></td><td>... noe finnes på stien (fil ELLER mappe)</td></tr>
+                    <tr><td><code>-r fil</code></td><td>... fila kan leses</td></tr>
+                    <tr><td><code>-w fil</code></td><td>... fila kan skrives til</td></tr>
+                    <tr><td><code>-x fil</code></td><td>... fila er kjørbar</td></tr>
+                    <tr><td><code>-s fil</code></td><td>... fila ikke er tom</td></tr>
+                </tbody>
+            </table>
+            <div class="code-example">if [[ -f ~/notater.txt ]]; then
+    cat ~/notater.txt
+else
+    echo "Ingen notater"
+fi
+
+if [[ ! -d ~/backup ]]; then
+    mkdir ~/backup
+fi</div>
+
+            <h3><code>elif</code> for flere alternativer</h3>
+            <div class="code-example">if [[ $karakter -ge 6 ]]; then
+    echo "Toppkarakter"
+elif [[ $karakter -ge 4 ]]; then
+    echo "Bra"
+elif [[ $karakter -ge 2 ]]; then
+    echo "Bestått"
+else
+    echo "Ikke bestått"
+fi</div>
+
+            <h3>Logiske operatorer: <code>&amp;&amp;</code> og <code>||</code></h3>
+            <div class="code-example">if [[ -f $fil &amp;&amp; -r $fil ]]; then
+    cat $fil
+fi
+
+if [[ $alder -lt 18 || $alder -gt 65 ]]; then
+    echo "Gratis billett"
+fi</div>
+
+            <h3>Exit-koden <code>$?</code></h3>
+            <p>Hver kommando gir tilbake en exit-kode: <strong>0 betyr suksess, alt annet betyr feil.</strong> Du kan lese den med <code>$?</code>:</p>
+            <div class="code-example">ls /finnes-ikke
+echo $?      # noe annet enn 0
+
+ls ~
+echo $?      # 0</div>
+
+            <p>Du kan også bruke kommandoer direkte i if:</p>
+            <div class="code-example">if grep -q "ERROR" logg.txt; then
+    echo "Det er feil i loggen!"
+fi</div>
+            <p><code>-q</code> (quiet) gjør at <code>grep</code> ikke skriver ut, men gir bare exit-kode 0 hvis den fant noe.</p>
+
+            <div class="warning-box notification-box">
+                Vær konsekvent med <code>[[ ... ]]</code> (dobbel firkantparentes) i bash. Den gamle <code>[ ... ]</code>-formen finnes også, men den har flere fallgruver med tomme variabler.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Aldersjekk</h3>
+                <ol>
+                    <li>Sett <code>alder=15</code>.</li>
+                    <li>Skriv en if/elif/else som sier «mindreårig» (under 18), «voksen» (18-66), «pensjonist» (67+).</li>
+                    <li>Sjekk om <code>~/.bashrc</code> finnes med <code>-f</code>. Skriv ut «Finnes» eller «Finnes ikke».</li>
+                    <li>Sett <code>tom=""</code>. Sjekk med <code>-z</code> at den er tom.</li>
+                    <li>Bruk <code>grep -q</code> i en if for å sjekke om <code>/etc/passwd</code> har en linje med ditt brukernavn: <code>if grep -q "$USER" /etc/passwd; then ...</code>.</li>
+                    <li>Vis exit-koden av <code>ls /finnes-ikke</code> ved å lese <code>$?</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> alder=15
+<span class="unix-prompt">elev@laptop:~$</span> if [[ $alder -lt 18 ]]; then
+&gt;     echo "mindreårig"
+&gt; elif [[ $alder -le 66 ]]; then
+&gt;     echo "voksen"
+&gt; else
+&gt;     echo "pensjonist"
+&gt; fi
+<span class="unix-output">mindreårig</span>
+<span class="unix-prompt">elev@laptop:~$</span> if [[ -f ~/.bashrc ]]; then echo "Finnes"; else echo "Finnes ikke"; fi
+<span class="unix-output">Finnes</span>
+<span class="unix-prompt">elev@laptop:~$</span> tom=""
+<span class="unix-prompt">elev@laptop:~$</span> if [[ -z $tom ]]; then echo "tom!"; fi
+<span class="unix-output">tom!</span>
+<span class="unix-prompt">elev@laptop:~$</span> if grep -q "$USER" /etc/passwd; then echo "Finnes"; fi
+<span class="unix-output">Finnes</span>
+<span class="unix-prompt">elev@laptop:~$</span> ls /finnes-ikke
+<span class="unix-output">ls: /finnes-ikke: No such file or directory</span>
+<span class="unix-prompt">elev@laptop:~$</span> echo $?
+<span class="unix-output">1</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Bruk regex-match: <code>if [[ $fil =~ \.jpg$ ]]; then echo "Bilde"; fi</code>.</li>
+                    <li>Test om en variabel er satt (vs. tom): <code>if [[ -v MIN_VAR ]]; then ...</code>.</li>
+                    <li>Slå opp <code>case ... esac</code>. Det er bash-versjonen av <code>switch</code>.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har skrevet en <code>if/else</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet forskjellen på <code>-eq</code> og <code>==</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har sjekket om en fil finnes med <code>-f</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt <code>elif</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet hva exit-koden 0 betyr.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul4_les3_if';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

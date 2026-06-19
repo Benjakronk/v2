@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: System og nettverk</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 3: System og nettverk</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Sjekke systeminformasjon (<code>uname</code>, diskplass, minne)</li>
+                    <li>Måle plassbruk med <code>df</code> og <code>du</code></li>
+                    <li>Se nettverkskonfigurasjon</li>
+                    <li>Teste tilkobling med <code>ping</code>, <code>curl</code>, <code>dig</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Systeminfo: <code>uname</code></h3>
+            <div class="code-example">uname              # Linux eller Darwin
+uname -a           # all info
+uname -m           # arkitektur (x86_64, arm64...)</div>
+
+            <h3>Diskplass</h3>
+            <table class="demo-table">
+                <thead><tr><th>Kommando</th><th>Hva den viser</th></tr></thead>
+                <tbody>
+                    <tr><td><code>df -h</code></td><td>Hvor mye plass det er på alle disker (human-readable)</td></tr>
+                    <tr><td><code>du -sh ~/mappe</code></td><td>Hvor mye plass mappa bruker (rekursivt)</td></tr>
+                    <tr><td><code>du -h --max-depth=1 ~</code></td><td>Plass per undermappe i hjemmemappa (Linux)</td></tr>
+                    <tr><td><code>du -h -d 1 ~</code></td><td>Samme på macOS (BSD-syntaks)</td></tr>
+                </tbody>
+            </table>
+
+            <div class="code-example">df -h
+du -sh ~/Downloads
+du -sh ~/* | sort -h         # størst til minst</div>
+
+            <h3>Minne</h3>
+            <p>Her skiller Linux og macOS lag:</p>
+            <div class="warning-box notification-box">
+                <strong>På Linux:</strong> <code>free -h</code> gir oversikt over RAM.<br>
+                <strong>På macOS:</strong> <code>free</code> finnes ikke. Bruk <code>vm_stat</code> eller <code>top -l 1 | head</code>. Aktivitetsvinduet er enklere.
+            </div>
+            <div class="code-example"># Linux:
+free -h
+
+# macOS:
+vm_stat
+top -l 1 | head</div>
+
+            <h3>Nettverk: nettverkskort og IP-adresse</h3>
+            <p>Også her er det forskjell:</p>
+            <div class="warning-box notification-box">
+                <strong>På Linux (moderne):</strong> <code>ip a</code> (kort for <code>ip address</code>).<br>
+                <strong>På macOS og eldre Linux:</strong> <code>ifconfig</code>.<br>
+                Begge gir noenlunde lik info, bare i ulik form.
+            </div>
+            <div class="code-example"># Linux:
+ip a
+ip route        # default gateway
+
+# macOS:
+ifconfig
+route -n get default</div>
+
+            <h3><code>ping</code> — er den der?</h3>
+            <div class="code-example">ping -c 4 1.1.1.1       # send 4 pakker
+ping -c 4 google.com</div>
+
+            <h3><code>curl</code> — hent eller send over HTTP</h3>
+            <div class="code-example">curl https://example.com                  # hent og skriv ut
+curl -o side.html https://example.com     # lagre til fil
+curl -I https://example.com               # bare headers
+curl -sL https://api.github.com/repos/torvalds/linux | head</div>
+
+            <div class="tip notification-box">
+                <code>curl</code> er kanskje det mest brukte verktøyet for å snakke med web-API-er fra terminalen. <code>wget</code> er en eldre kusine som er enklere for nedlasting.
+            </div>
+
+            <h3><code>dig</code> og <code>nslookup</code> — DNS</h3>
+            <div class="code-example">dig google.com              # full DNS-info
+dig +short google.com       # bare IP-en
+nslookup google.com         # enklere variant</div>
+
+            <h3><code>uptime</code> og <code>w</code></h3>
+            <div class="code-example">uptime              # hvor lenge maskinen har vært på
+w                   # innloggede brukere
+who                 # kortere variant
+date                # nåværende klokke
+cal                 # kalenderen for denne måneden</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Helsesjekk</h3>
+                <ol>
+                    <li>Vis hvor mye plass som er ledig på alle disker: <code>df -h</code>.</li>
+                    <li>Vis hvor mye plass <code>~/Downloads</code> bruker: <code>du -sh ~/Downloads</code>.</li>
+                    <li>Sjekk IP-adressen din: <code>ip a</code> (Linux) eller <code>ifconfig</code> (macOS).</li>
+                    <li>Pinger Cloudflare 4 ganger: <code>ping -c 4 1.1.1.1</code>.</li>
+                    <li>Hent IP-en til <code>vg.no</code> med <code>dig +short vg.no</code>.</li>
+                    <li>Hent forsiden av <code>example.com</code> med <code>curl example.com</code> og tell linjer i utdataen.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> df -h
+<span class="unix-output">Filesystem      Size   Used  Avail Capacity  Mounted on
+/dev/disk1      256G   100G   156G    40%    /</span>
+<span class="unix-prompt">elev@laptop:~$</span> du -sh ~/Downloads
+<span class="unix-output">2.3G    /home/elev/Downloads</span>
+<span class="unix-prompt">elev@laptop:~$</span> ip a | grep inet
+<span class="unix-output">    inet 127.0.0.1/8 scope host lo
+    inet 192.168.1.42/24 brd 192.168.1.255 scope global wlan0</span>
+<span class="unix-prompt">elev@laptop:~$</span> ping -c 4 1.1.1.1
+<span class="unix-output">PING 1.1.1.1: 56 data bytes
+64 bytes from 1.1.1.1: icmp_seq=0 time=12.3 ms
+...
+4 packets transmitted, 4 received, 0% packet loss</span>
+<span class="unix-prompt">elev@laptop:~$</span> dig +short vg.no
+<span class="unix-output">195.88.55.16</span>
+<span class="unix-prompt">elev@laptop:~$</span> curl -s example.com | wc -l
+<span class="unix-output">      46</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Lag en pipeline som finner de 5 mappene i hjemmemappa som tar mest plass: <code>du -sh ~/* | sort -hr | head -5</code>.</li>
+                    <li>Bruk <code>traceroute</code> for å se hvilken vei pakkene tar fra deg til <code>vg.no</code>.</li>
+                    <li>Bruk <code>curl</code> til å hente JSON fra et offentlig API: <code>curl https://api.github.com/users/torvalds</code>.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har sjekket diskplass med <code>df -h</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har målt mappestørrelse med <code>du</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har funnet IP-adressen min.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt <code>ping</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har hentet noe med <code>curl</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul5_les3_system';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

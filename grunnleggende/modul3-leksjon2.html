@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3 · Leksjon 2: Nøkkel og verdi (objekter)</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 2: Nøkkel og verdi (objekter)</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare hva et <strong>nøkkel-verdi-par</strong> er</li>
+                    <li>Forklare forskjellen på en <strong>liste</strong> (indeks) og et <strong>objekt</strong> (nøkkel)</li>
+                    <li>Gi et eksempel på et <strong>objekt</strong></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>I forrige leksjon brukte vi tall (indekser) for å finne verdier i en liste. Men noen
+            ganger er det rart å bruke nummer. Hvis du skal lagre informasjon om en person, er det mye
+            tydeligere å merke hver verdi med et <em>navn</em> i stedet for et nummer.</p>
+
+            <h3>Nøkkel-verdi-par</h3>
+            <p>Et <strong>nøkkel-verdi-par</strong> er nettopp dette: et navn (<strong>nøkkelen</strong>)
+            som peker til en verdi. Nøkkelen er navnet vi bruker for å finne fram til verdien.
+            I stedet for å spørre «hva ligger på plass 0?», spør vi «hva ligger under navnet <em>navn</em>?».</p>
+
+            <h3>Objekter</h3>
+            <p>Et <strong>objekt</strong> (også kalt <em>ordbok</em> eller <em>dictionary</em>) er en
+            samling av slike nøkkel-verdi-par. Hver navngitt verdi som hører til objektet kalles en
+            <strong>egenskap</strong>.</p>
+
+            <div class="analogy">et objekt er som en ekte ordbok. Ordet du slår opp er nøkkelen, og
+            forklaringen du finner er verdien. Du leter ikke etter «forklaring nummer 3» — du leter
+            etter et bestemt ord.</div>
+
+            <h3>Liste eller objekt?</h3>
+            <p>Forskjellen er enkel: i en <strong>liste</strong> finner du verdier med en
+            <em>indeks</em> (et tall), mens i et <strong>objekt</strong> finner du verdier med en
+            <em>nøkkel</em> (et navn). Bruk liste når rekkefølgen er det viktige, og objekt når hver
+            verdi trenger en tydelig merkelapp.</p>
+
+            <div class="code-example">person = { "navn": "Kari", "alder": 14 }
+
+Her er "navn" og "alder" nøkler.
+"Kari" og 14 er verdiene.
+
+person["navn"] er "Kari"
+person["alder"] er 14</div>
+
+            <div class="tip"><strong>Tips:</strong> Et ID-kort er et godt bilde på et objekt: hvert
+            felt har et navn (Navn, Alder, Klasse) som peker til en verdi.</div>
+
+            <div class="ordbok">
+                <h3>📖 Nye ord i denne leksjonen</h3>
+                <dl>
+                    <dt>Nøkkel-verdi-par <span class="en">(key-value pair)</span></dt>
+                    <dd>Et navn (nøkkel) som peker til en verdi.</dd>
+
+                    <dt>Nøkkel <span class="en">(key)</span></dt>
+                    <dd>Navnet som brukes for å finne en verdi.</dd>
+
+                    <dt>Objekt / ordbok <span class="en">(object / dictionary)</span></dt>
+                    <dd>En samling av nøkkel-verdi-par.</dd>
+
+                    <dt>Egenskap <span class="en">(property)</span></dt>
+                    <dd>En navngitt verdi som hører til et objekt.</dd>
+                </dl>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva et <em>nøkkel-verdi-par</em> er</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg forstår forskjellen på en liste (indeks) og et objekt (nøkkel)</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kan gi et eksempel på et <em>objekt</em></li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Bra jobbet! Leksjonen er fullført, og du har fått fire nye ord i ordboken.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul3_les2_objekter';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

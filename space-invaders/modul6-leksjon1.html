@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 6: Egne bølger</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 6 · Leksjon 1: Egne bølger</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Designe dine egne fiende-formasjoner</li>
+                    <li>Hente bølge-data fra serveren (eller en lokal JSON-fil)</li>
+                    <li>Variere fiender mellom bølger</li>
+                </ul>
+            </div>
+
+            <div class="checkpoint notification-box">
+                Sluttprosjektet er ditt eget. Det er ingen passord-låst fasit i Modul 6 — bare grundige steg-for-steg-guider. Eksperimentér; gjør feil; spør hvis du står fast.
+            </div>
+
+            <h2>Hva vi skal lage</h2>
+            <p>I stedet for et fast 5×10-grid hver bølge, vil du ha forskjellige formasjoner — kanskje en pyramide, en sirkel, eller en boss. Du designer formatet og lar koden bygge det dynamisk.</p>
+
+            <h3>To valgfrie tilnærminger</h3>
+            <ol>
+                <li><strong>Lokal JSON</strong>: en fil <code>bolger.json</code> i frontend som spillet leser med <code>fetch()</code>.</li>
+                <li><strong>Server-endepunkt</strong>: et nytt <code>GET /bolger</code>-endepunkt i Flask som serverer dataen.</li>
+            </ol>
+            <p>Begge er gode valg. Server-versjonen lar deg endre bølger uten å redeploye frontend; lokal-versjonen er enklere å starte med.</p>
+
+            <div class="step-guide">
+                <h3>Steg 1: Definer et bølge-format</h3>
+                <ol>
+                    <li>Bestem hvordan du vil beskrive en bølge. Forslag:
+                        <div class="code-example">{
+    "bolger": [
+        {
+            "navn": "Standard",
+            "formasjon": "rektangel",
+            "rader": 5,
+            "kolonner": 10,
+            "fart": 1
+        },
+        {
+            "navn": "Pyramide",
+            "formasjon": "pyramide",
+            "topp_rader": 1,
+            "bunn_rader": 5,
+            "fart": 1.5
+        },
+        {
+            "navn": "Boss",
+            "formasjon": "boss",
+            "stor_fiende_hp": 10,
+            "fart": 0.5
+        }
+    ]
+}</div>
+                    </li>
+                    <li>Lagre denne i <code>invaders-frontend/bolger.json</code>.</li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 2: Hent bølgene ved oppstart</h3>
+                <ol>
+                    <li>Skriv en funksjon i <code>game.js</code>:
+                        <div class="code-example">let bolgeData = [];
+
+async function lastBolger() {
+    const r = await fetch("bolger.json");
+    const data = await r.json();
+    bolgeData = data.bolger;
+}
+
+// Kall den før spillet starter:
+lastBolger().then(() =&gt; requestAnimationFrame(spillSteg));</div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 3: Bygg formasjonen basert på data</h3>
+                <ol>
+                    <li>Endre <code>byggFormasjon</code> til å lese fra <code>bolgeData</code>:
+                        <div class="code-example">function byggFormasjon() {
+    fiender.length = 0;
+    const aktivBolge = bolgeData[(bolge - 1) % bolgeData.length];
+
+    if (aktivBolge.formasjon === "rektangel") {
+        for (let rad = 0; rad &lt; aktivBolge.rader; rad++) {
+            for (let kol = 0; kol &lt; aktivBolge.kolonner; kol++) {
+                fiender.push(/* som før */);
+            }
+        }
+    } else if (aktivBolge.formasjon === "pyramide") {
+        // bygg en pyramide
+    } else if (aktivBolge.formasjon === "boss") {
+        // én stor fiende med høy HP
+    }
+
+    fiendeFart = aktivBolge.fart;
+}</div>
+                    </li>
+                    <li>Tegn bølge-navnet i HUD: <code>"Bølge: " + aktivBolge.navn</code>.</li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 4 (valgfritt): server-endepunkt</h3>
+                <ol>
+                    <li>Hvis du vil at bølgene skal styres serverside, legg til i <code>app.py</code>:
+                        <div class="code-example">@app.route("/bolger", methods=["GET"])
+def hent_bolger():
+    # enkel statisk versjon
+    return jsonify({"bolger": [
+        {"navn": "Standard", "formasjon": "rektangel", "rader": 5, "kolonner": 10, "fart": 1},
+        # ...
+    ]})</div>
+                    </li>
+                    <li>I <code>api.js</code>: <code>async function hentBolger() { ... }</code>.</li>
+                    <li>I <code>game.js</code>: <code>bolgeData = await hentBolger();</code> i stedet for <code>fetch("bolger.json")</code>.</li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 5: Lag minst 3 unike bølger</h3>
+                <ol>
+                    <li>Vanlig 5×10.</li>
+                    <li>En spesial-formasjon (pyramide / sirkel / pil).</li>
+                    <li>En boss-bølge med få men sterke fiender.</li>
+                </ol>
+            </div>
+
+            <h3>Bonus-utfordringer</h3>
+            <ul>
+                <li>HP-system: hver fiende har <code>hp</code>; kuler reduserer det med 1 i stedet for å drepe direkte.</li>
+                <li>«Power-up»-fiender som dropper bonus når de dør — heste-rytter på toppen som gir 100 ekstra poeng.</li>
+                <li>Gjør formatet så generisk at noen andre kan lage bølger uten å endre kode.</li>
+            </ul>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har et bølge-format i JSON.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Spillet leser bølger ved oppstart.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Bølge 2 er forskjellig fra bølge 1.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har minst 3 unike bølger.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har dine egne bølger!</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul6_les1_egne_bolger';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

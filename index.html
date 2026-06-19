@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjamins kodeskole</title>
+    <style>
+        :root {
+            --ink: #0f1428;
+            --ink-soft: #3a4366;
+            --muted: #6b7390;
+            --line: #e4e8f2;
+            --card: #ffffff;
+            --bg: #f4f6fc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; text-decoration: none; }
+
+        /* ---- Hero ---- */
+        .hero {
+            position: relative;
+            padding: 96px 24px 120px;
+            text-align: center;
+            color: #fff;
+            background:
+                radial-gradient(1200px 500px at 15% -10%, rgba(217,70,239,.45), transparent 60%),
+                radial-gradient(1000px 500px at 90% 0%, rgba(56,189,248,.45), transparent 55%),
+                linear-gradient(135deg, #1b1140 0%, #2a1b6e 50%, #14123a 100%);
+            overflow: hidden;
+        }
+        .hero .eyebrow {
+            display: inline-block; letter-spacing: 2.5px; text-transform: uppercase;
+            font-size: .78rem; font-weight: 700; opacity: .85;
+            background: rgba(255,255,255,.12); padding: 7px 16px; border-radius: 999px;
+            border: 1px solid rgba(255,255,255,.18); margin-bottom: 22px;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.05;
+            letter-spacing: -1px; margin-bottom: 18px;
+        }
+        .hero h1 .grad {
+            background: linear-gradient(90deg, #ffd86b, #ff8fe9, #7cc8ff);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: clamp(1.05rem, 2.4vw, 1.3rem); max-width: 620px; margin: 0 auto 30px; opacity: .92; }
+        .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 9px;
+            padding: 14px 26px; border-radius: 12px; font-size: 1rem; font-weight: 700;
+            cursor: pointer; border: none; transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: #ffd86b; color: #2a1b6e; box-shadow: 0 10px 30px rgba(255,216,107,.35); }
+        .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.28); }
+
+        /* ---- Overall progress strip ---- */
+        .overview {
+            max-width: 1080px; margin: -64px auto 0; padding: 0 24px; position: relative; z-index: 5;
+        }
+        .overview-card {
+            background: var(--card); border-radius: 20px; padding: 28px 32px;
+            box-shadow: 0 24px 60px rgba(20,18,58,.16); display: flex; gap: 30px;
+            align-items: center; flex-wrap: wrap; justify-content: space-between;
+        }
+        .overview-text h2 { font-size: 1.25rem; margin-bottom: 4px; }
+        .overview-text p { color: var(--muted); font-size: .95rem; }
+        .overview-bar-wrap { flex: 1; min-width: 260px; }
+        .bar-track { height: 14px; border-radius: 999px; background: var(--line); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7c3aed, #d946ef); width: 0; transition: width .6s ease; }
+        .overview-num { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+        .overview-num small { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-top: 6px; letter-spacing: .3px; }
+
+        /* ---- Sections ---- */
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 64px 24px 40px; }
+        .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+        .section-head h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.5px; }
+        .section-head span { color: var(--muted); font-size: .95rem; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; }
+
+        .course {
+            background: var(--card); border-radius: 18px; overflow: hidden;
+            border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(20,18,58,.06);
+            display: flex; flex-direction: column;
+            transition: transform .18s ease, box-shadow .18s ease;
+            position: relative;
+        }
+        .course:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(20,18,58,.16); }
+        .course-top {
+            padding: 24px 24px 20px; color: #fff; position: relative;
+        }
+        .course-icon { font-size: 2.6rem; line-height: 1; display: block; margin-bottom: 12px; }
+        .course-top h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.3px; }
+        .course-level {
+            position: absolute; top: 20px; right: 20px; font-size: .72rem; font-weight: 700;
+            background: rgba(255,255,255,.22); padding: 5px 11px; border-radius: 999px;
+            border: 1px solid rgba(255,255,255,.3);
+        }
+        .course-body { padding: 20px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+        .course-blurb { color: var(--ink-soft); font-size: .95rem; flex: 1; margin-bottom: 18px; }
+        .course-meta { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: 8px; }
+        .mini-track { height: 9px; border-radius: 999px; background: var(--line); overflow: hidden; margin-bottom: 18px; }
+        .mini-fill { height: 100%; border-radius: 999px; width: 0; transition: width .6s ease; }
+        .course-cta {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px; border-radius: 11px; font-weight: 700; font-size: .98rem; color: #fff;
+            transition: filter .15s ease;
+        }
+        .course-cta:hover { filter: brightness(1.08); }
+
+        footer { text-align: center; padding: 40px 24px 56px; color: var(--muted); font-size: .9rem; }
+        .note { max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; }
+        .note-card {
+            background: #fff; border: 1px dashed var(--line); border-radius: 14px; padding: 22px 26px;
+            color: var(--ink-soft); font-size: .92rem;
+        }
+        .note-card strong { color: var(--ink); }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <span class="eyebrow">Programmering valgfag</span>
+        <h1>Lær å kode med <span class="grad">Benjamins kodeskole</span></h1>
+        <p>Sju kurs — fra din første nettside og ditt første Python-program til ekte servere og spillutvikling. Én bruker, én fremgang, alt samlet på ett sted.</p>
+        <div class="hero-actions">
+            <button class="btn btn-primary" id="ctaStart">🚀 Kom i gang</button>
+            <button class="btn btn-ghost" id="ctaLogin">👤 Logg inn / lagre fremgang</button>
+        </div>
+    </header>
+
+    <section class="overview">
+        <div class="overview-card">
+            <div class="overview-text">
+                <h2 id="ovTitle">Din fremgang</h2>
+                <p id="ovSub">Slik viser du fremgangen din i timen: logg inn med navn og passord, og hak av oppgavene etter hvert som du fullfører dem. Da kan læreren se hvor langt du har kommet.</p>
+            </div>
+            <div class="overview-bar-wrap">
+                <div class="bar-track"><div class="bar-fill" id="ovBar"></div></div>
+            </div>
+            <div style="text-align:center;">
+                <div class="overview-num"><span id="ovPct">0%</span><small id="ovCount">0 / 0 leksjoner</small></div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Grunnkurs</h2>
+                <span>Start her — ingen forkunnskaper nødvendig</span>
+            </div>
+            <div class="grid" id="gridGrunnkurs"></div>
+        </div>
+
+        <div class="wrap" style="padding-top: 8px;">
+            <div class="section-head">
+                <h2>Viderekommen</h2>
+                <span>Fullstack og spillutvikling for deg som vil videre</span>
+            </div>
+            <div class="grid" id="gridViderekommen"></div>
+        </div>
+
+        <div class="note">
+            <div class="note-card">
+                <strong>Tips:</strong> Du kan bruke kursene helt uten innlogging — da lagres fremgangen i nettleseren din.
+                Logg inn med navn og passord for å ta vare på fremgangen og finne den igjen på en annen maskin.
+            </div>
+        </div>
+    </main>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script src="shared/config.js"></script>
+    <script src="shared/courses.js"></script>
+    <script src="shared/suite.js"></script>
+    <script>
+        function courseProgress(c) {
+            var done = (window.SUITE ? window.SUITE.completedCount(c.id) : 0);
+            return { done: done, total: c.lessonCount, pct: c.lessonCount ? Math.round(done / c.lessonCount * 100) : 0 };
+        }
+
+        function courseCard(c) {
+            var p = courseProgress(c);
+            var started = p.done > 0;
+            var ctaText = p.done >= p.total && p.total > 0 ? '✓ Fullført — repeter' : (started ? 'Fortsett →' : 'Start kurset →');
+            return '' +
+                '<article class="course">' +
+                    '<div class="course-top" style="background:linear-gradient(135deg,' + c.primary + ',' + c.secondary + ');">' +
+                        '<span class="course-level">' + c.level + '</span>' +
+                        '<span class="course-icon">' + c.icon + '</span>' +
+                        '<h3>' + c.name + '</h3>' +
+                    '</div>' +
+                    '<div class="course-body">' +
+                        '<p class="course-blurb">' + c.blurb + '</p>' +
+                        '<div class="course-meta"><span>' + c.modules.length + ' moduler · ' + c.lessonCount + ' leksjoner</span><span>' + p.done + ' / ' + p.total + '</span></div>' +
+                        '<div class="mini-track"><div class="mini-fill" style="width:' + p.pct + '%;background:linear-gradient(90deg,' + c.primary + ',' + c.accent + ');"></div></div>' +
+                        '<a class="course-cta" href="' + c.folder + '/index.html" style="background:linear-gradient(135deg,' + c.primary + ',' + c.secondary + ');">' + ctaText + '</a>' +
+                    '</div>' +
+                '</article>';
+        }
+
+        function render() {
+            var grunn = [], vider = [];
+            window.SUITE_COURSES.forEach(function (c) {
+                (c.track === 'Viderekommen' ? vider : grunn).push(courseCard(c));
+            });
+            document.getElementById('gridGrunnkurs').innerHTML = grunn.join('');
+            document.getElementById('gridViderekommen').innerHTML = vider.join('');
+
+            var totalDone = 0, totalAll = 0;
+            window.SUITE_COURSES.forEach(function (c) {
+                var p = courseProgress(c); totalDone += p.done; totalAll += p.total;
+            });
+            var pct = totalAll ? Math.round(totalDone / totalAll * 100) : 0;
+            document.getElementById('ovBar').style.width = pct + '%';
+            document.getElementById('ovPct').textContent = pct + '%';
+            document.getElementById('ovCount').textContent = totalDone + ' / ' + totalAll + ' leksjoner';
+
+            var name = window.SUITE && window.SUITE.currentUser();
+            document.getElementById('ovTitle').textContent = name ? ('Hei, ' + name + '! 👋') : 'Din fremgang';
+        }
+
+        // Suite-motoren kaller denne etter innlogging / sky-synk
+        window.suiteRefresh = render;
+
+        document.getElementById('ctaStart').addEventListener('click', function () {
+            document.querySelector('.wrap').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('ctaLogin').addEventListener('click', function () {
+            if (window.SUITE) window.SUITE.openLogin();
+        });
+
+        window.addEventListener('load', render);
+        window.addEventListener('suite:progress', render);
+    </script>
+</body>
+</html>

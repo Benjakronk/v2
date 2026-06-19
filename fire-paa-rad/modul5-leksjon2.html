@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Den enkleste KI-en: tilfeldig</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 2: Den enkleste KI-en: tilfeldig</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage <code>gyldigeKolonner()</code> — en liste over kolonner det går an å spille i</li>
+                    <li>Bruke <code>Math.random()</code> og <code>Math.floor()</code> til å velge et tilfeldig element</li>
+                    <li>Skrive den første <code>kiVelgTrekk()</code> som velger en tilfeldig kolonne</li>
+                    <li>Få KI-en til å spille av seg selv med <code>kiSpiller()</code> og <code>setTimeout</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Nå lager vi en KI som faktisk spiller! Den blir ikke smart ennå — den velger en helt <strong>tilfeldig</strong> kolonne. Men det er et perfekt første steg: når en dum KI virker, kan vi bygge den smartere bit for bit i de neste leksjonene.</p>
+
+            <h3>Hvilke kolonner kan vi spille i?</h3>
+            <p>En KI får ikke lov til å velge en <em>full</em> kolonne. Husk at <code>finnLedigRad(kol)</code> gir <code>-1</code> hvis kolonnen er full. Vi lager derfor en hjelpefunksjon som samler alle kolonnene det er plass i, i en liste:</p>
+            <div class="code-example">function gyldigeKolonner() {
+    const liste = [];
+    for (let kol = 0; kol &lt; KOLONNER; kol++) {
+        if (finnLedigRad(kol) !== -1) liste.push(kol);
+    }
+    return liste;
+}</div>
+            <p>Vi går gjennom alle 7 kolonnene. For hver kolonne spør vi <code>finnLedigRad(kol)</code>: er svaret <em>ikke</em> <code>-1</code>, finnes det en ledig plass, og vi legger kolonnenummeret inn i <code>liste</code> med <code>push</code>. Til slutt returnerer vi listen. På et tomt brett gir den <code>[0, 1, 2, 3, 4, 5, 6]</code>; hvis kolonne 3 er full, gir den <code>[0, 1, 2, 4, 5, 6]</code>.</p>
+
+            <h3>Tilfeldige tall med <code>Math.random()</code></h3>
+            <p><code>Math.random()</code> gir et tilfeldig desimaltall fra og med <code>0</code> til (men ikke med) <code>1</code> — for eksempel <code>0.0048</code>, <code>0.5123</code> eller <code>0.9991</code>.</p>
+            <div class="code-example">Math.random();   // f.eks. 0.7263...
+Math.random();   // f.eks. 0.0481...  (nytt tall hver gang)</div>
+            <p>For å velge et <em>element fra en liste</em> trenger vi et helt tall mellom <code>0</code> og <code>lengden − 1</code> (en gyldig indeks). Da ganger vi med listens lengde og runder <strong>ned</strong> med <code>Math.floor()</code> (kutter desimalene):</p>
+            <div class="code-example">const liste = ["a", "b", "c"];                 // lengde 3
+Math.random() * liste.length;                  // tall fra 0 opp til (ikke med) 3
+Math.floor(Math.random() * liste.length);      // heltall: 0, 1 eller 2
+
+const tilfeldig = liste[Math.floor(Math.random() * liste.length)];
+// tilfeldig er "a", "b" eller "c"</div>
+            <div class="tip notification-box">
+                Hvorfor <code>Math.floor</code> og ikke <code>Math.round</code>? Fordi <code>* length</code> aldri når selve lengden. Å runde <em>ned</em> gir alltid en gyldig indeks fra <code>0</code> til <code>length − 1</code> — aldri en for stor.
+            </div>
+
+            <h3>Den første <code>kiVelgTrekk()</code></h3>
+            <p>Nå kan KI-en velge: hent listen over gyldige kolonner, og plukk en av dem tilfeldig:</p>
+            <div class="code-example">function kiVelgTrekk() {
+    const valg = gyldigeKolonner();
+    return valg[Math.floor(Math.random() * valg.length)];
+}</div>
+            <p><code>kiVelgTrekk()</code> svarer altså på spørsmålet fra forrige leksjon: «hvilken kolonne?». Den gir oss et kolonnenummer tilbake. (I de neste leksjonene gjør vi denne funksjonen mye smartere — men signaturen blir den samme: inn med ingenting, ut med en kolonne.)</p>
+
+            <h3>La KI-en gjøre trekket: <code>kiSpiller()</code></h3>
+            <p>Å <em>velge</em> en kolonne er ikke nok — KI-en må også <em>spille</em> den. Vi lager en liten funksjon som henter valget og slipper brikken med den vanlige <code>gjorTrekk()</code>:</p>
+            <div class="code-example">function kiSpiller() {
+    const kol = kiVelgTrekk();
+    gjorTrekk(kol);
+}</div>
+            <p>Fordi den bruker <code>gjorTrekk()</code>, får KI-ens trekk helt automatisk med seg gravitasjon, vinnersjekk, uavgjort-sjekk og turbytte — akkurat som et menneskeklikk.</p>
+
+            <h3>Når skal KI-en spille? <code>setTimeout</code> i <code>byttTur()</code></h3>
+            <p>KI-en skal spille <strong>rett etter at det blir gul sin tur</strong>, men bare i KI-modus og bare hvis spillet ikke er over. Det passende stedet er i <code>byttTur()</code>, etter at vi har byttet aktiv spiller og oppdatert turvisningen:</p>
+            <div class="code-example">function byttTur() {
+    aktivSpiller = (aktivSpiller === ROD) ? GUL : ROD;
+    oppdaterTurvisning();
+    if (modus === "mot-ki" &amp;&amp; aktivSpiller === GUL &amp;&amp; !spilletErSlutt) {
+        setTimeout(kiSpiller, 400);
+    }
+}</div>
+            <p><code>setTimeout(kiSpiller, 400)</code> betyr: «kjør <code>kiSpiller</code> om 400 millisekunder». Vi kunne kalt <code>kiSpiller()</code> med en gang, men da ville KI-ens brikke dukke opp i samme øyeblikk som din — det føles brått. En liten forsinkelse gjør at det ser ut som om maskinen «tenker» et lite øyeblikk. 400 ms er omtrent et halvt sekund.</p>
+            <div class="checkpoint notification-box">
+                Merk: vi sender <code>kiSpiller</code> uten parentes til <code>setTimeout</code>. Med parentes (<code>kiSpiller()</code>) ville vi kjørt funksjonen <em>nå</em> og sendt resultatet inn. Uten parentes sender vi <em>selve funksjonen</em>, så <code>setTimeout</code> kan kalle den senere.
+            </div>
+
+            <p>Nå virker «Mot datamaskinen»! Velg den modusen, slipp en rød brikke, og se: etter et lite øyeblikk svarer den gule KI-en med et (tilfeldig) trekk. Den er lett å slå — men den spiller.</p>
+
+            <div class="exercise">
+                <h3>Liten øvelse: hva kan komme ut?</h3>
+                <p>Hvilke tall kan <code>Math.floor(Math.random() * 7)</code> gi? Og hvilke tall kan <code>Math.floor(Math.random() * 3)</code> gi?</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p><code>Math.floor(Math.random() * 7)</code> gir et av tallene <strong>0, 1, 2, 3, 4, 5, 6</strong> — altså en gyldig kolonneindeks for et 7-kolonners brett. Den når aldri 7, fordi <code>Math.random()</code> aldri blir helt 1.</p>
+                    <p><code>Math.floor(Math.random() * 3)</code> gir <strong>0, 1 eller 2</strong> — perfekt for en liste med 3 elementer.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Skriv <code>gyldigeKolonner()</code> i <code>spill.js</code>.</li>
+                    <li>Skriv den tilfeldige <code>kiVelgTrekk()</code>.</li>
+                    <li>Skriv <code>kiSpiller()</code>.</li>
+                    <li>Legg KI-greinen med <code>setTimeout(kiSpiller, 400)</code> inn i <code>byttTur()</code>.</li>
+                    <li><strong>Test:</strong> trykk «Mot datamaskinen», slipp en brikke, og se at den gule KI-en svarer. Spill en hel runde — du bør slå den enkelt.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">function gyldigeKolonner() {
+    const liste = [];
+    for (let kol = 0; kol &lt; KOLONNER; kol++) {
+        if (finnLedigRad(kol) !== -1) liste.push(kol);
+    }
+    return liste;
+}
+
+function kiVelgTrekk() {
+    const valg = gyldigeKolonner();
+    return valg[Math.floor(Math.random() * valg.length)];
+}
+
+function kiSpiller() {
+    const kol = kiVelgTrekk();
+    gjorTrekk(kol);
+}</div>
+                    <p>Og KI-greinen i <code>byttTur()</code>:</p>
+                    <div class="code-example">function byttTur() {
+    aktivSpiller = (aktivSpiller === ROD) ? GUL : ROD;
+    oppdaterTurvisning();
+    if (modus === "mot-ki" &amp;&amp; aktivSpiller === GUL &amp;&amp; !spilletErSlutt) {
+        setTimeout(kiSpiller, 400);
+    }
+}</div>
+                    <p>Når det blir gul sin tur i KI-modus, planlegger <code>setTimeout</code> et KI-trekk om 400 ms. <code>kiSpiller</code> velger en tilfeldig gyldig kolonne og slipper brikken med <code>gjorTrekk</code> — som igjen kan bytte tur tilbake til deg. Slik veksler dere.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har skrevet <code>gyldigeKolonner()</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg forstår <code>Math.floor(Math.random() * liste.length)</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har skrevet den tilfeldige <code>kiVelgTrekk()</code> og <code>kiSpiller()</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har lagt KI-greinen med <code>setTimeout</code> i <code>byttTur()</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> «Mot datamaskinen» virker — den gule KI-en svarer på trekkene mine.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har en spillende KI! Den er tilfeldig og lett å slå. I neste leksjon lærer den å vinne når den kan.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul5_les2_tilfeldig';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: fetch POST — legg til via skjema</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 3: fetch POST — legg til via skjema</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lytte på skjema-innsending med <code>submit</code>-event</li>
+                    <li>Sende POST med JSON-kropp via <code>fetch</code></li>
+                    <li>Oppdatere listen etter at ny ting er lagt til</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hent skjema-elementene</h3>
+            <p>Legg til på toppen av <code>app.js</code>:</p>
+            <div class="code-example">const form        = document.getElementById("ny-form");
+const navnInput   = document.getElementById("nytt-navn");
+const kategoriSel = document.getElementById("ny-kategori");</div>
+
+            <h3>Lytt på <code>submit</code></h3>
+            <div class="code-example">form.addEventListener("submit", async (e) =&gt; {
+    e.preventDefault();   // ikke last siden på nytt
+
+    const navn = navnInput.value.trim();
+    const kategori = kategoriSel.value;
+
+    if (!navn) return;
+
+    const r = await fetch(`${API}/ting`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ navn, kategori })
+    });
+
+    if (r.ok) {
+        navnInput.value = "";
+        await lastTing();   // oppdater listen
+    } else {
+        const feil = await r.json();
+        alert("Kunne ikke legge til: " + feil.feil);
+    }
+});</div>
+
+            <h3>Forklaring</h3>
+            <ul>
+                <li><code>e.preventDefault()</code> — uten denne ville nettleseren prøvd å sende skjemaet med en gammel skjema-mekanisme og laste siden på nytt.</li>
+                <li><code>method: "POST"</code> — vi sender POST.</li>
+                <li><code>Content-Type</code> — sier til serveren at kroppen er JSON.</li>
+                <li><code>JSON.stringify({...})</code> — gjør om JS-objektet til en JSON-streng.</li>
+                <li><code>r.ok</code> — true når statuskoden er 2xx.</li>
+                <li><code>await lastTing()</code> — gjenbruker funksjonen fra forrige leksjon. Slik får vi den nye tingen i listen uten å kopiere kode.</li>
+            </ul>
+
+            <h3>Test ende-til-ende</h3>
+            <ol>
+                <li>Sørg for at backend kjører.</li>
+                <li>Last <code>index.html</code>.</li>
+                <li>Skriv «Lader» i navn-feltet, velg kategori «utstyr», trykk «Legg til».</li>
+                <li>Listen oppdateres automatisk og viser den nye tingen.</li>
+                <li>Refresh siden — den er fortsatt der (lagret i databasen).</li>
+            </ol>
+
+            <div class="checkpoint notification-box">
+                Du har akkurat skrevet din første komplette CRUD-funksjon: <strong>C</strong>reate (POST) → DB → fetch (GET) → liste oppdateres. Resten er bare flere varianter av samme mønster.
+            </div>
+
+            <h3>Hva hvis serveren sier nei?</h3>
+            <p>Test å skrive inn ingenting og trykk Legg til — <code>!navn</code>-sjekken stopper det på frontend. Endre koden midlertidig til <em>ikke</em> sjekke det og prøv igjen — du vil se serveren returnerer 400 og en alert popper opp.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg submit-event-handleren i <code>app.js</code>.</li>
+                    <li>Test å legge til 3 nye ting via skjemaet.</li>
+                    <li>Bekreft at hver legges til både i listen og i databasen (refresh siden).</li>
+                    <li>Test at tomt navn gir tilbakemelding.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Hele submit-handleren ovenfor er fasiten. Pass på:</p>
+                    <ul>
+                        <li><code>e.preventDefault()</code> som første linje</li>
+                        <li><code>JSON.stringify(...)</code> rundt body</li>
+                        <li><code>await lastTing()</code> etter vellykket POST</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Skjemaet sender POST i stedet for å laste siden på nytt.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Den nye tingen havner i listen uten manuell refresh.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Skjemaet tømmes etter vellykket innsending.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Den nye tingen er fortsatt der ved refresh.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul5_les3_fetchpost';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

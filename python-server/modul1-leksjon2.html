@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: Hvordan nettleseren snakker med serveren</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 2: Hvordan nettleseren snakker med serveren</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå HTTP-forespørsel og -svar</li>
+                    <li>Vite hva GET, POST, PUT, DELETE betyr</li>
+                    <li>Tolke statuskoder: 200, 404, 500</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Vi tar et tankesteg tilbake fra koden og forstår <em>protokollen</em> — språket nettleseren og serveren bruker for å snakke. Det heter <strong>HTTP</strong>.</p>
+
+            <h3>En forespørsel har tre deler</h3>
+            <table class="demo-table">
+                <thead><tr><th>Del</th><th>Eksempel</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Metode</strong></td><td><code>GET</code></td></tr>
+                    <tr><td><strong>URL</strong> (sti)</td><td><code>/ting</code></td></tr>
+                    <tr><td><strong>Eventuell kropp</strong></td><td>(JSON med data, om det er en POST/PUT)</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Vanlige metoder</h3>
+            <table class="demo-table">
+                <thead><tr><th>Metode</th><th>Brukes for</th></tr></thead>
+                <tbody>
+                    <tr><td><code>GET</code></td><td>Hente data — som å lese</td></tr>
+                    <tr><td><code>POST</code></td><td>Lage noe nytt — som å skrive</td></tr>
+                    <tr><td><code>PUT</code></td><td>Endre noe som finnes</td></tr>
+                    <tr><td><code>DELETE</code></td><td>Fjerne noe</td></tr>
+                </tbody>
+            </table>
+            <p>Når du skriver en URL i nettleseren og trykker Enter, sender den en <strong>GET</strong>. Når du sender et skjema, sendes ofte en <strong>POST</strong>.</p>
+
+            <h3>Et svar har også tre deler</h3>
+            <ul>
+                <li><strong>Statuskode</strong> — et tall som forteller om det gikk bra</li>
+                <li><strong>Headers</strong> — metadata (f.eks. type innhold)</li>
+                <li><strong>Kropp</strong> — selve innholdet (HTML, JSON, ...)</li>
+            </ul>
+
+            <h3>Statuskoder du må kjenne</h3>
+            <table class="demo-table">
+                <thead><tr><th>Kode</th><th>Betyr</th></tr></thead>
+                <tbody>
+                    <tr><td><code>200 OK</code></td><td>Alt gikk bra</td></tr>
+                    <tr><td><code>201 Created</code></td><td>Noe nytt ble laget (etter POST)</td></tr>
+                    <tr><td><code>400 Bad Request</code></td><td>Klienten sendte noe ugyldig</td></tr>
+                    <tr><td><code>404 Not Found</code></td><td>URL-en finnes ikke</td></tr>
+                    <tr><td><code>500 Internal Server Error</code></td><td>Serveren krasjet</td></tr>
+                </tbody>
+            </table>
+            <p>Huskeregel: <strong>2xx</strong> = OK, <strong>4xx</strong> = klientens feil, <strong>5xx</strong> = serverens feil.</p>
+
+            <h3>Se det selv: utviklerverktøyet i nettleseren</h3>
+            <p>Trykk <kbd>F12</kbd> i nettleseren og åpne fanen <strong>Network</strong>. Last inn forsiden av Flask-appen din.</p>
+            <p>Du ser nå <em>akkurat</em> hva som ble sendt og mottatt.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Utforsk HTTP med dine egne øyne</h3>
+                <ol>
+                    <li>Start Flask-appen (<code>flask run</code>) fra forrige leksjon.</li>
+                    <li>Åpne <code>http://127.0.0.1:5000</code> i nettleseren med <kbd>F12</kbd>-konsollen åpen, fane <strong>Network</strong>.</li>
+                    <li>Last siden på nytt (Ctrl+R). Klikk på den øverste raden i Network-listen.</li>
+                    <li>Finn metoden, statuskoden og responstypen. Skriv dem ned.</li>
+                    <li>Gå til en URL som <em>ikke</em> finnes, f.eks. <code>http://127.0.0.1:5000/finnesikke</code>. Hvilken statuskode får du?</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Forventet:</p>
+                    <ul>
+                        <li>Forespørsel mot <code>/</code>: metode <strong>GET</strong>, status <strong>200</strong>, type <strong>document</strong> (HTML).</li>
+                        <li>Forespørsel mot <code>/finnesikke</code>: status <strong>404 Not Found</strong>. Flask sender automatisk denne fordi det ikke finnes en route for stien.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet hva GET, POST, PUT, DELETE betyr.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet hva 200, 404 og 500 betyr.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har åpnet Network-fanen i F12.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har sett en GET med status 200.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har sett en 404.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul1_les2_http';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0 · Leksjon 1: Datamaskinen og programmet</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 1: Datamaskinen og programmet</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare hva et <strong>program</strong> er, og hva det vil si å programmere</li>
+                    <li>Skille mellom <strong>maskinvare</strong> og <strong>programvare</strong></li>
+                    <li>Forstå at en datamaskin følger <strong>instruksjoner</strong> helt bokstavelig</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Dette kurset handler ikke om ett bestemt programmeringsspråk. Målet er at du
+            skal forstå <em>idéene</em> bak all programmering — og lære <strong>ordene</strong> vi bruker
+            for å snakke om kode. Når du er ferdig, har du en egen ordbok du kan slå opp i.</p>
+
+            <h3>Hva er en datamaskin?</h3>
+            <p>En datamaskin er en maskin som kan gjøre ufattelig mange enkle regnestykker
+            på kort tid. Den er ikke smart i seg selv — den gjør nøyaktig det den blir bedt om,
+            i den rekkefølgen den blir bedt om det. Alt det smarte kommer fra menneskene som
+            forteller den hva den skal gjøre.</p>
+
+            <p>Vi deler en datamaskin i to deler:</p>
+            <ul>
+                <li><strong>Maskinvare</strong> — de fysiske delene du kan ta på: skjerm, tastatur, prosessor, minne.</li>
+                <li><strong>Programvare</strong> — det usynlige: programmene som forteller maskinvaren hva den skal gjøre.</li>
+            </ul>
+
+            <div class="analogy">En datamaskin er som et orkester. Maskinvaren er instrumentene,
+            programvaren er notene, og <em>programmereren</em> er komponisten som skriver notene.</div>
+
+            <h3>Hva er et program?</h3>
+            <p>Et <strong>program</strong> er en samling <strong>instruksjoner</strong> — beskjeder som forteller
+            datamaskinen nøyaktig hva den skal gjøre, steg for steg. Å <strong>programmere</strong> betyr
+            rett og slett å skrive disse instruksjonene.</p>
+
+            <p>En app på mobilen, et spill, nettleseren din og kalkulatoren er alle programmer.</p>
+
+            <h3>Datamaskinen tar alt bokstavelig</h3>
+            <p>Det aller viktigste å forstå: datamaskinen gjør <em>akkurat</em> det du sier — ikke det
+            du <em>mente</em>. Den gjetter aldri. Sier du «smør brødskiva» uten å forklare hvert lille
+            steg, vil den stå helt stille. Derfor må instruksjoner være presise og i riktig rekkefølge.</p>
+
+            <div class="code-example">Slik kan en instruksjon til en "robot" se ut i vanlig språk:
+
+1. Gå til kjøleskapet
+2. Åpne døra
+3. Ta ut melka
+4. Lukk døra
+
+Bytter du om på steg 3 og 4, prøver roboten å ta ut melka gjennom en lukket dør.</div>
+
+            <div class="ordbok">
+                <h3>📖 Nye ord i denne leksjonen</h3>
+                <dl>
+                    <dt>Program <span class="en">(program)</span></dt>
+                    <dd>En samling instruksjoner som forteller datamaskinen hva den skal gjøre.</dd>
+
+                    <dt>Å programmere <span class="en">(to program / to code)</span></dt>
+                    <dd>Å skrive instruksjonene som utgjør et program.</dd>
+
+                    <dt>Instruksjon <span class="en">(instruction / statement)</span></dt>
+                    <dd>Én enkelt beskjed til datamaskinen om å gjøre én ting.</dd>
+
+                    <dt>Maskinvare <span class="en">(hardware)</span></dt>
+                    <dd>De fysiske delene av datamaskinen, som prosessor, minne, skjerm og tastatur.</dd>
+
+                    <dt>Programvare <span class="en">(software)</span></dt>
+                    <dd>Programmene som kjører på maskinvaren — det usynlige som styrer maskinen.</dd>
+                </dl>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva et <em>program</em> er med egne ord</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan gi et eksempel på maskinvare og et på programvare</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg forstår hvorfor instruksjoner må være presise og i riktig rekkefølge</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Bra jobbet! Leksjonen er fullført, og du har fått dine fem første ord i ordboken.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul0_les1_datamaskin';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

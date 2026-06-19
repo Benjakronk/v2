@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Canvas og koordinatsystem</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 3: Canvas og koordinatsystem</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hva <code>&lt;canvas&gt;</code> er</li>
+                    <li>Hente «pennen» med <code>getContext('2d')</code></li>
+                    <li>Tegne det første rektangelet — og forstå koordinatsystemet</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er <code>&lt;canvas&gt;</code>?</h3>
+            <p>Et canvas er et HTML-element som er som et tomt lerret du kan tegne på med JavaScript. Selve elementet er bare en boks med pikslar — alt det som vises der må tegnes med kode.</p>
+
+            <h3>Legg canvas i HTML-en</h3>
+            <p>Åpne <code>index.html</code>. Bytt ut <code>&lt;h1&gt;</code> med dette:</p>
+            <div class="code-example">&lt;canvas id="spill" width="600" height="400"&gt;&lt;/canvas&gt;</div>
+            <p>Vi har nå et lerret som er 600 piksler bredt og 400 høyt. <code>id="spill"</code> bruker vi til å hente det fra JavaScript.</p>
+
+            <h3>Litt CSS så vi ser kanten</h3>
+            <p>I <code>style.css</code>:</p>
+            <div class="code-example">body {
+    background: #0a0420;
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+canvas {
+    background: #000;
+    border: 2px solid #d946ef;
+}</div>
+            <p>Last siden — du skal se en svart firkant med lilla kant på en mørk bakgrunn. Det er lerretet vårt. (Husker du <code>display: flex</code> fra <code>runni-html</code>?)</p>
+
+            <h3>Hent «pennen» i game.js</h3>
+            <div class="code-example">// game.js
+const lerret = document.getElementById("spill");
+const ctx = lerret.getContext("2d");
+
+console.log("Lerretet er", lerret.width, "x", lerret.height);</div>
+            <ul>
+                <li><code>document.getElementById("spill")</code> — finner canvas-elementet.</li>
+                <li><code>.getContext("2d")</code> — gir oss «pennen». Variabelen <code>ctx</code> er det vi tegner med.</li>
+            </ul>
+
+            <h3>Koordinatsystemet</h3>
+            <p>Canvas regner koordinater <em>annerledes</em> enn matematikk-timen:</p>
+            <div class="code-example">(0, 0) ────────────▶ x øker mot høyre
+   │
+   │
+   ▼
+   y øker NEDOVER
+
+Lerret 600 × 400 betyr:
+  - x: 0 til 599
+  - y: 0 til 399
+  - (0, 0)        = øverste venstre hjørne
+  - (599, 399)    = nederste høyre hjørne</div>
+            <p>Dette er det viktigste å venne seg til. Y-aksen peker <em>nedover</em>.</p>
+
+            <h3>Tegn det første rektangelet</h3>
+            <div class="code-example">// game.js
+const lerret = document.getElementById("spill");
+const ctx = lerret.getContext("2d");
+
+ctx.fillStyle = "#34d399";       // mintgrønn
+ctx.fillRect(50, 50, 100, 60);   // x, y, bredde, høyde</div>
+            <p>Last siden. Du skal se et grønt rektangel oppe til venstre.</p>
+
+            <h3>Forklart</h3>
+            <ul>
+                <li><code>ctx.fillStyle</code> — fargen «pennen» fyller med (kan være navn eller hex).</li>
+                <li><code>ctx.fillRect(x, y, bredde, høyde)</code> — tegner et fylt rektangel.</li>
+                <li>Rekkefølgen er alltid: posisjon først (x, y), så størrelse (bredde, høyde).</li>
+            </ul>
+
+            <div class="tip notification-box">
+                Hver gang du endrer <code>fillStyle</code>, gjelder den fargen til neste gang du endrer den. Det fungerer som en penn du dypper i en ny farge.
+            </div>
+
+            <h3>Tegn flere</h3>
+            <div class="code-example">ctx.fillStyle = "#d946ef";        // neon-magenta
+ctx.fillRect(200, 100, 80, 80);
+
+ctx.fillStyle = "white";
+ctx.fillRect(400, 300, 30, 30);   // nede til høyre</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag canvas-elementet og style det.</li>
+                    <li>Hent <code>ctx</code> i <code>game.js</code>.</li>
+                    <li>Tegn et rektangel midt på lerretet (skal være ca. (300, 200) — finn ut hvor mye du må trekke fra for å sentrere).</li>
+                    <li>Tegn ett rektangel i hvert hjørne av lerretet — fire forskjellige farger.</li>
+                    <li>Skriv en kommentar over hver linje som forklarer hva den gjør.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">// game.js
+const lerret = document.getElementById("spill");
+const ctx = lerret.getContext("2d");
+
+// midt på lerretet — bredde 100, høyde 60 → trekk fra halve
+ctx.fillStyle = "#34d399";
+ctx.fillRect(300 - 50, 200 - 30, 100, 60);
+
+// fire hjørner — størrelse 40x40
+ctx.fillStyle = "red";
+ctx.fillRect(0, 0, 40, 40);                       // oppe venstre
+
+ctx.fillStyle = "yellow";
+ctx.fillRect(600 - 40, 0, 40, 40);                // oppe høyre
+
+ctx.fillStyle = "#60a5fa";
+ctx.fillRect(0, 400 - 40, 40, 40);                // nede venstre
+
+ctx.fillStyle = "#d946ef";
+ctx.fillRect(600 - 40, 400 - 40, 40, 40);         // nede høyre</div>
+                </div>
+            </div>
+
+            <div class="checkpoint notification-box">
+                Når du kan tegne rektangler hvor du vil, er du klar for å få dem til å bevege seg. Det gjør vi i neste leksjon.
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har et canvas-element i HTML-en min.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har hentet <code>ctx</code> med <code>getContext('2d')</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet at (0, 0) er øverste venstre hjørne.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har tegnet rektangler i fire forskjellige farger.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg klarte å sentrere et rektangel midt på lerretet.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du kan tegne på lerretet ditt!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul0_les3_lerret';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

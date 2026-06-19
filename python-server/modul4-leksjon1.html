@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: Planlegg API-en</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 1: Planlegg API-en</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hva en REST-API er</li>
+                    <li>Tegne hvilke endepunkt vi trenger for Skapet</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>API = grensesnittet</h3>
+            <p>Når frontend snakker med backend, er <strong>API-en</strong> reglene: hvilke URL-er finnes, hvilke metoder, hva sendes inn, hva kommer ut.</p>
+
+            <h3>REST = en vanlig måte å organisere det på</h3>
+            <p>REST sier omtrent: <em>kombiner HTTP-metode + URL slik at det leser som engelsk</em>.</p>
+            <ul>
+                <li><code>GET /ting</code> = «hent alle ting»</li>
+                <li><code>GET /ting/3</code> = «hent ting nummer 3»</li>
+                <li><code>POST /ting</code> = «lag en ny ting»</li>
+                <li><code>PUT /ting/3</code> = «oppdater ting 3»</li>
+                <li><code>DELETE /ting/3</code> = «slett ting 3»</li>
+            </ul>
+            <p>URL-en er navnet på <em>ressursen</em> (alltid samme — <code>/ting</code>). Metoden bestemmer hva du gjør med den.</p>
+
+            <h3>Vårt API</h3>
+            <table class="demo-table">
+                <thead><tr><th>Metode</th><th>URL</th><th>Hva den gjør</th><th>Inn</th><th>Ut</th></tr></thead>
+                <tbody>
+                    <tr><td>GET</td><td>/ting</td><td>Hent alle ting</td><td>—</td><td>JSON-liste</td></tr>
+                    <tr><td>GET</td><td>/ting/&lt;id&gt;</td><td>Hent én ting</td><td>—</td><td>JSON-objekt</td></tr>
+                    <tr><td>POST</td><td>/ting</td><td>Legg til ny</td><td>JSON-objekt</td><td>JSON med ny id</td></tr>
+                    <tr><td>PUT</td><td>/ting/&lt;id&gt;</td><td>Endre ting</td><td>JSON-objekt</td><td>JSON</td></tr>
+                    <tr><td>DELETE</td><td>/ting/&lt;id&gt;</td><td>Slett ting</td><td>—</td><td>—</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Hva inneholder et «ting»-objekt?</h3>
+            <div class="code-example">{
+    "id": 3,
+    "navn": "Naturfag-bok",
+    "kategori": "bok",
+    "lagt_til": "2026-05-05"
+}</div>
+
+            <h3>Statuskoder vi vil bruke</h3>
+            <table class="demo-table">
+                <thead><tr><th>Kode</th><th>Når</th></tr></thead>
+                <tbody>
+                    <tr><td>200</td><td>OK — alt gikk bra</td></tr>
+                    <tr><td>201</td><td>Ny ting opprettet (etter POST)</td></tr>
+                    <tr><td>400</td><td>Ugyldig data fra klient</td></tr>
+                    <tr><td>404</td><td>Ting med oppgitt id finnes ikke</td></tr>
+                </tbody>
+            </table>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Tegn API-en</h3>
+                <ol>
+                    <li>På et ark: tegn fem rader, en for hvert endepunkt.</li>
+                    <li>For hver: skriv metoden, URL-en, og kort hva den gjør på norsk.</li>
+                    <li>Gi et eksempel på hvordan frontend kan bruke hver enkelt («Når brukeren trykker Slett, kalles DELETE /ting/3»).</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Eksempel på hva en elev kan ha skrevet:</p>
+                    <ul>
+                        <li><code>GET /ting</code> — last hele skap-listen når siden åpnes</li>
+                        <li><code>POST /ting</code> — sendes når brukeren fyller ut skjemaet og trykker «Legg til»</li>
+                        <li><code>DELETE /ting/3</code> — sendes når brukeren trykker rødt × ved siden av ting 3</li>
+                        <li><code>PUT /ting/3</code> — hvis brukeren får endre kategorien etter at ting er lagt til</li>
+                        <li><code>GET /ting/3</code> — hvis vi lager en detaljside for én ting (kan vi droppe i første versjon)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet hva REST betyr.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har skrevet ned alle 5 endepunktene.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet hva 200, 201, 400 og 404 betyr.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul4_les1_plan';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

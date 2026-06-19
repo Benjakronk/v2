@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Skjemaer 07 – .checked mangler!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #12001a;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #1e0030;
+      border: 2px solid #ce93d8;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #ce93d8; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #0d0015;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #e040fb;
+    }
+    .seksjon {
+      background: #1e0030;
+      border: 1px solid #2e1040;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #ce93d8; margin-top: 0; }
+    .valg { margin: 10px 0; font-size: 1rem; display: flex; align-items: center; gap: 10px; }
+    input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+    button {
+      background-color: #7b1fa2;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .svar {
+      margin-top: 14px;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #ce93d8;
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Skjemaer 07 – .checked mangler!</h2>
+    <p>
+      For å sjekke om en avkrysningsboks er huket av, bruker du <code>.checked</code>
+      – ikke <code>.value</code>. <code>.checked</code> er enten <code>true</code> eller <code>false</code>.
+    </p>
+    <p>
+      Huk av noen bokser og klikk i begge eksempler.
+      Det første viser riktig hvilke som er huket av.
+      Det andre viser alltid alt som valgt – selv om du ikke hakket av noe!
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn <code>hentValg2()</code>.
+      Endre <code>getElementById("evne2a")</code> til <code>getElementById("evne2a").checked</code>
+      på begge linjene – akkurat som eksempelet.
+    </p>
+    <p>💡 Avkrysningsboks: <code>.checked</code> er <code>true</code> hvis huket av, <code>false</code> hvis ikke.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅</h3>
+    <div class="valg"><input type="checkbox" id="evne1a"> Ildkule</div>
+    <div class="valg"><input type="checkbox" id="evne1b"> Teleport</div>
+    <button onclick="hentValg1()">Se valgte evner</button>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <div class="valg"><input type="checkbox" id="evne2a"> Usynlighet</div>
+    <div class="valg"><input type="checkbox" id="evne2b"> Tidsfrys</div>
+    <button onclick="hentValg2()">Se valgte evner</button>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    // Riktig – bruker .checked
+    function hentValg1() {
+      let tekst = "";
+      if (document.getElementById("evne1a").checked) tekst += "✅ Ildkule\n";
+      if (document.getElementById("evne1b").checked) tekst += "✅ Teleport\n";
+      document.getElementById("svar1").innerText = tekst || "Ingen valgt.";
+    }
+
+    // FEIL: Mangler .checked – elementet selv er alltid truthy!
+    function hentValg2() {
+      let tekst = "";
+      if (document.getElementById("evne2a")) tekst += "✅ Usynlighet\n";
+      if (document.getElementById("evne2b")) tekst += "✅ Tidsfrys\n";
+      document.getElementById("svar2").innerText = tekst || "Ingen valgt.";
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Skjemaer 07 – .checked mangler!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #12001a;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #1e0030;
+      border: 2px solid #ce93d8;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #ce93d8; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #0d0015;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #e040fb;
+    }
+    .seksjon {
+      background: #1e0030;
+      border: 1px solid #2e1040;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #ce93d8; margin-top: 0; }
+    .valg { margin: 10px 0; font-size: 1rem; display: flex; align-items: center; gap: 10px; }
+    input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+    button {
+      background-color: #7b1fa2;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .svar {
+      margin-top: 14px;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #ce93d8;
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Skjemaer 07 – .checked mangler!</h2>
+    <p>
+      For å sjekke om en avkrysningsboks er huket av, bruker du <code>.checked</code>
+      – ikke <code>.value</code>. <code>.checked</code> er enten <code>true</code> eller <code>false</code>.
+    </p>
+    <p>
+      Huk av noen bokser og klikk i begge eksempler.
+      Det første viser riktig hvilke som er huket av.
+      Det andre viser alltid alt som valgt – selv om du ikke hakket av noe!
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn <code>hentValg2()</code>.
+      Endre <code>getElementById("evne2a")</code> til <code>getElementById("evne2a").checked</code>
+      på begge linjene – akkurat som eksempelet.
+    </p>
+    <p>💡 Avkrysningsboks: <code>.checked</code> er <code>true</code> hvis huket av, <code>false</code> hvis ikke.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅</h3>
+    <div class="valg"><input type="checkbox" id="evne1a"> Ildkule</div>
+    <div class="valg"><input type="checkbox" id="evne1b"> Teleport</div>
+    <button onclick="hentValg1()">Se valgte evner</button>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <div class="valg"><input type="checkbox" id="evne2a"> Usynlighet</div>
+    <div class="valg"><input type="checkbox" id="evne2b"> Tidsfrys</div>
+    <button onclick="hentValg2()">Se valgte evner</button>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    // Riktig – bruker .checked
+    function hentValg1() {
+      let tekst = "";
+      if (document.getElementById("evne1a").checked) tekst += "✅ Ildkule\n";
+      if (document.getElementById("evne1b").checked) tekst += "✅ Teleport\n";
+      document.getElementById("svar1").innerText = tekst || "Ingen valgt.";
+    }
+
+    // FEIL: Mangler .checked – elementet selv er alltid truthy!
+    function hentValg2() {
+      let tekst = "";
+      if (document.getElementById("evne2a")) tekst += "✅ Usynlighet\n";
+      if (document.getElementById("evne2b")) tekst += "✅ Tidsfrys\n";
+      document.getElementById("svar2").innerText = tekst || "Ingen valgt.";
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg fant og fikset feilen i «Skjemaer 07 – .checked mangler!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='skjema_07';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

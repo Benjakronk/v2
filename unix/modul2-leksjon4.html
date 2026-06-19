@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Lese og skrive innhold</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 4: Lese og skrive innhold</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lese innholdet av en fil med <code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code></li>
+                    <li>Følge en levende loggfil med <code>tail -f</code></li>
+                    <li>Skrive til fil med <code>echo</code> og <code>></code></li>
+                    <li>Legge til (uten å overskrive) med <code>>></code></li>
+                    <li>Skrive til skjerm OG fil med <code>tee</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3><code>cat</code> — skriv ut hele fila</h3>
+            <div class="code-example">cat notater.txt
+cat fil1.txt fil2.txt           # skriver ut begge etter hverandre</div>
+            <p><code>cat</code> (<em>concatenate</em>) er enklest. Brukes mest til korte filer.</p>
+
+            <h3><code>less</code> — bla gjennom store filer</h3>
+            <div class="code-example">less /etc/passwd</div>
+            <p>Inni <code>less</code> er kontrollene like som i <code>man</code>: piltaster, <kbd>Space</kbd> for neste side, <kbd>/</kbd> for å søke, <kbd>q</kbd> for å avslutte. Bruk <code>less</code> når fila er for lang for skjermen.</p>
+
+            <h3><code>head</code> og <code>tail</code> — toppen eller bunnen</h3>
+            <div class="code-example">head loggfil.log         # de første 10 linjene
+head -n 5 loggfil.log    # de første 5
+tail loggfil.log         # de siste 10 linjene
+tail -n 20 loggfil.log   # de siste 20</div>
+
+            <h3><code>tail -f</code> — følg fila mens den vokser</h3>
+            <p>Veldig nyttig for loggfiler. <code>-f</code> betyr <em>follow</em> — kommandoen avslutter ikke, men skriver ut nye linjer etter hvert som de dukker opp i fila. Avslutt med <kbd>Ctrl + C</kbd>.</p>
+            <div class="code-example">tail -f /var/log/system.log</div>
+
+            <h3>Skrive til fil: <code>></code> (overskriv)</h3>
+            <div class="code-example">echo "Hei, fil!" > hilsen.txt
+cat hilsen.txt</div>
+            <p><code>></code> tar utdataen fra venstre side og skriver det til fila på høyre side. <strong>Hvis fila finnes fra før, blir den overskrevet — innholdet er borte.</strong></p>
+
+            <div class="warning-box notification-box">
+                <code>echo "ny" > viktig.txt</code> sletter alt som var i <code>viktig.txt</code>. Det er en av de vanligste feilene.
+            </div>
+
+            <h3>Legge til: <code>>></code></h3>
+            <div class="code-example">echo "linje 1" > logg.txt
+echo "linje 2" >> logg.txt
+echo "linje 3" >> logg.txt
+cat logg.txt</div>
+            <p>Med <code>>></code> blir det lagt til på slutten i stedet for å overskrive.</p>
+
+            <h3><code>tee</code> — skjerm <em>og</em> fil samtidig</h3>
+            <p>Noen ganger vil du både se utdata på skjermen <em>og</em> lagre den. Det er det <code>tee</code> gjør (navngitt etter T-skjøten i et rør).</p>
+            <div class="code-example">echo "Hei" | tee hilsen.txt
+ls -l | tee -a logg.txt    # -a = legg til, ikke overskriv</div>
+
+            <h3>Oppsummert: omdirigering</h3>
+            <table class="demo-table">
+                <thead><tr><th>Operator</th><th>Effekt</th></tr></thead>
+                <tbody>
+                    <tr><td><code>&gt; fil</code></td><td>Skriv stdout til fil (overskriv)</td></tr>
+                    <tr><td><code>&gt;&gt; fil</code></td><td>Skriv stdout til fil (legg til)</td></tr>
+                    <tr><td><code>&lt; fil</code></td><td>Bruk fil som stdin</td></tr>
+                    <tr><td><code>2&gt; fil</code></td><td>Skriv feilmeldinger (stderr) til fil</td></tr>
+                    <tr><td><code>&amp;&gt; fil</code></td><td>Skriv både stdout og stderr til fil</td></tr>
+                </tbody>
+            </table>
+
+            <div class="tip notification-box">
+                Vi går mer inn på stdin/stdout/stderr i Modul 3. Foreløpig holder det å vite at <code>&gt;</code> og <code>&gt;&gt;</code> er enkle måter å lagre tekst på.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Lag en handleliste</h3>
+                <ol>
+                    <li>Lag fila <code>handleliste.txt</code> med innholdet «brød» som første linje (bruk <code>echo</code> + <code>&gt;</code>).</li>
+                    <li>Legg til «melk», «egg» og «smør» som nye linjer (bruk <code>&gt;&gt;</code>).</li>
+                    <li>Vis hele lista med <code>cat</code>.</li>
+                    <li>Vis bare de to første linjene med <code>head</code>.</li>
+                    <li>Vis bare den siste linja med <code>tail -n 1</code>.</li>
+                    <li>Bruk <code>tee</code> til å lage en kopi: <code>cat handleliste.txt | tee handleliste-bk.txt</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> echo "brød" &gt; handleliste.txt
+<span class="unix-prompt">elev@laptop:~$</span> echo "melk" &gt;&gt; handleliste.txt
+<span class="unix-prompt">elev@laptop:~$</span> echo "egg" &gt;&gt; handleliste.txt
+<span class="unix-prompt">elev@laptop:~$</span> echo "smør" &gt;&gt; handleliste.txt
+<span class="unix-prompt">elev@laptop:~$</span> cat handleliste.txt
+<span class="unix-output">brød
+melk
+egg
+smør</span>
+<span class="unix-prompt">elev@laptop:~$</span> head -n 2 handleliste.txt
+<span class="unix-output">brød
+melk</span>
+<span class="unix-prompt">elev@laptop:~$</span> tail -n 1 handleliste.txt
+<span class="unix-output">smør</span>
+<span class="unix-prompt">elev@laptop:~$</span> cat handleliste.txt | tee handleliste-bk.txt
+<span class="unix-output">brød
+melk
+egg
+smør</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Lag en stor tekstfil og prøv <code>less</code> på den. Søk etter et ord med <kbd>/</kbd>.</li>
+                    <li>Åpne en ny terminal og kjør <code>tail -f handleliste.txt</code> i den. I det andre vinduet, kjør <code>echo "smør" >> handleliste.txt</code>. Hva skjer i det første vinduet?</li>
+                    <li>Søk opp <code>nano</code> — en enkel terminal-editor for å redigere filer i stedet for å bare skrive til dem.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har vist en fil med <code>cat</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har bladd i en fil med <code>less</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har skrevet til fil med <code>&gt;</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har lagt til med <code>&gt;&gt;</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet at <code>&gt;</code> overskriver eksisterende filer.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført Modul 2!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul2_les4_innhold';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

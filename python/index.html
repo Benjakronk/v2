@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python — Benjamins kodeskole</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Hero -->
+    <div class="hero fade-in">
+        <h1>🐍 Python</h1>
+        <p>Lær å programmere med Python — fra ditt aller første program til å lage noe du er stolt av.</p>
+    </div>
+
+    <!-- Progress overview -->
+    <div class="progress-overview">
+        <h2>📊 Din fremgang</h2>
+        <div class="progress-stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalCredits">0</div>
+                <div class="stat-label">Poeng totalt</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completedLessons">0</div>
+                <div class="stat-label">Fullførte leksjoner</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="unlockedModules">1</div>
+                <div class="stat-label">Åpne moduler</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalProgress">0%</div>
+                <div class="stat-label">Total fremgang</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module grid — rendered by JS below -->
+        <a class="finn-feilen-callout" href="../python-feilen/index.html" style="display:block;text-decoration:none;background:linear-gradient(135deg,#0d1b2a,#1b3a5a);color:#fff;border:2px solid #ffd43b;border-radius:14px;padding:18px 24px;margin:0 0 26px;box-shadow:0 6px 20px rgba(0,0,0,.18);">
+            <strong style="color:#ffd43b;font-size:1.12em;">🐍 Øv Python ved å finne og fikse feil</strong><br>
+            <span style="opacity:.92;">Kopier buggy kode til VSCode, kjør den i terminalen, og rett feilen — 10 oppgaver per tema. Prøv <u>Finn og fiks feilen — Python</u> →</span>
+        </a>
+    <div class="modules-grid" id="modulesGrid"></div>
+
+    <!-- How credits work -->
+    <div style="background:rgba(255,255,255,0.12); color:white; padding: 30px; border-radius: 15px; margin: 30px 0; text-align:center;">
+        <h2 style="background:none; -webkit-text-fill-color:white; font-size:1.4em;">💡 Slik fungerer poeng</h2>
+        <p style="opacity:0.9; margin:0;">
+            Hver leksjon du fullfører gir <strong>1 poeng</strong>.
+            Du trenger ikke fullføre <em>alle</em> leksjonene i en modul for å låse opp neste —
+            bare nok poeng. Hopp gjerne over det du allerede kan og kom tilbake senere!
+        </p>
+    </div>
+
+</div>
+
+<footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+<script src="lesson.js"></script>
+<script>
+// ============================================================
+// Module + lesson data
+// ============================================================
+const MODULES = [
+    {
+        id: 0,
+        name: "Kom i gang",
+        icon: "🚀",
+        description: "Installer Python og VSCode, og lær terminalen å kjenne",
+        unlockRequirement: null, // always unlocked
+        lessons: [
+            { id: "modul0_oppsett",         name: "Python og VSCode på Windows",    file: "modul0-oppsett.html",         difficulty: "beginner" },
+            { id: "modul0_terminal",         name: "Terminalen på Windows",          file: "modul0-terminal.html",        difficulty: "beginner" },
+            { id: "modul0_foerste_program",  name: "Ditt første Python-program",     file: "modul0-foerste-program.html", difficulty: "beginner" },
+        ]
+    },
+    {
+        id: 1,
+        name: "Python grunnleggende",
+        icon: "🐍",
+        description: "Variabler, datatyper og de første byggesteinene",
+        unlockRequirement: { module: 0, credits: 2 }, // need 2 of 3 lessons
+        lessons: [
+            { id: "modul1_variabler",    name: "Variabler og datatyper",      file: "modul1-variabler.html",    difficulty: "beginner" },
+            { id: "modul1_print_input",  name: "Print og input",              file: "modul1-print-input.html",  difficulty: "beginner" },
+            { id: "modul1_strenger",     name: "Tekststrenger",               file: "modul1-strenger.html",     difficulty: "intermediate" },
+            { id: "modul1_tall",         name: "Tall og regning",             file: "modul1-tall.html",         difficulty: "beginner" },
+            { id: "modul1_kommentarer",  name: "Kommentarer og kodestil",     file: "modul1-kommentarer.html",  difficulty: "beginner" },
+        ]
+    },
+    {
+        id: 2,
+        name: "Kontrollflyt",
+        icon: "🔀",
+        description: "Ta beslutninger og gjenta handlinger i koden din",
+        unlockRequirement: { module: 1, credits: 3 }, // need 3 of 5 lessons
+        lessons: [
+            { id: "modul2_if",        name: "If, elif og else",           file: "modul2-if.html",        difficulty: "intermediate" },
+            { id: "modul2_while",     name: "While-løkker",               file: "modul2-while.html",     difficulty: "intermediate" },
+            { id: "modul2_for",       name: "For-løkker",                 file: "modul2-for.html",       difficulty: "intermediate" },
+            { id: "modul2_kombinert", name: "Løkker og betingelser",      file: "modul2-kombinert.html", difficulty: "advanced" },
+        ]
+    },
+    {
+        id: 3,
+        name: "Funksjoner",
+        icon: "⚙️",
+        description: "Lag gjenbrukbare kodeblokker og hold koden ryddig",
+        unlockRequirement: { module: 2, credits: 3 }, // need 3 of 4 lessons
+        lessons: [
+            { id: "modul3_funksjoner",  name: "Hva er en funksjon?",       file: "modul3-funksjoner.html",  difficulty: "intermediate" },
+            { id: "modul3_parametere",  name: "Parametere og argumenter",  file: "modul3-parametere.html",  difficulty: "intermediate" },
+            { id: "modul3_return",      name: "Returverdier",              file: "modul3-return.html",      difficulty: "intermediate" },
+            { id: "modul3_innebygde",   name: "Innebygde funksjoner",      file: "modul3-innebygde.html",   difficulty: "advanced" },
+        ]
+    },
+    {
+        id: 4,
+        name: "Lister og ordbøker",
+        icon: "📦",
+        description: "Lagre og organisere mange verdier på en gang",
+        unlockRequirement: { module: 3, credits: 3 }, // need 3 of 4 lessons
+        lessons: [
+            { id: "modul4_lister",        name: "Lister",                      file: "modul4-lister.html",        difficulty: "intermediate" },
+            { id: "modul4_liste_metoder", name: "Listemetoder",                file: "modul4-liste-metoder.html", difficulty: "intermediate" },
+            { id: "modul4_ordboker",      name: "Ordbøker",                   file: "modul4-ordboker.html",      difficulty: "intermediate" },
+            { id: "modul4_loekker_data",  name: "Løkker med datastrukturer",  file: "modul4-loekker-data.html",  difficulty: "advanced" },
+        ]
+    },
+    {
+        id: 5,
+        name: "Filer og moduler",
+        icon: "📂",
+        description: "Les og skriv filer, bruk Pythons innebygde biblioteker",
+        unlockRequirement: { module: 4, credits: 3 }, // need 3 of 4 lessons
+        lessons: [
+            { id: "modul5_les_filer",     name: "Lese filer",         file: "modul5-les-filer.html",     difficulty: "advanced" },
+            { id: "modul5_skriv_filer",   name: "Skrive til filer",   file: "modul5-skriv-filer.html",   difficulty: "advanced" },
+            { id: "modul5_feilhandtering",name: "Feilhåndtering",     file: "modul5-feilhandtering.html", difficulty: "advanced" },
+            { id: "modul5_moduler",       name: "Nyttige moduler",    file: "modul5-moduler.html",       difficulty: "advanced" },
+        ]
+    },
+];
+
+// ============================================================
+// Credit logic
+// ============================================================
+
+function getCredits(moduleId) {
+    const mod = MODULES[moduleId];
+    return mod.lessons.filter(l => localStorage.getItem(l.id) === 'true').length;
+}
+
+function isUnlocked(moduleId) {
+    const mod = MODULES[moduleId];
+    if (!mod.unlockRequirement) return true;
+    const { module: prereqId, credits: required } = mod.unlockRequirement;
+    return getCredits(prereqId) >= required;
+}
+
+// ============================================================
+// Rendering
+// ============================================================
+
+function difficultyLabel(d) {
+    const map = { beginner: 'Nybegynner', intermediate: 'Middels', advanced: 'Avansert' };
+    return `<span class="lesson-difficulty difficulty-${d}">${map[d] || d}</span>`;
+}
+
+function renderCreditBar(earned, total, required) {
+    const pct     = total === 0 ? 0 : Math.min(100, Math.round((earned / required) * 100));
+    const full    = earned >= required;
+    const fillCls = full ? 'credit-bar-fill full' : 'credit-bar-fill';
+    const msg     = full
+        ? `<span class="credit-unlock-msg unlocked">✅ Modul låst opp!</span>`
+        : `<span class="credit-unlock-msg locked">${earned} / ${required} poeng fra forrige modul</span>`;
+    return `
+        <div class="credit-section">
+            <div class="credit-label">
+                <span>${msg}</span>
+                <strong>${earned} / ${required}</strong>
+            </div>
+            <div class="credit-bar-track">
+                <div class="${fillCls}" style="width:${pct}%"></div>
+            </div>
+        </div>`;
+}
+
+function renderModule(mod) {
+    const unlocked = isUnlocked(mod.id);
+    const credits  = mod.unlockRequirement ? getCredits(mod.unlockRequirement.module) : 0;
+    const required = mod.unlockRequirement ? mod.unlockRequirement.credits : 0;
+    const prereqTotal = mod.unlockRequirement
+        ? MODULES[mod.unlockRequirement.module].lessons.length : 0;
+
+    const lockedCls = unlocked ? '' : 'locked';
+
+    const creditBar = mod.unlockRequirement
+        ? renderCreditBar(credits, prereqTotal, required)
+        : '';
+
+    const lessonsHtml = mod.lessons.map((l, i) => {
+        const done      = localStorage.getItem(l.id) === 'true';
+        const statusCls = done ? 'completed' : '';
+        const statusTxt = done ? '✓' : (i + 1);
+        const itemCls   = done ? 'lesson-item completed-lesson' : 'lesson-item';
+        return `
+            <li class="${itemCls}">
+                <a href="${l.file}">
+                    <span>${l.name} ${difficultyLabel(l.difficulty)}</span>
+                    <span class="lesson-status ${statusCls}">${statusTxt}</span>
+                </a>
+            </li>`;
+    }).join('');
+
+    return `
+        <div class="module-card ${lockedCls}" id="module-${mod.id}">
+            <div class="module-header">
+                <span class="module-icon">${mod.icon}</span>
+                <div class="module-title">Modul ${mod.id}: ${mod.name}</div>
+                <div class="module-description">${mod.description}</div>
+            </div>
+            <div class="module-content">
+                ${creditBar}
+                <ul class="lessons-list">${lessonsHtml}</ul>
+            </div>
+        </div>`;
+}
+
+function updateStats() {
+    let totalCompleted = 0;
+    let totalLessons   = 0;
+    MODULES.forEach(mod => {
+        totalLessons += mod.lessons.length;
+        totalCompleted += mod.lessons.filter(l => localStorage.getItem(l.id) === 'true').length;
+    });
+    const unlocked = MODULES.filter((_, i) => isUnlocked(i)).length;
+
+    document.getElementById('totalCredits').textContent     = totalCompleted;
+    document.getElementById('completedLessons').textContent = totalCompleted;
+    document.getElementById('unlockedModules').textContent  = unlocked;
+    document.getElementById('totalProgress').textContent    =
+        Math.round((totalCompleted / totalLessons) * 100) + '%';
+}
+
+function render() {
+    const grid = document.getElementById('modulesGrid');
+    grid.innerHTML = MODULES.map(renderModule).join('');
+    updateStats();
+}
+
+// Re-render so progress completed in another tab / synced from sky is reflected
+window.addEventListener('load', render);
+window.addEventListener('suite:progress', render);
+setInterval(render, 5000);
+</script>
+</body>
+</html>

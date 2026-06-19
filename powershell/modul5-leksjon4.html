@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Mini-prosjekt — opprydningsskript</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 4: Mini-prosjekt — opprydningsskript</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Sette sammen alt du har lært til ett ekte hverdagsverktøy</li>
+                    <li>Bruke <code>-WhatIf</code>-mønsteret for trygg utvikling</li>
+                    <li>Skrive et skript som kunne vært nyttig for andre enn deg selv</li>
+                </ul>
+            </div>
+
+            <h2>Mini-prosjektet: Rydd-Downloads</h2>
+
+            <p>Du skal bygge et skript som rydder mappa <code>~\Downloads</code>. Mange samler opp gigabyter med søppel der over tid — du skal automatisere oppryddingen.</p>
+
+            <div class="warning-box notification-box">
+                Test alltid med <code>-WhatIf</code> først. Vi rydder i <em>dine</em> faktiske filer.
+            </div>
+
+            <h3>Krav til skriptet</h3>
+            <p>Filnavn: <code>rydd-downloads.ps1</code>. Det skal:</p>
+            <ol>
+                <li>Ta en parameter <code>-MappeSti</code> (default <code>~\Downloads</code>) slik at det kan brukes på andre mapper også.</li>
+                <li>Ta en parameter <code>-DagerGammel</code> (default <code>30</code>) — bare filer eldre enn dette røres.</li>
+                <li>Ta en bryter <code>-DryRun</code> som lister hva som <em>ville</em> blitt gjort, uten å gjøre det.</li>
+                <li>Sortere filene etter type:
+                    <ul>
+                        <li>Bilder (<code>.jpg</code>, <code>.png</code>, <code>.gif</code>) → flytt til <code>&lt;mappe&gt;\Bilder</code></li>
+                        <li>Dokumenter (<code>.pdf</code>, <code>.docx</code>, <code>.txt</code>) → <code>&lt;mappe&gt;\Dokumenter</code></li>
+                        <li>Installasjonsfiler (<code>.exe</code>, <code>.msi</code>, <code>.zip</code>) → <code>&lt;mappe&gt;\Installasjon</code></li>
+                        <li>Resten — la stå</li>
+                    </ul>
+                </li>
+                <li>Skrive til <code>&lt;mappe&gt;\opprydding-logg.txt</code>: dato, fil, hvor den ble flyttet.</li>
+                <li>Til slutt: vise hvor mange filer som ble flyttet, og hvor mye plass det utgjør.</li>
+            </ol>
+
+            <h3>Pekepinner — bruk det du har lært</h3>
+            <ul>
+                <li><strong>Modul 1</strong>: <code>Get-ChildItem</code>, <code>Test-Path</code></li>
+                <li><strong>Modul 2</strong>: <code>New-Item</code> (lag undermappene hvis de mangler), <code>Move-Item</code>, <code>-WhatIf</code></li>
+                <li><strong>Modul 3</strong>: <code>Where-Object</code> (filtrere på alder), <code>ForEach-Object</code> (én fil om gangen), <code>Measure-Object</code></li>
+                <li><strong>Modul 4</strong>: <code>switch</code> for filtype-routing, <code>param()</code></li>
+                <li><strong>Modul 5</strong>: <code>Add-Content</code> til logg, <code>Get-Date</code></li>
+            </ul>
+
+            <h3>Forarbeid: lag en testmappe</h3>
+            <p>Ikke kjør skriptet på den ekte Downloads før du har testet på en kontrollert mappe.</p>
+            <div class="code-example">cd ~\Desktop
+mkdir test-downloads
+cd test-downloads
+
+# Lag noen testfiler med ulik alder og type
+New-Item gammel-bilde.jpg     -ItemType File
+New-Item ny-bilde.png         -ItemType File
+New-Item rapport.pdf          -ItemType File
+New-Item program.exe          -ItemType File
+New-Item readme.txt           -ItemType File
+New-Item musikk.mp3           -ItemType File   # skal IKKE flyttes
+
+# "Aldre" noen av filene 60 dager
+$gamle = "gammel-bilde.jpg", "rapport.pdf", "readme.txt"
+foreach ($f in $gamle) {
+    (Get-Item $f).LastWriteTime = (Get-Date).AddDays(-60)
+}</div>
+
+            <h3>Trinn-for-trinn forslag</h3>
+            <p>Bygg skriptet i puljer. Ikke skriv alt på én gang — kjør og test underveis.</p>
+            <ol>
+                <li><strong>Trinn 1</strong>: <code>param()</code> + sjekk at mappa finnes.</li>
+                <li><strong>Trinn 2</strong>: List filer som er eldre enn N dager.</li>
+                <li><strong>Trinn 3</strong>: Klassifiser dem (switch på Extension).</li>
+                <li><strong>Trinn 4</strong>: Lag undermappene hvis nødvendig.</li>
+                <li><strong>Trinn 5</strong>: Flytt filene (eller skriv «ville flyttet» hvis <code>-DryRun</code>).</li>
+                <li><strong>Trinn 6</strong>: Logg og oppsummering.</li>
+            </ol>
+
+            <div class="project-box">
+                <h2>Fasit (full versjon)</h2>
+                <p>Test først, sammenlign med fasit etterpå.</p>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example"><#
+.SYNOPSIS
+    Rydder en mappe (default Downloads) ved å sortere gamle filer i undermapper.
+.EXAMPLE
+    .\rydd-downloads.ps1 -DryRun
+.EXAMPLE
+    .\rydd-downloads.ps1 -MappeSti C:\Temp -DagerGammel 7
+#>
+param(
+    [string]$MappeSti    = (Join-Path $HOME "Downloads"),
+    [int]   $DagerGammel = 30,
+    [switch]$DryRun
+)
+
+if (-not (Test-Path $MappeSti)) {
+    Write-Host "Feil: $MappeSti finnes ikke." -ForegroundColor Red
+    return
+}
+
+$grense = (Get-Date).AddDays(-$DagerGammel)
+$logg   = Join-Path $MappeSti "opprydding-logg.txt"
+$flyttet = 0
+$bytes   = 0
+
+$kandidater = Get-ChildItem $MappeSti -File | Where-Object LastWriteTime -lt $grense
+
+foreach ($fil in $kandidater) {
+
+    $undermappe = switch -Wildcard ($fil.Extension.ToLower()) {
+        ".jpg"  { "Bilder" }
+        ".jpeg" { "Bilder" }
+        ".png"  { "Bilder" }
+        ".gif"  { "Bilder" }
+        ".pdf"  { "Dokumenter" }
+        ".docx" { "Dokumenter" }
+        ".txt"  { "Dokumenter" }
+        ".exe"  { "Installasjon" }
+        ".msi"  { "Installasjon" }
+        ".zip"  { "Installasjon" }
+        default { $null }
+    }
+
+    if (-not $undermappe) { continue }
+
+    $mål = Join-Path $MappeSti $undermappe
+    if (-not (Test-Path $mål)) {
+        if (-not $DryRun) { New-Item $mål -ItemType Directory | Out-Null }
+    }
+
+    $linje = "{0} - {1} -> {2}" -f (Get-Date -Format "yyyy-MM-dd HH:mm"), $fil.Name, $undermappe
+
+    if ($DryRun) {
+        Write-Host "VILLE FLYTTET: $($fil.Name) -> $undermappe" -ForegroundColor Yellow
+    } else {
+        Move-Item $fil.FullName -Destination $mål
+        Add-Content $logg -Value $linje
+        $flyttet++
+        $bytes += $fil.Length
+    }
+}
+
+if ($DryRun) {
+    Write-Host "DryRun ferdig. Ingen filer ble flyttet." -ForegroundColor Cyan
+} else {
+    $mb = [math]::Round($bytes / 1MB, 1)
+    Write-Host "Flyttet $flyttet filer ($mb MB). Logg: $logg" -ForegroundColor Green
+}</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver — gjør det til ditt eget</h3>
+                <ol>
+                    <li>Legg til en kategori for video (<code>.mp4</code>, <code>.mkv</code>) og lyd (<code>.mp3</code>, <code>.wav</code>).</li>
+                    <li>Send et varsel når skriptet har ryddet — bruk <code>[System.Media.SystemSounds]::Asterisk.Play()</code> eller en pop-up.</li>
+                    <li>Lag en <code>-Slett</code>-modus som faktisk sletter filer eldre enn N dager (med <code>-WhatIf</code>-støtte!).</li>
+                    <li>Lag et søsken-skript som rydder Skrivebordet på samme måte.</li>
+                    <li>Sett opp Windows Oppgaveplanlegging (Task Scheduler) til å kjøre skriptet hver søndag kveld.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste — sluttprøve for kurset</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har laget testmappa og noen testfiler.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Skriptet mitt tar parametere med <code>param()</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Skriptet bruker <code>Where-Object</code> til å filtrere på alder.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Skriptet bruker <code>switch</code> til å klassifisere filer.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Skriptet logger til en tekstfil.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check6"> Skriptet støtter <code>-DryRun</code> for trygg testing.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check7"> Jeg har testet skriptet på testmappa først.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check8"> Jeg kan forklare hva hver linje gjør.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer — du har fullført hele kurset!</strong> Nå kan du PowerShell på et nivå som dekker det aller meste av daglig bruk. Bygg videre på dette ved å skrive flere små skript for ting du gjør ofte — det er slik du virkelig blir flink.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul5_les4_prosjekt';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

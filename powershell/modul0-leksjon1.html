@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Hva er PowerShell?</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 1: Hva er PowerShell?</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <p>Etter denne leksjonen skal du kunne:</p>
+                <ul>
+                    <li>Forklare hva PowerShell er og hvorfor det finnes</li>
+                    <li>Vite forskjellen på PowerShell og «vanlig» ledetekst (CMD)</li>
+                    <li>Åpne et PowerShell-vindu på minst to forskjellige måter</li>
+                    <li>Vite hvilken versjon av PowerShell du bruker</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er PowerShell?</h3>
+            <p><strong>PowerShell</strong> er et tekstbasert verktøy som lar deg styre datamaskinen ved å skrive kommandoer i stedet for å klikke. I stedet for å åpne Filutforsker og høyreklikke for å lage en ny mappe, kan du skrive én linje og være ferdig.</p>
+            <p>PowerShell ble laget av Microsoft for å gjøre administrasjon av Windows-maskiner enklere. Det er innebygd i alle moderne Windows-versjoner — du har det allerede installert.</p>
+
+            <h3>Hvorfor lære PowerShell?</h3>
+            <ul>
+                <li><strong>Raskere</strong>: kommandoer er ofte mye kjappere enn å klikke seg gjennom menyer.</li>
+                <li><strong>Repeterbart</strong>: en kommando kan kjøres på nytt med ett tastetrykk (pil opp).</li>
+                <li><strong>Automatisering</strong>: du kan lagre kommandoer i et skript og kjøre 100 kommandoer på én gang.</li>
+                <li><strong>Profesjonelt</strong>: IT-folk, utviklere og dataingeniører bruker det daglig.</li>
+            </ul>
+
+            <h3>PowerShell vs. CMD (ledetekst)</h3>
+            <p>Windows har to «svarte vinduer» du kanskje har sett: <strong>Ledetekst (CMD)</strong> og <strong>PowerShell</strong>. De ser like ut, men er ikke det samme.</p>
+            <table class="demo-table">
+                <thead>
+                    <tr><th>CMD</th><th>PowerShell</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Gammel — fra 1980-tallet</td><td>Nyere — laget i 2006</td></tr>
+                    <tr><td>Få og enkle kommandoer</td><td>Hundrevis av kraftige kommandoer</td></tr>
+                    <tr><td>Jobber kun med tekst</td><td>Jobber med <em>objekter</em> (mer om det i Modul 3)</td></tr>
+                    <tr><td>Egne navn (<code>dir</code>, <code>copy</code>)</td><td>Strukturerte navn (<code>Get-ChildItem</code>, <code>Copy-Item</code>)</td></tr>
+                </tbody>
+            </table>
+
+            <div class="tip notification-box">
+                Du kan fortsatt bruke <code>dir</code>, <code>cd</code> og <code>copy</code> i PowerShell — de er bare snarveier (alias) til de «ordentlige» PowerShell-kommandoene.
+            </div>
+
+            <h3>Versjoner: 5.1 vs 7</h3>
+            <p>Det finnes to PowerShell-versjoner i bruk i dag:</p>
+            <ul>
+                <li><strong>Windows PowerShell 5.1</strong> — innebygd i Windows. Det er denne du møter først, og det er den vi bruker i kurset.</li>
+                <li><strong>PowerShell 7+</strong> — den nye, åpne versjonen som også fungerer på Mac og Linux. Må installeres separat.</li>
+            </ul>
+            <p>Alt du lærer i dette kurset fungerer i begge versjoner. Vi nevner det når noe er forskjellig.</p>
+
+            <h3>Slik åpner du PowerShell</h3>
+            <p>Det er flere måter — bli vant til minst én:</p>
+            <ol>
+                <li><strong>Start-menyen:</strong> trykk <kbd>Windows-tasten</kbd>, skriv <code>powershell</code>, trykk <kbd>Enter</kbd>.</li>
+                <li><strong>Win+X-menyen:</strong> trykk <kbd>Windows + X</kbd> og velg «Terminal» eller «Windows PowerShell».</li>
+                <li><strong>Filutforsker:</strong> hold <kbd>Shift</kbd> + høyreklikk i en mappe → «Åpne PowerShell-vindu her».</li>
+                <li><strong>Adresselinjen i Filutforsker:</strong> skriv <code>powershell</code> og trykk <kbd>Enter</kbd>.</li>
+            </ol>
+
+            <h3>Slik ser et PowerShell-vindu ut</h3>
+            <div class="ps-terminal"><span class="ps-prompt">PS C:\Users\elev&gt;</span> <span class="ps-output">_</span></div>
+            <p>Den blå linjen kalles <strong>ledeteksten</strong> (eller <em>prompt</em> på engelsk). Den forteller deg <strong>hvor</strong> du er i filsystemet — i eksempelet ovenfor er du i mappen <code>C:\Users\elev</code>. Etter <code>&gt;</code>-tegnet skriver du kommandoen din.</p>
+
+            <h3>Sjekk hvilken versjon du har</h3>
+            <p>Skriv dette og trykk <kbd>Enter</kbd>:</p>
+            <div class="code-example">$PSVersionTable</div>
+            <p>Du får tilbake en tabell som inneholder <code>PSVersion</code>. Hvis tallet starter med <strong>5.</strong> har du Windows PowerShell 5.1. Hvis det starter med <strong>7.</strong> har du PowerShell 7.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Førstegangskontakt med PowerShell</h3>
+                <ol>
+                    <li>Åpne PowerShell på <strong>to forskjellige måter</strong> (f.eks. via Start-menyen og via Win+X).</li>
+                    <li>Sjekk versjonen din ved å kjøre <code>$PSVersionTable</code>.</li>
+                    <li>Skriv kommandoen <code>Get-Date</code> og trykk Enter. Hva skjer?</li>
+                    <li>Skriv <code>Write-Host "Hei, &lt;ditt navn&gt;!"</code> (med ditt eget navn) og trykk Enter.</li>
+                    <li>Trykk <kbd>pil opp</kbd> noen ganger. Hva skjer?</li>
+                </ol>
+
+                <div class="important-note notification-box">
+                    <strong>Ikke titt på fasiten før du har prøvd selv!</strong> Hele poenget er å bli kjent med vinduet.
+                </div>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS C:\Users\elev&gt;</span> $PSVersionTable
+<span class="ps-output">
+Name                           Value
+----                           -----
+PSVersion                      5.1.22621.4391
+PSEdition                      Desktop
+...
+</span>
+<span class="ps-prompt">PS C:\Users\elev&gt;</span> Get-Date
+<span class="ps-output">
+torsdag 5. mai 2026 kl. 13:42:17
+</span>
+<span class="ps-prompt">PS C:\Users\elev&gt;</span> Write-Host "Hei, Ola!"
+<span class="ps-output">Hei, Ola!</span>
+
+<span class="ps-comment"># Pil opp henter forrige kommando — gå opp i historikken med flere trykk.</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Prøv <code>Get-Host</code>. Hva forteller den deg om PowerShell-vinduet?</li>
+                    <li>Trykk <kbd>F7</kbd> i vinduet. Du får opp en historikkmeny — bruk piltastene og <kbd>Enter</kbd> for å kjøre en gammel kommando.</li>
+                    <li>Endre vindusfargen: høyreklikk på tittellinjen → <em>Egenskaper</em> → <em>Farger</em>.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg klarer å åpne PowerShell på minst to forskjellige måter.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet hvilken versjon av PowerShell jeg bruker.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har kjørt <code>Get-Date</code> og fått ut datoen.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har skrevet ut min egen tekst med <code>Write-Host</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet hva pil opp gjør.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check6"> Jeg kan forklare forskjellen på CMD og PowerShell med egne ord.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+
+            <div class="tip notification-box">
+                <strong>Tab-completion</strong>: skriv de første bokstavene av en kommando og trykk <kbd>Tab</kbd> — PowerShell fyller ut resten. Dette er en av de viktigste tidsbesparelsene du lærer i dette kurset.
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul0_les1_intro';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

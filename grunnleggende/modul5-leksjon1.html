@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5 · Leksjon 1: Tenkemåter og verktøy</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 1: Tenkemåter og verktøy</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare hva <strong>dekomponering</strong> er</li>
+                    <li>Forklare <strong>abstraksjon</strong> med et eksempel</li>
+                    <li>Nevne <strong>verktøy</strong> en programmerer bruker</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Programmering handler overraskende lite om å huske kommandoer, og mest om å
+            <em>tenke klart</em>. To tenkemåter går igjen hos alle som programmerer, uansett språk.</p>
+
+            <h3>Dekomponering</h3>
+            <p><strong>Dekomponering</strong> betyr å dele et stort problem opp i mindre, håndterbare
+            deler. Et stort problem kan virke umulig, men hvis du deler det i små biter, kan du løse én
+            bit om gangen. «Lag et spill» er skummelt; «tegn en figur», «få den til å hoppe» og «tell
+            poeng» er hver for seg overkommelig.</p>
+
+            <h3>Abstraksjon</h3>
+            <p><strong>Abstraksjon</strong> betyr å skjule detaljer og bare forholde seg til det som er
+            viktig. Du kan kjøre bil uten å vite hvordan motoren fungerer — du forholder deg til rattet og
+            pedalene, ikke til hver enkelt del under panseret. På samme måte kan vi bruke kode andre har
+            laget, uten å vite alt om hvordan den virker inni.</p>
+
+            <div class="analogy">abstraksjon er som en fjernkontroll. Du trykker på «på»-knappen uten å
+            tenke på alt det kompliserte som skjer inni TV-en. Knappen skjuler detaljene for deg.</div>
+
+            <h3>Mønstre</h3>
+            <p>Et <strong>mønster</strong> er en velkjent løsning som går igjen, og som kan brukes om igjen
+            på liknende problemer. Etter hvert som du programmerer, kjenner du igjen situasjoner du har sett
+            før — og da vet du allerede en god måte å løse dem på.</p>
+
+            <h3>Verktøyene en programmerer bruker</h3>
+            <p>En programmerer jobber sjelden med bare ett verktøy. De vanligste er:</p>
+            <ul>
+                <li>En <strong>editor</strong> eller <strong>IDE</strong> — programmet du skriver koden i.</li>
+                <li>En <strong>terminal</strong> — et tekstvindu der du gir kommandoer til maskinen.</li>
+                <li><strong>Filer og mapper</strong> — der koden lagres og ordnes.</li>
+                <li><strong>Versjonskontroll</strong>, som Git — som tar vare på historikken av endringer.</li>
+            </ul>
+
+            <div class="code-example">Stort problem:   "Lag en kalkulator"
+
+Dekomponert:
+  1. Les inn to tall
+  2. Les inn et regnetegn (+, -, *, /)
+  3. Regn ut svaret
+  4. Skriv ut svaret
+
+Hver del er nå liten nok til å løse alene.</div>
+
+            <div class="tip"><strong>Tips:</strong> Versjonskontroll er som en angre-knapp for hele
+            prosjektet ditt. Hvis noe går galt, kan du alltid gå tilbake til en tidligere versjon.</div>
+
+            <div class="ordbok">
+                <h3>📖 Nye ord i denne leksjonen</h3>
+                <dl>
+                    <dt>Dekomponering <span class="en">(decomposition)</span></dt>
+                    <dd>Å dele et stort problem opp i mindre, håndterbare deler.</dd>
+
+                    <dt>Abstraksjon <span class="en">(abstraction)</span></dt>
+                    <dd>Å skjule detaljer og bare forholde seg til det som er viktig.</dd>
+
+                    <dt>Mønster <span class="en">(pattern)</span></dt>
+                    <dd>En velkjent løsning som kan brukes om igjen på liknende problemer.</dd>
+
+                    <dt>Editor / IDE <span class="en">(editor / IDE)</span></dt>
+                    <dd>Programmet du skriver kode i.</dd>
+
+                    <dt>Terminal <span class="en">(terminal)</span></dt>
+                    <dd>Et tekstvindu der du gir kommandoer til datamaskinen.</dd>
+
+                    <dt>Versjonskontroll <span class="en">(version control)</span></dt>
+                    <dd>Et system som tar vare på historikken av endringer i koden, f.eks. Git.</dd>
+                </dl>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva <em>dekomponering</em> er</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan forklare <em>abstraksjon</em> med et eksempel</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kan nevne noen verktøy en programmerer bruker</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Bra jobbet! Leksjonen er fullført, og du har fått seks nye ord i ordboken.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul5_les1_tenke';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Formasjon (5x10)</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 1: Formasjon (5x10)</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage et 2D-grid av fiende-objekter</li>
+                    <li>Tegne hver fiende på riktig posisjon</li>
+                    <li>Bruke nestede løkker</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hvordan ser formasjonen ut?</h3>
+            <p>Klassisk Space Invaders har 5 rader med 10 fiender hver:</p>
+            <div class="code-example">👽 👽 👽 👽 👽 👽 👽 👽 👽 👽   ← rad 0
+👽 👽 👽 👽 👽 👽 👽 👽 👽 👽   ← rad 1
+👽 👽 👽 👽 👽 👽 👽 👽 👽 👽   ← rad 2
+👽 👽 👽 👽 👽 👽 👽 👽 👽 👽   ← rad 3
+👽 👽 👽 👽 👽 👽 👽 👽 👽 👽   ← rad 4</div>
+            <p>Det er totalt 50 fiender. Hver fiende er et objekt med posisjon, størrelse og «alive»-flagg.</p>
+
+            <h3>Konstanter for formasjonen</h3>
+            <div class="code-example">const RADER = 5;
+const KOLONNER = 10;
+const FIENDE_BREDDE = 30;
+const FIENDE_HØYDE = 20;
+const FIENDE_GAP_X = 12;     // luft mellom kolonner
+const FIENDE_GAP_Y = 14;     // luft mellom rader
+const FORMASJON_START_X = 50;
+const FORMASJON_START_Y = 40;</div>
+
+            <h3>Bygge formasjonen — én array, ikke 2D</h3>
+            <p>Vi <em>kunne</em> brukt en 2D-array, men det er enklere å ha alle fiender i én flat array. Hver fiende vet sin egen posisjon, så vi trenger ikke koordinater i strukturen.</p>
+            <div class="code-example">const fiender = [];
+
+function byggFormasjon() {
+    fiender.length = 0;  // tøm hvis det allerede er noen
+
+    for (let rad = 0; rad &lt; RADER; rad++) {
+        for (let kol = 0; kol &lt; KOLONNER; kol++) {
+            fiender.push({
+                x: FORMASJON_START_X + kol * (FIENDE_BREDDE + FIENDE_GAP_X),
+                y: FORMASJON_START_Y + rad * (FIENDE_HØYDE + FIENDE_GAP_Y),
+                bredde: FIENDE_BREDDE,
+                høyde: FIENDE_HØYDE,
+                rad: rad,           // brukes for fargeleggning
+                levende: true
+            });
+        }
+    }
+}
+
+byggFormasjon();</div>
+
+            <h3>Hvorfor nestede løkker?</h3>
+            <p>Den ytre løkka går gjennom radene, den indre gjennom kolonnene. For hvert (rad, kol)-par lager vi én fiende. Total: 5 × 10 = 50 push-er.</p>
+
+            <h3>Tegne fiendene</h3>
+            <p>Hver rad får sin egen farge — det ser kult ut og hjelper deg å se forskjell på radene.</p>
+            <div class="code-example">const RAD_FARGER = ["#d946ef", "#a855f7", "#8b5cf6", "#7c3aed", "#6d28d9"];
+
+function tegnFiender() {
+    for (const f of fiender) {
+        if (!f.levende) continue;
+        ctx.fillStyle = RAD_FARGER[f.rad];
+        ctx.fillRect(f.x, f.y, f.bredde, f.høyde);
+    }
+}</div>
+
+            <h3>Kall det fra spillSteg</h3>
+            <div class="code-example">function spillSteg() {
+    ctx.clearRect(0, 0, lerret.width, lerret.height);
+
+    oppdaterSpiller();
+    oppdaterKuler();
+    fjernDødeKuler();
+
+    tegnFiender();
+    tegnSpiller();
+    tegnKuler();
+
+    requestAnimationFrame(spillSteg);
+}</div>
+
+            <div class="tip notification-box">
+                Vi tegner fiendene <em>før</em> spilleren og kulene. Slik blir kulene synlige også når de er rett over en fiende — siste tegnede element er øverst.
+            </div>
+
+            <h3>Sjekk størrelsene</h3>
+            <p>10 kolonner × 30 piksler bredde + 9 mellomrom × 12 piksler = 300 + 108 = 408 piksler. Pluss start-x på 50 → 458. Det er innenfor lerretets 600. </p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Definer konstantene og <code>fiender</code>-arrayen.</li>
+                    <li>Skriv <code>byggFormasjon</code> og kall den én gang.</li>
+                    <li>Skriv <code>tegnFiender</code> og kall den fra <code>spillSteg</code>.</li>
+                    <li>Bekreft at du ser et 5×10-grid med fiender øverst på lerretet.</li>
+                    <li>Eksperimentér med <code>RAD_FARGER</code>: prøv en regnbue, eller én farge til alle.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">// game.js — nye deler
+const RADER = 5;
+const KOLONNER = 10;
+const FIENDE_BREDDE = 30;
+const FIENDE_HØYDE = 20;
+const FIENDE_GAP_X = 12;
+const FIENDE_GAP_Y = 14;
+const FORMASJON_START_X = 50;
+const FORMASJON_START_Y = 40;
+const RAD_FARGER = ["#d946ef", "#a855f7", "#8b5cf6", "#7c3aed", "#6d28d9"];
+
+const fiender = [];
+
+function byggFormasjon() {
+    fiender.length = 0;
+    for (let rad = 0; rad &lt; RADER; rad++) {
+        for (let kol = 0; kol &lt; KOLONNER; kol++) {
+            fiender.push({
+                x: FORMASJON_START_X + kol * (FIENDE_BREDDE + FIENDE_GAP_X),
+                y: FORMASJON_START_Y + rad * (FIENDE_HØYDE + FIENDE_GAP_Y),
+                bredde: FIENDE_BREDDE,
+                høyde: FIENDE_HØYDE,
+                rad: rad,
+                levende: true
+            });
+        }
+    }
+}
+
+byggFormasjon();
+
+function tegnFiender() {
+    for (const f of fiender) {
+        if (!f.levende) continue;
+        ctx.fillStyle = RAD_FARGER[f.rad];
+        ctx.fillRect(f.x, f.y, f.bredde, f.høyde);
+    }
+}</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg ser et 5×10-grid med fiender på lerretet.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Hver rad har sin egen farge.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Fiendene er pent fordelt med luft mellom seg.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg forstår hvorfor vi bruker nestede løkker.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har eksperimentert med fargene.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Romvesen-armeen er klar!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul2_les1_formasjon';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

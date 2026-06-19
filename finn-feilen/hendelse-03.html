@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Hendelser 03 – onmouseout kaller feil funksjon!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1a1000;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #2a1e00;
+      border: 2px solid #ffb300;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #ffb300; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #120d00;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ffe082;
+    }
+    .seksjon {
+      background: #2a1e00;
+      border: 1px solid #3a2e00;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #ffb300; margin-top: 0; }
+    .boks {
+      background: #1a1200;
+      border: 2px solid #f57f17;
+      border-radius: 10px;
+      padding: 16px 24px;
+      display: inline-block;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+    .svar {
+      margin-top: 14px;
+      font-size: 1.1rem;
+      color: #ffe082;
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Hendelser 03 – onmouseout kaller feil funksjon!</h2>
+    <p>
+      <code>onmouseout</code> aktiveres når musepekeren forlater et element.
+      Kombiner det med <code>onmouseover</code> for å vise og skjule info.
+    </p>
+    <p>
+      Hold musen over det første elementet – info vises. Flytt musen vekk – info forsvinner. 
+      Det andre viser info, men den forsvinner aldri igjen!
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn <code>onmouseout</code> på det andre elementet.
+      Det kaller feil funksjon. Rett opp til riktig funksjonsnavn.
+    </p>
+    <p>💡 <code>onmouseout</code> = «musepekeren forlater elementet». Sjekk at den kaller riktig funksjon!</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅ – hold musen over, flytt den vekk</h3>
+    <div class="boks"
+      onmouseover="visSpell1()"
+      onmouseout="skjulSpell1()">
+      🔮 Spell 1
+    </div>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <div class="boks"
+      onmouseover="visSpell2()"
+      onmouseout="visSpell2()">
+      ⚡ Spell 2
+    </div>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    function visSpell1() {
+      document.getElementById("svar1").innerText = "🔮 Ildkule – skade: 30, kostnad: 10 mana";
+    }
+    function skjulSpell1() {
+      document.getElementById("svar1").innerText = "";
+    }
+
+    function visSpell2() {
+      document.getElementById("svar2").innerText = "⚡ Lynnedslag – skade: 50, kostnad: 20 mana";
+    }
+    function skjulSpell2() {
+      document.getElementById("svar2").innerText = "";
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Hendelser 03 – onmouseout kaller feil funksjon!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1a1000;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #2a1e00;
+      border: 2px solid #ffb300;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+    .oppgave-boks h2 { color: #ffb300; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code {
+      background: #120d00;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ffe082;
+    }
+    .seksjon {
+      background: #2a1e00;
+      border: 1px solid #3a2e00;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .seksjon h3 { color: #ffb300; margin-top: 0; }
+    .boks {
+      background: #1a1200;
+      border: 2px solid #f57f17;
+      border-radius: 10px;
+      padding: 16px 24px;
+      display: inline-block;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+    .svar {
+      margin-top: 14px;
+      font-size: 1.1rem;
+      color: #ffe082;
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Hendelser 03 – onmouseout kaller feil funksjon!</h2>
+    <p>
+      <code>onmouseout</code> aktiveres når musepekeren forlater et element.
+      Kombiner det med <code>onmouseover</code> for å vise og skjule info.
+    </p>
+    <p>
+      Hold musen over det første elementet – info vises. Flytt musen vekk – info forsvinner. 
+      Det andre viser info, men den forsvinner aldri igjen!
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn <code>onmouseout</code> på det andre elementet.
+      Det kaller feil funksjon. Rett opp til riktig funksjonsnavn.
+    </p>
+    <p>💡 <code>onmouseout</code> = «musepekeren forlater elementet». Sjekk at den kaller riktig funksjon!</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅ – hold musen over, flytt den vekk</h3>
+    <div class="boks"
+      onmouseover="visSpell1()"
+      onmouseout="skjulSpell1()">
+      🔮 Spell 1
+    </div>
+    <div id="svar1" class="svar"></div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <div class="boks"
+      onmouseover="visSpell2()"
+      onmouseout="visSpell2()">
+      ⚡ Spell 2
+    </div>
+    <div id="svar2" class="svar"></div>
+  </div>
+
+  <script>
+    function visSpell1() {
+      document.getElementById("svar1").innerText = "🔮 Ildkule – skade: 30, kostnad: 10 mana";
+    }
+    function skjulSpell1() {
+      document.getElementById("svar1").innerText = "";
+    }
+
+    function visSpell2() {
+      document.getElementById("svar2").innerText = "⚡ Lynnedslag – skade: 50, kostnad: 20 mana";
+    }
+    function skjulSpell2() {
+      document.getElementById("svar2").innerText = "";
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg fant og fikset feilen i «Hendelser 03 – onmouseout kaller feil funksjon!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='hendelse_03';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

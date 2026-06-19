@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz – Steg 18</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0c0a1e; color: #e2e8f0; }
+    .oppgave-boks { background: #100d2a; border-bottom: 3px solid #818cf8; padding: 16px 24px; }
+    .oppgave-boks .steg { font-size: 0.75rem; color: #4f46e5; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 3px; }
+    .oppgave-boks h2 { color: #818cf8; margin: 0 0 8px; font-size: 1.05rem; }
+    .oppgave-boks p { margin: 4px 0; line-height: 1.6; font-size: 0.9rem; color: #a5b4fc; }
+    .oppgave-boks code { background: #0e0b26; padding: 1px 5px; border-radius: 3px; font-family: 'Courier New', monospace; color: #818cf8; font-size: 0.87em; }
+    .hint { background: #0e0b26; border-left: 3px solid #4f46e5; padding: 7px 11px; margin-top: 7px; border-radius: 3px; font-size: 0.85rem; color: #a5b4fc; }
+    .fremdrift-steg { height: 3px; background: #1e1b4b; overflow: hidden; }
+    .fremdrift-bar { height: 100%; background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .app { max-width: 560px; margin: 24px auto; padding: 0 20px 40px; }
+    /* QUIZ-KORT */
+    .quiz-kort {
+      background: #13102e;
+      border: 1px solid #1e1b4b;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    /* QUIZ-HEADER */
+    .quiz-header {
+      background: #100d2a;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e1b4b;
+    }
+    .quiz-header h1 { color: #818cf8; font-size: 1rem; font-weight: 700; }
+    .quiz-header .poeng-vis { font-size: 0.85rem; color: #6b7280; }
+    .quiz-header .poeng-vis span { color: #818cf8; font-weight: bold; }
+    /* FREMDRIFTSLINJE */
+    .quiz-fremdrift { height: 4px; background: #1e1b4b; }
+    .quiz-fremdrift-bar { height: 100%; background: linear-gradient(90deg, #4f46e5, #a78bfa); transition: width 0.4s; }
+    /* SPØRSMÅL */
+    .sporsmal-seksjon { padding: 28px 28px 20px; }
+    .sporsmal-nr { font-size: 0.75rem; color: #4b5563; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .sporsmal-tekst { font-size: 1.15rem; color: #f1f5f9; line-height: 1.5; min-height: 52px; }
+    /* SVARALTERNATIVER */
+    .svar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0 28px 24px;
+    }
+    .svar-knapp {
+      background: #1e1b4b;
+      color: #e2e8f0;
+      border: 2px solid #2d2a5e;
+      border-radius: 10px;
+      padding: 14px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.4;
+    }
+    .svar-knapp:hover:not(:disabled) { background: #2d2a5e; border-color: #4f46e5; }
+    .svar-knapp.riktig  { background: #14532d; border-color: #22c55e; color: #86efac; }
+    .svar-knapp.feil    { background: #7f1d1d; border-color: #ef4444; color: #fca5a5; }
+    .svar-knapp:disabled { cursor: default; opacity: 0.7; }
+    /* TILBAKEMELDING */
+    .tilbakemelding {
+      padding: 14px 28px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      min-height: 40px;
+      border-top: 1px solid #1e1b4b;
+      color: #6b7280;
+      display: none;
+    }
+    .tilbakemelding.riktig { color: #86efac; display: block; }
+    .tilbakemelding.feil   { color: #fca5a5; display: block; }
+    /* NESTE-KNAPP */
+    .neste-rad { padding: 0 28px 24px; display: none; }
+    .neste-rad.synlig { display: block; }
+    .neste-knapp {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 11px 28px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+    }
+    .neste-knapp:hover { background: #4338ca; }
+    /* SLUTTSKJERM */
+    .sluttskjerm {
+      padding: 40px 28px;
+      text-align: center;
+      display: none;
+    }
+    .sluttskjerm.synlig { display: block; }
+    .sluttskjerm .resultat-tall { font-size: 3.5rem; font-weight: bold; color: #818cf8; margin-bottom: 6px; }
+    .sluttskjerm .resultat-label { font-size: 0.9rem; color: #6b7280; margin-bottom: 20px; }
+    .sluttskjerm .karakter { font-size: 1.4rem; font-weight: bold; margin-bottom: 24px; }
+    .restart-knapp {
+      background: #4f46e5; color: white; border: none;
+      padding: 11px 32px; font-size: 0.95rem; font-family: inherit;
+      border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .restart-knapp:hover { background: #4338ca; }
+    /* HISTORIKK */
+    .historikk-seksjon {
+      background: #100d2a;
+      border-top: 1px solid #1e1b4b;
+      padding: 14px 20px;
+      margin-top: 0;
+    }
+    .historikk-seksjon h3 { font-size: 0.75rem; color: #4f46e5; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .historikk-liste { list-style: none; padding: 0; }
+    .historikk-liste li { font-size: 0.83rem; color: #6b7280; padding: 3px 0; border-bottom: 1px solid #1e1b4b; display: flex; gap: 8px; }
+    .historikk-liste li:last-child { border-bottom: none; }
+    .historikk-liste li .r { color: #86efac; }
+    .historikk-liste li .f { color: #fca5a5; }
+    .melding { padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; margin: 8px 0; display: none; }
+    .melding.feil    { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; display: block; }
+    .melding.suksess { background: #14532d; color: #86efac; border: 1px solid #22c55e; display: block; }
+
+  </style>
+</head>
+<body>
+<div class="oppgave-boks">
+  <div class="steg">Steg 18 av 30</div>
+  <h2>🔧 Quizen forsvinner ikke når sluttskjermen vises!</h2>
+  <p>Når quizen er ferdig skal spørsmålseksjonen skjules. Den settes til <code>display = "invisible"</code>, som er ugyldig.</p>
+  <div class="hint">💡 For å skjule et element: <code>style.display = "none"</code>. Se på historikk-skjulingen like under.</div>
+</div>
+<div class="fremdrift-steg"><div class="fremdrift-bar" style="width:60%"></div></div>
+<div class="app">
+  <div class="quiz-kort">
+    <div class="quiz-header">
+      <h1 id="quiz-tittel">🎯 Kunnskapsquiz</h1>
+      <div class="poeng-vis">Poeng: <span id="poeng-vis">0</span></div>
+    </div>
+    <div class="quiz-fremdrift"><div class="quiz-fremdrift-bar" id="fremdrift-bar" style="width:0%"></div></div>    <div class="sporsmal-seksjon">
+      <div class="sporsmal-nr" id="spm-nr">Spørsmål 1 av 5</div>
+      <div class="sporsmal-tekst" id="spm-tekst"></div>
+    </div>    <div class="svar-grid" id="svar-grid"></div>    <div class="tilbakemelding" id="tilbakemelding"></div>
+    <div class="neste-rad" id="neste-rad">
+      <button class="neste-knapp" onclick="nesteSporsmal()">Neste spørsmål →</button>
+    </div>    <div class="sluttskjerm" id="sluttskjerm">
+      <div class="resultat-tall" id="resultat-tall"></div>
+      <div class="resultat-label">av 5 riktige svar</div>
+      <div class="karakter" id="karakter-tekst"></div>
+      <button class="restart-knapp" onclick="startQuiz()">🔄 Prøv igjen</button>
+    </div>  <div class="historikk-seksjon">
+    <h3>Svarhistorikk</h3>
+    <ul id="historikk-liste" class="historikk-liste"></ul>
+  </div>  </div>
+</div>
+<script>
+
+var sporsmal = [{"spm": "Hva er hovedstaden i Norge?", "alt": ["Bergen", "Stavanger", "Oslo", "Trondheim"], "riktig": 2}, {"spm": "Hvilket land er størst i verden (areal)?", "alt": ["USA", "Russland", "Kina", "Canada"], "riktig": 1}, {"spm": "Hvor mange planeter er det i solsystemet?", "alt": ["7", "8", "9", "10"], "riktig": 1}, {"spm": "Hva er det norske ordet for «computer»?", "alt": ["Datamaskin", "Regnemaskin", "Skrivebord", "Tastatur"], "riktig": 0}, {"spm": "Hvem malte Mona Lisa?", "alt": ["Michelangelo", "Rafael", "Leonardo da Vinci", "Botticelli"], "riktig": 2}];
+var indeks = 0;
+var poeng  = 0;
+var svart  = false;
+
+var historikk=[];
+
+function startQuiz() {
+  indeks=0;poeng=0;svart=false;historikk=[];
+  document.getElementById("sporsmal-seksjon");
+  // Riktig – historikk-lista vises igjen
+  document.getElementById("historikk-liste").style.display="block";
+  visSporsmal();
+}
+
+function visSporsmal() {
+  let s=sporsmal[indeks];
+  document.getElementById("spm-nr").innerText="Spørsmål "+(indeks+1)+" av "+sporsmal.length;
+  document.getElementById("spm-tekst").innerText=s.spm;
+  let grid=document.getElementById("svar-grid"); grid.innerHTML="";
+  for(let i=0;i<s.alt.length;i++){
+    let btn=document.createElement("button"); btn.className="svar-knapp"; btn.innerText=s.alt[i];
+    btn.onclick=(function(idx){return function(){sjekkSvar(idx);};})(i); grid.appendChild(btn);
+  }
+  document.getElementById("tilbakemelding").className="tilbakemelding";
+  document.getElementById("neste-rad").className="neste-rad";
+}
+
+function sjekkSvar(valgt) {
+  if(svart)return; svart=true;
+  let s=sporsmal[indeks]; let tb=document.getElementById("tilbakemelding");
+  let knapper=document.querySelectorAll(".svar-knapp"); knapper.forEach(k=>k.disabled=true);
+  knapper[s.riktig].classList.add("riktig");
+  let rik=valgt===s.riktig;
+  if(rik){poeng++;document.getElementById("poeng-vis").innerText=poeng;tb.className="tilbakemelding riktig";tb.innerText="✅ Riktig!";}
+  else{knapper[valgt].classList.add("feil");tb.className="tilbakemelding feil";tb.innerText="❌ Feil. Riktig: "+s.alt[s.riktig];}
+  historikk.push({spm:s.spm,riktig:rik});
+  document.getElementById("historikk-liste").innerHTML=
+    historikk.map(h=>'<li><span class="'+(h.riktig?"r":"f")+'">'+(h.riktig?"✅":"❌")+'</span> '+h.spm+'</li>').join("");
+  document.getElementById("neste-rad").className="neste-rad synlig";
+}
+
+function nesteSporsmal() {
+  if(indeks<sporsmal.length-1){indeks++;svart=false;visSporsmal();}
+  else {
+    // FEIL: "invisible" er ikke en gyldig display-verdi!
+    document.getElementById("svar-grid").style.display="invisible";
+    document.getElementById("sluttskjerm").classList.add("synlig");
+    document.getElementById("resultat-tall").innerText=poeng;
+  }
+}
+
+startQuiz();
+</script>
+</body>
+</html>

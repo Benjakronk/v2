@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: Vis hvem sin tur det er</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 1: Vis hvem sin tur det er</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå forskjellen på <em>tilstand</em> (variabelen <code>aktivSpiller</code>) og <em>visning</em> (teksten på skjermen)</li>
+                    <li>Endre teksten i et HTML-element fra JavaScript med <code>textContent</code></li>
+                    <li>Skrive funksjonen <code>oppdaterTurvisning()</code> som leser tilstanden og oppdaterer skjermen</li>
+                    <li>Vite <strong>hvor</strong> visningen må oppdateres, så teksten alltid stemmer</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Spillet virker allerede: brikkene faller, turen veksler mellom rød og gul, og noen vinner til slutt. Men det er ett irriterende problem — <strong>ingenting på skjermen forteller hvem sin tur det er</strong>. Spilleren må huske det selv. I denne leksjonen retter vi det med en liten tekstlinje over brettet.</p>
+
+            <h3>Tilstand kontra visning</h3>
+            <p>Inne i <code>spill.js</code> har vi allerede en variabel som vet hvem sin tur det er:</p>
+            <div class="code-example">let aktivSpiller = ROD;</div>
+            <p>Dette er <strong>tilstanden</strong> — sannheten som lever i minnet. Når <code>byttTur()</code> kjører, bytter den verdien mellom <code>ROD</code> og <code>GUL</code>. Problemet er at <em>skjermen ikke vet noe om dette</em>. Variabelen kan endre seg hundre ganger uten at en eneste bokstav på siden forandrer seg.</p>
+            <div class="checkpoint notification-box">
+                En vanlig tankefelle: «jeg endret jo <code>aktivSpiller</code>, hvorfor står det fortsatt feil på skjermen?» Svar: variabler i minnet og tekst på skjermen er to forskjellige ting. Vi må alltid <strong>kopiere</strong> tilstanden ut til skjermen selv — den oppdaterer seg ikke av seg selv.
+            </div>
+
+            <h3>Et sted å vise teksten</h3>
+            <p>Først trenger vi et HTML-element å skrive teksten inn i. Vi legger en <code>div</code> med <code>id="turvisning"</code> <strong>rett over brettet</strong> i <code>index.html</code>:</p>
+            <div class="code-example">&lt;body&gt;
+    &lt;h1&gt;Fire på rad&lt;/h1&gt;
+    &lt;div id="turvisning"&gt;Rød sin tur&lt;/div&gt;
+    &lt;div id="brett"&gt;&lt;/div&gt;
+    &lt;div id="melding"&gt;&lt;/div&gt;
+    &lt;script src="spill.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</div>
+            <p>Teksten «Rød sin tur» som står inni taggen er bare en startverdi — JavaScript overtar den med en gang spillet laster.</p>
+
+            <p>For at den skal se ut som en overskrift, legger vi til litt CSS i <code>style.css</code>:</p>
+            <div class="code-example">#turvisning { font-size: 1.5em; font-weight: bold; margin: 10px; }</div>
+
+            <h3>Finn elementet fra JavaScript</h3>
+            <p>Akkurat som vi fant brettet med <code>document.getElementById("brett")</code>, finner vi turvisningen. Legg denne linjen sammen med de andre element-konstantene øverst i <code>spill.js</code>:</p>
+            <div class="code-example">const brettEl = document.getElementById("brett");
+const turvisningEl = document.getElementById("turvisning");
+const meldingEl = document.getElementById("melding");</div>
+            <p>Nå er <code>turvisningEl</code> en peker til tekstlinja. Alt vi skriver inn i den, dukker opp på skjermen.</p>
+
+            <h3><code>textContent</code> — bytt teksten i et element</h3>
+            <p>For å endre teksten i et element bruker vi <code>textContent</code>. Det er som å viske ut alt som står der og skrive noe nytt:</p>
+            <div class="code-example">turvisningEl.textContent = "Hei!";        // nå står det «Hei!»
+turvisningEl.textContent = "Gul sin tur"; // nå står det «Gul sin tur»</div>
+            <p>Vi kan også sette sammen tekst fra flere biter med <code>+</code>:</p>
+            <div class="code-example">const navn = "Rød";
+turvisningEl.textContent = navn + " sin tur";   // «Rød sin tur»</div>
+            <div class="tip notification-box">
+                <code>textContent</code> setter <em>ren tekst</em> — trygt og enkelt. (Det finnes også <code>innerHTML</code>, som vi brukte til å <em>tømme</em> brettet, men det tolker HTML-tagger. Til vanlig tekst er <code>textContent</code> det riktige valget.)
+            </div>
+
+            <h3>Funksjonen <code>oppdaterTurvisning()</code></h3>
+            <p>Nå samler vi det i én liten funksjon. Den leser <code>aktivSpiller</code>, finner riktig navn, og skriver det inn:</p>
+            <div class="code-example">function oppdaterTurvisning() {
+    const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+    turvisningEl.textContent = navn + " sin tur";
+}</div>
+            <p>Linja <code>aktivSpiller === ROD ? "Rød" : "Gul"</code> er en kortform: «hvis <code>aktivSpiller</code> er <code>ROD</code>, bruk <code>"Rød"</code>, ellers bruk <code>"Gul"</code>». Den kalles en <em>betinget verdi</em> (på engelsk <em>ternary</em>). Den kunne vært skrevet som en vanlig <code>if</code>/<code>else</code>, men dette er kortere når vi bare skal velge mellom to verdier.</p>
+
+            <h3>Hvor må funksjonen kalles?</h3>
+            <p>Funksjonen virker ikke av seg selv — den må <strong>kalles</strong> hver gang turen kan ha endret seg. Det er to slike steder:</p>
+            <ol>
+                <li><strong>Inni <code>byttTur()</code></strong> — rett etter at vi har byttet aktiv spiller. Da følger teksten alltid etter trekket.</li>
+                <li><strong>Ved oppstart</strong> — så det står «Rød sin tur» med en gang, før noen har spilt.</li>
+            </ol>
+            <p>Slik blir <code>byttTur()</code> nå — den gjør to ting: bytter spiller, og oppdaterer visningen:</p>
+            <div class="code-example">function byttTur() {
+    aktivSpiller = (aktivSpiller === ROD) ? GUL : ROD;
+    oppdaterTurvisning();
+}</div>
+            <p>Og helt nederst i <code>spill.js</code>, etter at brettet er tegnet, kaller vi den én gang så starttilstanden vises:</p>
+            <div class="code-example">lagBrett();
+tegnBrett();
+oppdaterTurvisning();</div>
+            <div class="checkpoint notification-box">
+                Mønsteret «endre tilstand → kall oppdater-funksjon» kommer igjen og igjen resten av kurset. Hver gang en variabel som vises på skjermen endrer seg, må vi kalle funksjonen som tegner den på nytt.
+            </div>
+
+            <div class="exercise">
+                <h3>Liten øvelse: hvor må kallet stå?</h3>
+                <p>En elev la <code>oppdaterTurvisning()</code> bare ved oppstart, men <strong>ikke</strong> inni <code>byttTur()</code>. Hva ser spilleren på skjermen mens de spiller? Står teksten noen gang riktig?</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>Teksten viser «Rød sin tur» helt fra start — og blir stående der for alltid. Den stemmer kun for det aller første trekket. Etterpå bytter <code>aktivSpiller</code> i minnet, men siden <code>oppdaterTurvisning()</code> aldri kalles igjen, oppdateres aldri teksten. Derfor må kallet stå <strong>inni <code>byttTur()</code></strong> — det er der turen faktisk endrer seg.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg <code>&lt;div id="turvisning"&gt;Rød sin tur&lt;/div&gt;</code> rett over <code>&lt;div id="brett"&gt;</code> i <code>index.html</code>.</li>
+                    <li>Legg <code>#turvisning</code>-regelen i <code>style.css</code>.</li>
+                    <li>Legg <code>const turvisningEl = document.getElementById("turvisning");</code> sammen med de andre element-konstantene i <code>spill.js</code>.</li>
+                    <li>Skriv funksjonen <code>oppdaterTurvisning()</code>.</li>
+                    <li>Kall <code>oppdaterTurvisning()</code> inni <code>byttTur()</code>, og én gang ved oppstart.</li>
+                    <li><strong>Test:</strong> last siden — det skal stå «Rød sin tur». Slipp en brikke — nå skal det stå «Gul sin tur». For hvert trekk bytter teksten.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p><strong><code>index.html</code></strong> (<code>&lt;body&gt;</code>):</p>
+                    <div class="code-example">&lt;body&gt;
+    &lt;h1&gt;Fire på rad&lt;/h1&gt;
+    &lt;div id="turvisning"&gt;Rød sin tur&lt;/div&gt;
+    &lt;div id="brett"&gt;&lt;/div&gt;
+    &lt;div id="melding"&gt;&lt;/div&gt;
+    &lt;script src="spill.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</div>
+                    <p><strong><code>style.css</code></strong>:</p>
+                    <div class="code-example">#turvisning { font-size: 1.5em; font-weight: bold; margin: 10px; }</div>
+                    <p><strong><code>spill.js</code></strong> — element-konstant øverst:</p>
+                    <div class="code-example">const turvisningEl = document.getElementById("turvisning");</div>
+                    <p>Funksjonen, og <code>byttTur()</code> som kaller den:</p>
+                    <div class="code-example">function byttTur() {
+    aktivSpiller = (aktivSpiller === ROD) ? GUL : ROD;
+    oppdaterTurvisning();
+}
+
+function oppdaterTurvisning() {
+    const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+    turvisningEl.textContent = navn + " sin tur";
+}</div>
+                    <p>Og oppstarten nederst i <code>spill.js</code>:</p>
+                    <div class="code-example">lagBrett();
+tegnBrett();
+oppdaterTurvisning();</div>
+                    <p>Nå forteller spillet hele tiden hvem sin tur det er. En liten tekst, men en stor forskjell for spilleren.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg forstår forskjellen på tilstanden <code>aktivSpiller</code> og teksten på skjermen.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har lagt til <code>&lt;div id="turvisning"&gt;</code> i <code>index.html</code> og CSS-en i <code>style.css</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har <code>const turvisningEl = ...</code> og bruker <code>textContent</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg kaller <code>oppdaterTurvisning()</code> inni <code>byttTur()</code> og ved oppstart.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Teksten bytter mellom «Rød sin tur» og «Gul sin tur» for hvert trekk.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Spillet sier nå hvem sin tur det er. I neste leksjon lar vi de fire vinnerbrikkene lyse opp når noen vinner.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul4_les1_turvisning';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 6: Vanskelighetsgrader for KI-en</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 6 · Leksjon 2: Vanskelighetsgrader for KI-en</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Legge til flere vanskelighetsgrader for datamaskinen</li>
+                    <li>Forstå forskjellen mellom «tilfeldig», «grådig» og «se framover»</li>
+                    <li>La KI-en se <strong>to</strong> trekk fram ved å unngå å gi motstanderen en gratis seier</li>
+                    <li>Møte ideen om minimax — uten å måtte mestre den</li>
+                </ul>
+            </div>
+
+            <div class="checkpoint notification-box">
+                Dette er ditt eget prosjekt — <strong>ingen passord-låst fasit</strong> her. Kodebitene under er forslag du bygger videre på. Det fine med en KI er at du selv kan kjenne på om den ble for lett eller for vanskelig, og justere.
+            </div>
+
+            <h2>Fagstoff</h2>
+            <p>I Modul 5 bygget du <code>kiVelgTrekk()</code> i flere trinn: først <strong>vinn hvis du kan</strong>, så <strong>blokker motstanderen</strong>, så <strong>foretrekk midten</strong>. Det er en god, «grådig» KI. Nå skal vi pakke den inn i et vanskelighetsvalg, så spilleren kan velge hvor smart datamaskinen skal være.</p>
+
+            <div class="step-guide">
+                <h3>Steg 1: En variabel og knapper for vanskelighet</h3>
+                <p>Legg en variabel øverst i <code>spill.js</code>, sammen med de andre <code>let</code>-variablene:</p>
+                <div class="code-example">let vanskelighet = "middels";   // "lett", "middels" eller "vanskelig"</div>
+                <p>Legg så til knapper i <code>index.html</code>, ved siden av modus-knappene:</p>
+                <div class="code-example">&lt;div id="vanskelighet"&gt;
+    &lt;button onclick="settVanskelighet('lett')"&gt;Lett&lt;/button&gt;
+    &lt;button onclick="settVanskelighet('middels')"&gt;Middels&lt;/button&gt;
+    &lt;button onclick="settVanskelighet('vanskelig')"&gt;Vanskelig&lt;/button&gt;
+&lt;/div&gt;</div>
+                <p>Og en liten funksjon i <code>spill.js</code>:</p>
+                <div class="code-example">function settVanskelighet(niva) {
+    vanskelighet = niva;
+}</div>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 2: Del KI-en i tre nivåer</h3>
+                <p>Vi lar <code>kiVelgTrekk()</code> velge strategi ut fra <code>vanskelighet</code>. Gi nivåene hver sin funksjon, så blir koden ryddig:</p>
+                <div class="code-example">function kiVelgTrekk() {
+    if (vanskelighet === "lett")      return kiLett();
+    if (vanskelighet === "vanskelig") return kiVanskelig();
+    return kiMiddels();   // standard
+}</div>
+                <p>Den gamle koden din fra Modul 5 (vinn → blokker → midten) blir nå <code>kiMiddels()</code> — bare bytt navnet på funksjonen.</p>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 3: LETT — rent tilfeldig</h3>
+                <p>Det enkleste nivået velger bare en lovlig kolonne i blinde. Dette er akkurat slik KI-en var helt i starten av Modul 5:</p>
+                <div class="code-example">function kiLett() {
+    const valg = gyldigeKolonner();
+    const i = Math.floor(Math.random() * valg.length);
+    return valg[i];
+}</div>
+                <p>Mot dette nivået vinner du nesten alltid — perfekt for nybegynnere eller småsøsken.</p>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 4: MIDDELS — vinn, blokker, midten</h3>
+                <p>Dette er logikken du allerede har. Den ser <strong>ett</strong> trekk fram: den tar en seier hvis den kan, stopper deg hvis du er i ferd med å vinne, og velger ellers midtkolonnen. Til minne, slik ser den ut:</p>
+                <div class="code-example">function kiMiddels() {
+    const valg = gyldigeKolonner();
+    // 1. Vinn hvis mulig
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = GUL;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return kol;
+    }
+    // 2. Blokker motstanderen
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = ROD;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return kol;
+    }
+    // 3. Foretrekk midten
+    const prioritet = [3, 2, 4, 1, 5, 0, 6];
+    for (const kol of prioritet) {
+        if (valg.includes(kol)) return kol;
+    }
+    return valg[0];
+}</div>
+                <div class="tip notification-box">
+                    Legg merke til <strong>make/unmake</strong>-mønsteret: vi legger en brikke (<code>brett[rad][kol] = GUL</code>), sjekker noe, og <em>angrer</em> trekket (<code>brett[rad][kol] = TOM</code>). Vi later bare som — brettet ser uendret ut etterpå. Dette trikset er nøkkelen til neste nivå også.
+                </div>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 5: VANSKELIG — se to trekk fram</h3>
+                <p>Middels-KI-en har en svakhet: noen ganger legger den en brikke som <em>åpner</em> for at DU vinner i ditt neste trekk. En sterkere KI tenker: «hvis jeg spiller her, kan motstanderen da vinne med en gang etterpå? I så fall er trekket dårlig.»</p>
+                <p>Det er to ply (halvtrekk) fram: <strong>mitt trekk</strong>, så <strong>ditt svar</strong>. Her er ideen i pseudokode:</p>
+                <div class="code-example">for hver lovlige kolonne K:
+    legg en GUL brikke i K
+    hvis dette vinner med en gang  -&gt; ta K (kan ikke bli bedre)
+    ellers: kan ROD vinne i SITT neste trekk et eller annet sted?
+        hvis JA  -&gt; marker K som "farlig" (ikke velg den om vi slipper)
+        hvis NEI -&gt; K er et "trygt" trekk
+    angre brikken i K
+
+velg helst et trygt trekk (nærmest midten);
+finnes ingen trygge trekk, ta det minst dårlige</div>
+                <p>Vi trenger en liten hjelper som svarer «kan ROD vinne nå?» — den ligner vinn-løkka, men for ROD:</p>
+                <div class="code-example">function rodHarVinnertrekk() {
+    for (const kol of gyldigeKolonner()) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = ROD;
+        const vinner = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vinner) return true;
+    }
+    return false;
+}</div>
+                <p>Så bygger vi <code>kiVanskelig()</code>. Den bruker fortsatt «vinn» og «blokker» øverst (de er aldri feil), men når den må velge fritt, unngår den de farlige trekkene:</p>
+                <div class="code-example">function kiVanskelig() {
+    const valg = gyldigeKolonner();
+
+    // 1. Vinn hvis mulig (som i middels)
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = GUL;
+        const vant = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vant) return kol;
+    }
+    // 2. Blokker (som i middels)
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = ROD;
+        const vant = sjekkVinner(rad, kol);
+        brett[rad][kol] = TOM;
+        if (vant) return kol;
+    }
+
+    // 3. Finn trygge trekk: de som IKKE gir ROD en gratis seier etterpå
+    const trygge = [];
+    for (const kol of valg) {
+        const rad = finnLedigRad(kol);
+        brett[rad][kol] = GUL;             // lat som vi spiller her
+        const farlig = rodHarVinnertrekk(); // kan ROD vinne rett etter?
+        brett[rad][kol] = TOM;             // angre
+        if (!farlig) trygge.push(kol);
+    }
+
+    // 4. Velg blant de trygge (nærmest midten), ellers et hvilket som helst
+    const prioritet = [3, 2, 4, 1, 5, 0, 6];
+    const kandidater = trygge.length &gt; 0 ? trygge : valg;
+    for (const kol of prioritet) {
+        if (kandidater.includes(kol)) return kol;
+    }
+    return kandidater[0];
+}</div>
+                <ol>
+                    <li>Skriv <code>rodHarVinnertrekk()</code> og <code>kiVanskelig()</code> i <code>spill.js</code>.</li>
+                    <li>Velg «Vanskelig» og spill noen runder. Merker du at den slutter å «forære» deg seire?</li>
+                    <li>Spill «Lett» og «Vanskelig» rett etter hverandre — forskjellen skal være tydelig.</li>
+                </ol>
+                <div class="tip notification-box">
+                    <strong>Videre lesning (ikke påkrevd):</strong> Den «ekte» måten å se mange trekk fram er <em>minimax</em> med <em>alpha-beta-beskjæring</em>. Da later KI-en som den spiller hele spillet til slutt for hvert mulig trekk, antar at motstanderen alltid svarer best mulig, og velger trekket med best utfall. Vår «to ply»-versjon er en lett smakebit på den ideen. Søk gjerne opp «minimax connect four» hvis du vil grave dypere.
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Bonus-utfordringer</h3>
+                <ul>
+                    <li><strong>Statistikk:</strong> Tell hvor ofte hvert nivå slår deg. Lag tre variabler (<code>tap = { lett: 0, middels: 0, vanskelig: 0 }</code>) og oppdater dem i seiers-grenen når KI-en (GUL) vinner. Vis tallene på siden.</li>
+                    <li><strong>Ekte minimax:</strong> Skriv en rekursiv funksjon <code>evaluer(dybde)</code> som later som begge spillere spiller best mulig, med en dybdegrense (f.eks. 4 trekk). Bruk make/unmake-mønsteret i hvert nivå. Dette er en stor, kul utfordring.</li>
+                    <li><strong>Tenketid:</strong> La «Vanskelig» bruke litt lengre <code>setTimeout</code> så det <em>føles</em> som den tenker.</li>
+                </ul>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har en <code>vanskelighet</code>-variabel og knapper for å velge nivå.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har minst to nivåer (f.eks. Lett og Middels) som spiller tydelig forskjellig.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg forstår make/unmake-mønsteret: legg en brikke, sjekk, angre.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har testet nivåene mot meg selv og kjenner forskjellen.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> KI-en din har fått hjernevindinger på flere nivåer!</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul6_les2_vanskelighet';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

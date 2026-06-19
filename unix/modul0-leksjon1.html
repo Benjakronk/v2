@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Hva er terminalen?</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 1: Hva er terminalen og skallet?</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare med egne ord hva en <em>terminal</em> og et <em>skall</em> er</li>
+                    <li>Vite forskjellen på <code>sh</code>, <code>bash</code> og <code>zsh</code></li>
+                    <li>Forstå hvorfor terminalen fortsatt er nyttig i 2026</li>
+                    <li>Vite hva ledeteksten («prompt») prøver å fortelle deg</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>I et grafisk grensesnitt klikker du på ikoner og knapper. I terminalen <strong>skriver du</strong> hva du vil at maskinen skal gjøre. Det høres tungvint ut, men når du først lærer det, går mange ting mye raskere — særlig når du skal gjøre det samme på 100 filer, eller når du sitter på en server uten skjerm.</p>
+
+            <h3>Terminal vs. skall — to ulike ting</h3>
+            <p>Det er nyttig å skille mellom to begreper som ofte rotes sammen:</p>
+            <ul>
+                <li><strong>Terminalen</strong> er <em>vinduet</em> du skriver i. På macOS heter det «Terminal» eller «iTerm». På Linux kan det være «GNOME Terminal», «Konsole», «Alacritty» osv. Vinduet i seg selv gjør ingenting smart — det bare viser tekst og sender tastetrykk videre.</li>
+                <li><strong>Skallet</strong> (engelsk: <em>shell</em>) er <em>programmet</em> som tolker det du skriver og kjører kommandoer. Det er skallet som forstår at <code>ls</code> betyr «list filer».</li>
+            </ul>
+
+            <div class="tip notification-box">
+                Tenk på terminalen som en telefonbokstand, og skallet som personen inne i boksen som plukker opp og snakker med deg. Vinduet er bare boksen.
+            </div>
+
+            <h3>Litt historie i ett avsnitt</h3>
+            <p>Det første utbredte Unix-skallet het <code>sh</code> (Bourne shell, 1977). I 1989 kom <code>bash</code> («Bourne Again SHell») som en gratis erstatter. Senere fikk vi <code>zsh</code>, som er bash med flere finesser. Apple byttet standardskall fra bash til zsh i macOS Catalina (2019), så på en moderne Mac er det <code>zsh</code> som svarer når du åpner Terminal.app. På de fleste Linux-distroer er det fortsatt <code>bash</code>. <strong>Heldigvis er ~99 % av kommandoene i dette kurset helt like i begge skall.</strong> Vi sier «bash» i undervisningen, men du kan gjøre alt i zsh også.</p>
+
+            <div class="warning-box notification-box">
+                Hvis du ser <code>%</code> som ledetekst i stedet for <code>$</code>, kjører du sannsynligvis zsh. Det er helt fint — fortsett som vanlig.
+            </div>
+
+            <h3>Ledeteksten («prompt»)</h3>
+            <p>Når du åpner terminalen, ser du noe slikt:</p>
+            <div class="code-example">elev@laptop:~$ </div>
+            <p>Dette er ledeteksten. Den prøver å si:</p>
+            <ul>
+                <li><code>elev</code> — du er logget inn som brukeren <em>elev</em>.</li>
+                <li><code>@laptop</code> — på maskinen som heter <em>laptop</em>.</li>
+                <li><code>:~</code> — du står i hjemmemappa di (<code>~</code> er en snarvei for hjemmemappa).</li>
+                <li><code>$</code> — skallet er klart for en kommando. (Hadde du vært <em>root</em> ville det stått <code>#</code>.)</li>
+            </ul>
+
+            <h3>Din første kommando</h3>
+            <div class="code-example">echo "Hei, terminal!"</div>
+            <p><code>echo</code> betyr «skriv ut tilbake til meg». Trykk <kbd>Enter</kbd> og se hva som skjer.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Bli kjent med vinduet</h3>
+                <ol>
+                    <li>Åpne terminalen på din maskin.</li>
+                    <li>Skriv <code>echo "Mitt navn er ..."</code> og trykk Enter.</li>
+                    <li>Skriv <code>whoami</code> for å se hvilken bruker du er.</li>
+                    <li>Skriv <code>uname</code> for å se hvilket operativsystem du kjører (<code>Darwin</code> = macOS, <code>Linux</code> = Linux).</li>
+                    <li>Skriv <code>echo $SHELL</code> for å se hvilket skall som faktisk er i bruk.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> echo "Mitt navn er Benjamin"
+<span class="unix-output">Mitt navn er Benjamin</span>
+<span class="unix-prompt">elev@laptop:~$</span> whoami
+<span class="unix-output">elev</span>
+<span class="unix-prompt">elev@laptop:~$</span> uname
+<span class="unix-output">Darwin</span>
+<span class="unix-prompt">elev@laptop:~$</span> echo $SHELL
+<span class="unix-output">/bin/zsh</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Prøv <code>echo "$USER kjører $SHELL på $(uname)"</code>. Hva gjør <code>$(...)</code>?</li>
+                    <li>Skriv <code>history</code> og se hva du har gjort så langt.</li>
+                    <li>Søk på nett: «hvorfor er bash standardskallet på Linux og zsh på macOS?»</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva terminalen og skallet er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet om jeg kjører bash eller zsh.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har kjørt <code>echo</code>, <code>whoami</code> og <code>uname</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg vet hva ledeteksten <code>$</code> betyr.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg er klar for neste leksjon.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul0_les1_intro';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

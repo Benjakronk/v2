@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Hva er SQL?</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 1: Hva er SQL?</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hva en database, tabell, rad og kolonne er</li>
+                    <li>Vite hva SQL er og hva det brukes til</li>
+                    <li>Forstå hva SQLite er — og hvorfor vi bruker det</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Vi tar et steg tilbake fra Flask. Denne modulen handler kun om <strong>databasen</strong>. Når den sitter, kobler vi den til serveren i Modul 4.</p>
+
+            <h3>En database lagrer data i tabeller</h3>
+            <p>Tenk på et regneark: rader nedover, kolonner bortover, og en overskrift på toppen.</p>
+
+            <p>Eksempel: en tabell <code>ting</code> i Skapet:</p>
+            <table class="demo-table">
+                <thead><tr><th>id</th><th>navn</th><th>kategori</th><th>lagt_til</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>Norsk-bok</td><td>bok</td><td>2026-04-01</td></tr>
+                    <tr><td>2</td><td>Gymsko</td><td>klær</td><td>2026-04-03</td></tr>
+                    <tr><td>3</td><td>Matpakke</td><td>mat</td><td>2026-05-05</td></tr>
+                </tbody>
+            </table>
+
+            <ul>
+                <li><strong>Tabell</strong>: hele dette regnearket.</li>
+                <li><strong>Kolonne</strong>: ett felt — f.eks. <code>navn</code>.</li>
+                <li><strong>Rad</strong>: én post — f.eks. en hel linje for «Gymsko».</li>
+                <li><strong>id</strong>: et unikt nummer som identifiserer raden.</li>
+            </ul>
+
+            <h3>SQL = språket for å snakke med databasen</h3>
+            <p>SQL («Structured Query Language») er et lite språk med kommandoer. Vi sier <strong>spørring</strong> (engelsk: <em>query</em>) om en SQL-setning.</p>
+
+            <table class="demo-table">
+                <thead><tr><th>SQL-kommando</th><th>Hva den gjør</th></tr></thead>
+                <tbody>
+                    <tr><td><code>CREATE TABLE</code></td><td>Lag en ny tabell</td></tr>
+                    <tr><td><code>INSERT INTO ...</code></td><td>Legg inn en ny rad</td></tr>
+                    <tr><td><code>SELECT ... FROM ...</code></td><td>Hent rader</td></tr>
+                    <tr><td><code>UPDATE ...</code></td><td>Endre eksisterende rader</td></tr>
+                    <tr><td><code>DELETE FROM ...</code></td><td>Fjern rader</td></tr>
+                </tbody>
+            </table>
+
+            <p>Disse fem dekker 90 % av alt du gjør med databaser.</p>
+
+            <h3>Hva er SQLite?</h3>
+            <p>SQLite er en <strong>fil-basert</strong> database. Hele databasen er én fil på disk — typisk med endelsen <code>.db</code> eller <code>.sqlite</code>.</p>
+            <ul>
+                <li>Ingen installasjon: Python har <code>sqlite3</code> innebygd.</li>
+                <li>Ingen server: ingen prosess som må startes.</li>
+                <li>Begrensning: bare én skriver om gangen — ikke for stor trafikk.</li>
+            </ul>
+            <p>Perfekt for læring, småprosjekter og enkeltbruker-apper. De store (PostgreSQL, MySQL) har egne servere — vi tar ikke det i dette kurset.</p>
+
+            <h3>SQL er case-insensitive</h3>
+            <p>Konvensjonen er å skrive <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code> med store bokstaver — gjør det lettere å se hva som er nøkkelord vs. ditt eget innhold. Men <code>select</code> fungerer like bra.</p>
+
+            <h3>Et lite eksempel — bare for å gi smaken</h3>
+            <p>Hent alle bøker i skapet, sortert alfabetisk:</p>
+            <div class="code-example">SELECT navn FROM ting WHERE kategori = 'bok' ORDER BY navn;</div>
+            <p>Forklart: <em>velg navn-kolonnen fra ting-tabellen, der hvor kategorien er bok, sortert etter navn</em>. Nesten engelsk.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Tankeoppgave (ingen kode)</h3>
+                <ol>
+                    <li>Tenk på Skapet ditt på skolen. List opp 5 ting du har der.</li>
+                    <li>For hver ting, velg en <em>kategori</em> fra: bok, klær, mat, utstyr, annet.</li>
+                    <li>Tegn en tabell med kolonnene <code>id</code>, <code>navn</code>, <code>kategori</code>, og fyll inn de 5 tingene.</li>
+                    <li>Skriv på norsk: «hent alle ting i kategori X». Det skal du oversette til SQL i neste leksjon.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Eksempel:</p>
+                    <table class="demo-table">
+                        <thead><tr><th>id</th><th>navn</th><th>kategori</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Naturfag-bok</td><td>bok</td></tr>
+                            <tr><td>2</td><td>Pennal</td><td>utstyr</td></tr>
+                            <tr><td>3</td><td>Treningstights</td><td>klær</td></tr>
+                            <tr><td>4</td><td>Yoghurt</td><td>mat</td></tr>
+                            <tr><td>5</td><td>Lader</td><td>utstyr</td></tr>
+                        </tbody>
+                    </table>
+                    <p>«Hent alle ting i kategori utstyr» → <code>SELECT * FROM ting WHERE kategori = 'utstyr'</code></p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet hva en tabell, rad og kolonne er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet hva SQL er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet hva SQLite er og hvorfor vi bruker det.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har planlagt mitt eget skap som en tabell.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul3_les1_sql';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

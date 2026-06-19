@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romvesen-invasjonen — Space Invaders med leaderboard</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>👾 Romvesen-invasjonen — Space Invaders med leaderboard</h1>
+            <p>Bygg ditt eget Space Invaders-spill fra bunnen av — med HTML5 canvas, JavaScript, og en Python-server som husker poengsummene.</p>
+        </div>
+
+        <div class="progress-overview">
+            <h2>📊 Din fremgang</h2>
+            <p>Hold styr på hvor langt du har kommet</p>
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="completedLessons">0</div>
+                    <div class="stat-label">Fullførte leksjoner</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalProgress">0%</div>
+                    <div class="stat-label">Total fremgang</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modules-grid">
+
+            <!-- Modul 0 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🚀</div>
+                    <div class="module-title">Modul 0: Kom i gang og canvas</div>
+                    <div class="module-description">Konsept, mappestruktur og første animasjon på lerretet.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul0-leksjon1.html"><span>Hva skal vi bygge?<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les1_konsept">1</span></a></li>
+                        <li class="lesson-item"><a href="modul0-leksjon2.html"><span>Mappestruktur og tomme filer<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les2_oppsett">2</span></a></li>
+                        <li class="lesson-item"><a href="modul0-leksjon3.html"><span>Canvas og koordinatsystem<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les3_lerret">3</span></a></li>
+                        <li class="lesson-item"><a href="modul0-leksjon4.html"><span>Animasjonsløkka<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul0_les4_loop">4</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 1 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🚀</div>
+                    <div class="module-title">Modul 1: Spilleren</div>
+                    <div class="module-description">Et skip som beveger seg og skyter.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul1-leksjon1.html"><span>Tegn skipet<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul1_les1_skip">1</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon2.html"><span>Tastaturet<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul1_les2_tastatur">2</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon3.html"><span>Bevegelse<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul1_les3_bevegelse">3</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon4.html"><span>Skyt kuler<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul1_les4_skyte">4</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon5.html"><span>Rensing og cooldown<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul1_les5_rensing">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 2 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">👽</div>
+                    <div class="module-title">Modul 2: Fiendene</div>
+                    <div class="module-description">Romvesen-formasjonen som beveger seg og skyter tilbake.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul2-leksjon1.html"><span>Formasjon (5x10)<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les1_formasjon">1</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon2.html"><span>Bevegelse og kanter<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les2_bevegelse_fiender">2</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon3.html"><span>Kollisjonsdeteksjon<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul2_les3_kollisjon">3</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon4.html"><span>Fiender skyter<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul2_les4_fiender_skyter">4</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon5.html"><span>Treff på spilleren<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul2_les5_treff_spiller">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 3 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🎮</div>
+                    <div class="module-title">Modul 3: Bølger og spillopplevelse</div>
+                    <div class="module-description">Score, liv, skjermer og polish.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul3-leksjon1.html"><span>Poeng<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul3_les1_score">1</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon2.html"><span>Liv og game over<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul3_les2_liv">2</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon3.html"><span>Bølger<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul3_les3_bolger">3</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon4.html"><span>Start-, pause- og game-over-skjermer<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul3_les4_skjermer">4</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon5.html"><span>Lyd og partikler<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul3_les5_polish">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 4 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🐍</div>
+                    <div class="module-title">Modul 4: Backend — Flask + SQLite</div>
+                    <div class="module-description">En Python-server som husker topplisten.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul4-leksjon1.html"><span>Server-oppsett<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul4_les1_server_oppsett">1</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon2.html"><span>Database og tabell<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul4_les2_db">2</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon3.html"><span>POST /score<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul4_les3_post_score">3</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon4.html"><span>GET /topp10<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul4_les4_get_topp10">4</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon5.html"><span>CORS-feilen og fiksen<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul4_les5_cors_feil">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 5 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🌐</div>
+                    <div class="module-title">Modul 5: Frontend mot API</div>
+                    <div class="module-description">La spillet snakke med din egen server.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul5-leksjon1.html"><span>Navn-input ved game over<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul5_les1_navn_input">1</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon2.html"><span>POST score med fetch<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul5_les2_post_score">2</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon3.html"><span>Vis topplisten<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul5_les3_vis_leaderboard">3</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon4.html"><span>Polish: highlight, animasjon, feilhåndtering<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul5_les4_polish">4</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 6 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🎨</div>
+                    <div class="module-title">Modul 6: Sluttprosjekt</div>
+                    <div class="module-description">Gjør spillet til ditt eget — guidet, men uten fasit.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul6-leksjon1.html"><span>Egne bølger<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul6_les1_egne_bolger">1</span></a></li>
+                        <li class="lesson-item"><a href="modul6-leksjon2.html"><span>Personaliser stilen<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul6_les2_stil">2</span></a></li>
+                        <li class="lesson-item"><a href="modul6-leksjon3.html"><span>README og bruksanvisning<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul6_les3_readme">3</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    </div>
+
+    <script src="lesson.js"></script>
+    <script>
+        function refreshProgress() {
+            const statusEls = document.querySelectorAll('.lesson-status[data-lesson]');
+            let total = statusEls.length;
+            let done = 0;
+            const moduleCounters = {};
+            statusEls.forEach(el => {
+                const id = el.getAttribute('data-lesson');
+                const moduleKey = id.split('_')[0];
+                moduleCounters[moduleKey] = (moduleCounters[moduleKey] || 0) + 1;
+                const isDone = localStorage.getItem(`inv_${id}_completed`) === 'true';
+                if (isDone) {
+                    el.classList.add('completed');
+                    el.textContent = '✓';
+                    done++;
+                } else {
+                    el.classList.remove('completed');
+                    if (el.textContent === '✓' || el.textContent.trim() === '') {
+                        el.textContent = String(moduleCounters[moduleKey]);
+                    }
+                }
+            });
+            document.getElementById('completedLessons').textContent = done;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('totalProgress').textContent = pct + '%';
+        }
+        window.addEventListener('load', refreshProgress);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshProgress(); });
+    </script>
+    <script src="../shared/courses.js"></script>
+    <script src="../shared/progression.js"></script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+{
+  "modules": [
+    {
+      "title": "Print og utskrift",
+      "lessons": [
+        {
+          "id": "print_01",
+          "t": "Print 01 – Glemte anførselstegn",
+          "f": "print-01.html"
+        },
+        {
+          "id": "print_02",
+          "t": "Print 02 – Mangler parentes",
+          "f": "print-02.html"
+        },
+        {
+          "id": "print_03",
+          "t": "Print 03 – Sitattegn som ikke passer sammen",
+          "f": "print-03.html"
+        },
+        {
+          "id": "print_04",
+          "t": "Print 04 – Stor forbokstav",
+          "f": "print-04.html"
+        },
+        {
+          "id": "print_05",
+          "t": "Print 05 – Glemt komma",
+          "f": "print-05.html"
+        },
+        {
+          "id": "print_06",
+          "t": "Print 06 – To setninger på én linje",
+          "f": "print-06.html"
+        },
+        {
+          "id": "print_07",
+          "t": "Print 07 – Anførselstegn inni teksten",
+          "f": "print-07.html"
+        },
+        {
+          "id": "print_08",
+          "t": "Print 08 – Glemte f-en i f-streng",
+          "f": "print-08.html"
+        },
+        {
+          "id": "print_09",
+          "t": "Print 09 – Feil skilletegn",
+          "f": "print-09.html"
+        },
+        {
+          "id": "print_10",
+          "t": "Print 10 – Ny linje inni teksten",
+          "f": "print-10.html"
+        },
+        {
+          "id": "print_boss",
+          "t": "Print – Boss: Kvitteringen",
+          "f": "print-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Variabler og tall",
+      "lessons": [
+        {
+          "id": "variabler_01",
+          "t": "Variabler 01 – Brukt før den er laget",
+          "f": "variabler-01.html"
+        },
+        {
+          "id": "variabler_02",
+          "t": "Variabler 02 – Tekst pluss tall",
+          "f": "variabler-02.html"
+        },
+        {
+          "id": "variabler_03",
+          "t": "Variabler 03 – Tall som ble tekst",
+          "f": "variabler-03.html"
+        },
+        {
+          "id": "variabler_04",
+          "t": "Variabler 04 – Heltall eller desimaltall?",
+          "f": "variabler-04.html"
+        },
+        {
+          "id": "variabler_05",
+          "t": "Variabler 05 – Feilstavet variabelnavn",
+          "f": "variabler-05.html"
+        },
+        {
+          "id": "variabler_06",
+          "t": "Variabler 06 – Tilordning baklengs",
+          "f": "variabler-06.html"
+        },
+        {
+          "id": "variabler_07",
+          "t": "Variabler 07 – Endringen ble ikke lagret",
+          "f": "variabler-07.html"
+        },
+        {
+          "id": "variabler_08",
+          "t": "Variabler 08 – Rar desimalhale",
+          "f": "variabler-08.html"
+        },
+        {
+          "id": "variabler_09",
+          "t": "Variabler 09 – Regnestykket ble til tekst",
+          "f": "variabler-09.html"
+        },
+        {
+          "id": "variabler_10",
+          "t": "Variabler 10 – Desimaltall der vi vil ha heltall",
+          "f": "variabler-10.html"
+        },
+        {
+          "id": "variabler_boss",
+          "t": "Variabler – Boss: Handlekurven",
+          "f": "variabler-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Strenger (tekst)",
+      "lessons": [
+        {
+          "id": "strenger_01",
+          "t": "Strenger 01 – Tekst pluss tall",
+          "f": "strenger-01.html"
+        },
+        {
+          "id": "strenger_02",
+          "t": "Strenger 02 – Metode uten parentes",
+          "f": "strenger-02.html"
+        },
+        {
+          "id": "strenger_03",
+          "t": "Strenger 03 – Indeks utenfor teksten",
+          "f": "strenger-03.html"
+        },
+        {
+          "id": "strenger_04",
+          "t": "Strenger 04 – Glemte f-en i f-streng",
+          "f": "strenger-04.html"
+        },
+        {
+          "id": "strenger_05",
+          "t": "Strenger 05 – Endringen ble ikke lagret",
+          "f": "strenger-05.html"
+        },
+        {
+          "id": "strenger_06",
+          "t": "Strenger 06 – Manglende mellomrom",
+          "f": "strenger-06.html"
+        },
+        {
+          "id": "strenger_07",
+          "t": "Strenger 07 – Hermetegn som ikke passer sammen",
+          "f": "strenger-07.html"
+        },
+        {
+          "id": "strenger_08",
+          "t": "Strenger 08 – len uten parentes",
+          "f": "strenger-08.html"
+        },
+        {
+          "id": "strenger_09",
+          "t": "Strenger 09 – Stor og liten bokstav",
+          "f": "strenger-09.html"
+        },
+        {
+          "id": "strenger_10",
+          "t": "Strenger 10 – Gjenta tekst med tall",
+          "f": "strenger-10.html"
+        },
+        {
+          "id": "strenger_boss",
+          "t": "Strenger – Boss: Brukernavn",
+          "f": "strenger-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Input fra brukeren",
+      "lessons": [
+        {
+          "id": "input_01",
+          "t": "Input 01 – Legge til på et svar",
+          "f": "input-01.html"
+        },
+        {
+          "id": "input_02",
+          "t": "Input 02 – input uten parentes",
+          "f": "input-02.html"
+        },
+        {
+          "id": "input_03",
+          "t": "Input 03 – Glemte å lagre svaret",
+          "f": "input-03.html"
+        },
+        {
+          "id": "input_04",
+          "t": "Input 04 – Sammenligne tall som tekst",
+          "f": "input-04.html"
+        },
+        {
+          "id": "input_05",
+          "t": "Input 05 – Mangler ledetekst",
+          "f": "input-05.html"
+        },
+        {
+          "id": "input_06",
+          "t": "Input 06 – Desimaltall fra input",
+          "f": "input-06.html"
+        },
+        {
+          "id": "input_07",
+          "t": "Input 07 – Ekstra mellomrom",
+          "f": "input-07.html"
+        },
+        {
+          "id": "input_08",
+          "t": "Input 08 – To input i feil rekkefølge",
+          "f": "input-08.html"
+        },
+        {
+          "id": "input_09",
+          "t": "Input 09 – Brukt før input ble kjørt",
+          "f": "input-09.html"
+        },
+        {
+          "id": "input_10",
+          "t": "Input 10 – Glemte int på det ene tallet",
+          "f": "input-10.html"
+        },
+        {
+          "id": "input_boss",
+          "t": "Input – Boss: Alder neste år",
+          "f": "input-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "If-test og vilkår",
+      "lessons": [
+        {
+          "id": "if_01",
+          "t": "If-test 01 – Ett likhetstegn",
+          "f": "if-01.html"
+        },
+        {
+          "id": "if_02",
+          "t": "If-test 02 – Glemte kolon",
+          "f": "if-02.html"
+        },
+        {
+          "id": "if_03",
+          "t": "If-test 03 – Mangler innrykk",
+          "f": "if-03.html"
+        },
+        {
+          "id": "if_04",
+          "t": "If-test 04 – Else med betingelse",
+          "f": "if-04.html"
+        },
+        {
+          "id": "if_05",
+          "t": "If-test 05 – And eller or?",
+          "f": "if-05.html"
+        },
+        {
+          "id": "if_06",
+          "t": "If-test 06 – Tall sammenlignet med tekst",
+          "f": "if-06.html"
+        },
+        {
+          "id": "if_07",
+          "t": "If-test 07 – Glemte grensetilfellet",
+          "f": "if-07.html"
+        },
+        {
+          "id": "if_08",
+          "t": "If-test 08 – Gren som aldri nås",
+          "f": "if-08.html"
+        },
+        {
+          "id": "if_09",
+          "t": "If-test 09 – Glemte else",
+          "f": "if-09.html"
+        },
+        {
+          "id": "if_10",
+          "t": "If-test 10 – Glemte not (negasjon)",
+          "f": "if-10.html"
+        },
+        {
+          "id": "if_boss",
+          "t": "If-test – Boss: Karakter",
+          "f": "if-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Løkker (for og while)",
+      "lessons": [
+        {
+          "id": "lokke_01",
+          "t": "Løkke 01 – Teller fra feil sted",
+          "f": "lokke-01.html"
+        },
+        {
+          "id": "lokke_02",
+          "t": "Løkke 02 – Uendelig løkke",
+          "f": "lokke-02.html"
+        },
+        {
+          "id": "lokke_03",
+          "t": "Løkke 03 – Mangler innrykk",
+          "f": "lokke-03.html"
+        },
+        {
+          "id": "lokke_04",
+          "t": "Løkke 04 – Glemte kolon",
+          "f": "lokke-04.html"
+        },
+        {
+          "id": "lokke_05",
+          "t": "Løkke 05 – Tar ikke med siste tall",
+          "f": "lokke-05.html"
+        },
+        {
+          "id": "lokke_06",
+          "t": "Løkke 06 – Summen nullstilles hele tiden",
+          "f": "lokke-06.html"
+        },
+        {
+          "id": "lokke_07",
+          "t": "Løkke 07 – Summen finnes ikke ennå",
+          "f": "lokke-07.html"
+        },
+        {
+          "id": "lokke_08",
+          "t": "Løkke 08 – Går gjennom en tekst",
+          "f": "lokke-08.html"
+        },
+        {
+          "id": "lokke_09",
+          "t": "Løkke 09 – Print utenfor løkka",
+          "f": "lokke-09.html"
+        },
+        {
+          "id": "lokke_10",
+          "t": "Løkke 10 – Feil variabel i løkka",
+          "f": "lokke-10.html"
+        },
+        {
+          "id": "lokke_boss",
+          "t": "Løkker – Boss: Gangetabellen",
+          "f": "lokke-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Lister",
+      "lessons": [
+        {
+          "id": "lister_01",
+          "t": "Lister 01 – Henter et element som ikke finnes",
+          "f": "lister-01.html"
+        },
+        {
+          "id": "lister_02",
+          "t": "Lister 02 – Vil ha det første elementet",
+          "f": "lister-02.html"
+        },
+        {
+          "id": "lister_03",
+          "t": "Lister 03 – Lista ble borte",
+          "f": "lister-03.html"
+        },
+        {
+          "id": "lister_04",
+          "t": "Lister 04 – Teller elementene",
+          "f": "lister-04.html"
+        },
+        {
+          "id": "lister_05",
+          "t": "Lister 05 – Feil parenteser",
+          "f": "lister-05.html"
+        },
+        {
+          "id": "lister_06",
+          "t": "Lister 06 – Skriver lista i stedet for elementet",
+          "f": "lister-06.html"
+        },
+        {
+          "id": "lister_07",
+          "t": "Lister 07 – Summen blir feil",
+          "f": "lister-07.html"
+        },
+        {
+          "id": "lister_08",
+          "t": "Lister 08 – Legger til med pluss",
+          "f": "lister-08.html"
+        },
+        {
+          "id": "lister_09",
+          "t": "Lister 09 – Sortering ble borte",
+          "f": "lister-09.html"
+        },
+        {
+          "id": "lister_10",
+          "t": "Lister 10 – Henter det siste elementet",
+          "f": "lister-10.html"
+        },
+        {
+          "id": "lister_boss",
+          "t": "Lister – Boss: Poengtavle",
+          "f": "lister-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Funksjoner",
+      "lessons": [
+        {
+          "id": "funksjon_01",
+          "t": "Funksjoner 01 – Svaret kommer aldri ut",
+          "f": "funksjon-01.html"
+        },
+        {
+          "id": "funksjon_02",
+          "t": "Funksjoner 02 – Funksjonen kjører ikke",
+          "f": "funksjon-02.html"
+        },
+        {
+          "id": "funksjon_03",
+          "t": "Funksjoner 03 – Mangler kolon",
+          "f": "funksjon-03.html"
+        },
+        {
+          "id": "funksjon_04",
+          "t": "Funksjoner 04 – Mangler innrykk",
+          "f": "funksjon-04.html"
+        },
+        {
+          "id": "funksjon_05",
+          "t": "Funksjoner 05 – Feil antall argumenter",
+          "f": "funksjon-05.html"
+        },
+        {
+          "id": "funksjon_06",
+          "t": "Funksjoner 06 – Variabel utenfor funksjonen",
+          "f": "funksjon-06.html"
+        },
+        {
+          "id": "funksjon_07",
+          "t": "Funksjoner 07 – Mangler return",
+          "f": "funksjon-07.html"
+        },
+        {
+          "id": "funksjon_08",
+          "t": "Funksjoner 08 – Kalt før den finnes",
+          "f": "funksjon-08.html"
+        },
+        {
+          "id": "funksjon_09",
+          "t": "Funksjoner 09 – Skriver ut i stedet for å returnere",
+          "f": "funksjon-09.html"
+        },
+        {
+          "id": "funksjon_10",
+          "t": "Funksjoner 10 – Feilstavet i kallet",
+          "f": "funksjon-10.html"
+        },
+        {
+          "id": "funksjon_boss",
+          "t": "Funksjoner – Boss: Areal",
+          "f": "funksjon-boss.html"
+        }
+      ]
+    },
+    {
+      "title": "Kodeoppgaver (prosjekter)",
+      "lessons": [
+        {
+          "id": "prosjekt_tallspill",
+          "t": "Prosjekt: Tallspillet",
+          "f": "prosjekt-tallspill.html"
+        },
+        {
+          "id": "prosjekt_karakter",
+          "t": "Prosjekt: Karakterkalkulator",
+          "f": "prosjekt-karakter.html"
+        },
+        {
+          "id": "prosjekt_quiz",
+          "t": "Prosjekt: Quiz",
+          "f": "prosjekt-quiz.html"
+        }
+      ]
+    }
+  ]
+}

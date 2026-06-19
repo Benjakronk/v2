@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: Liste innhold</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 2: Liste innhold</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Liste filer og mapper med <code>ls</code></li>
+                    <li>Bruke flaggene <code>-l</code>, <code>-a</code>, <code>-h</code></li>
+                    <li>Sortere etter tid og størrelse</li>
+                    <li>Vite hva «skjulte filer» er</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>I forrige leksjon lærte du å bevege deg mellom mapper. Nå skal vi se hva som ligger <em>inni</em> mappa.</p>
+
+            <h3>Den enkle <code>ls</code></h3>
+            <div class="code-example">ls
+ls Documents
+ls /etc</div>
+            <p>Med ingen argumenter lister <code>ls</code> innholdet i nåværende mappe. Med en sti, lister den innholdet i den mappa.</p>
+
+            <h3>Detaljert visning: <code>ls -l</code></h3>
+            <div class="code-example">ls -l</div>
+            <p>Gir én rad per fil med en hel del informasjon:</p>
+            <div class="unix-terminal"><span class="unix-output">-rw-r--r--  1 elev  staff   1234 May  6 10:14 oppgave.txt
+drwxr-xr-x  3 elev  staff     96 May  6 09:02 Bilder
+-rwxr-xr-x  1 elev  staff    512 May  4 15:30 skript.sh</span></div>
+            <p>Kolonnene fra venstre er: tilganger (mer om dette i Modul 4), antall lenker, eier, gruppe, størrelse i bytes, dato sist endret, og navn. Første tegn er <code>d</code> hvis det er en mappe, <code>-</code> hvis det er en fil.</p>
+
+            <h3>Skjulte filer: <code>ls -a</code></h3>
+            <p>I Unix er en fil «skjult» hvis navnet starter med punktum. Standard <code>ls</code> viser dem ikke. Bruk <code>-a</code> (<em>all</em>) for å se dem også:</p>
+            <div class="code-example">ls -a
+ls -la    # kombinert med -l</div>
+
+            <div class="tip notification-box">
+                Du kan stable flagg: <code>ls -lah</code> = <code>-l</code> + <code>-a</code> + <code>-h</code>. <code>-h</code> betyr «human readable» og gjør at størrelser vises som <code>1.2K</code>, <code>4.0M</code> osv. i stedet for rå bytes.
+            </div>
+
+            <h3>Sortering</h3>
+            <div class="code-example">ls -lt          # nyeste først (sort by time)
+ls -ltr         # eldste først (reverse)
+ls -lS          # størst først (sort by size)
+ls -lSr         # minst først</div>
+
+            <h3>Filtrer med wildcards</h3>
+            <p>Stjernen <code>*</code> matcher hva som helst. Spørsmålstegn <code>?</code> matcher ett tegn.</p>
+            <div class="code-example">ls *.txt        # alle .txt-filer
+ls bilde-?.jpg  # bilde-1.jpg, bilde-A.jpg, men ikke bilde-12.jpg
+ls -l ~/Down*   # alt som starter med "Down" i hjemmemappa</div>
+
+            <div class="warning-box notification-box">
+                På macOS bruker <code>ls</code> BSD-versjonen som har litt andre flagg enn GNU-<code>ls</code> på Linux. <code>-l</code>, <code>-a</code>, <code>-h</code>, <code>-t</code>, <code>-S</code> fungerer likt på begge. Hvis du vil ha farger på macOS: <code>ls -G</code>. På Linux: <code>ls --color</code>.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Utforsk hjemmemappa</h3>
+                <ol>
+                    <li>Gå til hjemmemappa med <code>cd ~</code>.</li>
+                    <li>Kjør en vanlig <code>ls</code>.</li>
+                    <li>Kjør <code>ls -l</code> og les av størrelsene.</li>
+                    <li>Kjør <code>ls -lah</code>. Hvor mange skjulte filer ligger i hjemmemappa? Kjenner du igjen noen?</li>
+                    <li>Sortér etter dato med <code>ls -lt</code> — hvilken fil er nyest?</li>
+                    <li>List alle <code>.txt</code>-filer i hjemmemappa: <code>ls *.txt</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> ls
+<span class="unix-output">Desktop  Documents  Downloads  Music  Pictures</span>
+<span class="unix-prompt">elev@laptop:~$</span> ls -l
+<span class="unix-output">drwxr-xr-x  4 elev  staff   128 May  4 09:02 Desktop
+drwxr-xr-x  6 elev  staff   192 May  6 10:14 Documents
+...</span>
+<span class="unix-prompt">elev@laptop:~$</span> ls -lah
+<span class="unix-output">total 24
+drwxr-xr-x  12 elev  staff   384B May  6 10:14 .
+drwxr-xr-x   5 root  admin   160B Apr  1  2025 ..
+-rw-------   1 elev  staff   3.4K May  6 09:02 .bash_history
+-rw-r--r--   1 elev  staff   807B Apr  1  2025 .bashrc
+-rw-r--r--   1 elev  staff   220B Apr  1  2025 .zshrc
+drwxr-xr-x   4 elev  staff   128B May  4 09:02 Desktop
+...</span>
+<span class="unix-prompt">elev@laptop:~$</span> ls -lt
+<span class="unix-output">drwxr-xr-x  6 elev  staff   192 May  6 10:14 Documents
+drwxr-xr-x  4 elev  staff   128 May  4 09:02 Desktop
+...</span>
+<span class="unix-prompt">elev@laptop:~$</span> ls *.txt
+<span class="unix-output">notater.txt  oppgave.txt</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Hva skjer hvis du kjører <code>ls</code> i en tom mappe?</li>
+                    <li>Lag et alias i <code>~/.bashrc</code> eller <code>~/.zshrc</code>: <code>alias ll='ls -lah'</code>. (Vi kommer tilbake til alias.)</li>
+                    <li>Prøv <code>ls -R</code>. Hva betyr <em>R</em>?</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har kjørt <code>ls</code> i flere mapper.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>ls -l</code> og forstår kolonnene.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har sett skjulte filer med <code>ls -a</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har sortert med <code>-t</code> eller <code>-S</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har brukt <code>*</code> for å filtrere filer.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul1_les2_liste';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

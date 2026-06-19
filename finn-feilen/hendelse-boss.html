@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Hendelser 11 – BOSS: Tre feil!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #100800;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #1e1000;
+      border: 2px solid #ffb300;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 640px;
+      width: 100%;
+      margin-bottom: 32px;
+      box-shadow: 0 0 28px rgba(255,179,0,0.15);
+    }
+    .oppgave-boks h2 { color: #ffb300; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.7; }
+    .oppgave-boks ul { line-height: 2.2; }
+    code {
+      background: #120d00;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ffe082;
+    }
+    h1 { color: #ffb300; font-size: 2rem; margin-bottom: 4px; }
+    .undertittel { color: #554400; margin-bottom: 28px; }
+    .panel {
+      background: #1e1000;
+      border: 1px solid #3a2800;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 580px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+    .panel h3 { color: #ffb300; margin-top: 0; }
+    .panel p   { margin: 4px 0 12px; font-size: 0.95rem; color: #887755; }
+    button {
+      background-color: #f57f17;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 6px 6px 0 0;
+    }
+    select {
+      padding: 10px 14px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 2px solid #f57f17;
+      background: #120d00;
+      color: #eee;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .kort {
+      background: #2a1800;
+      border: 2px solid #f57f17;
+      border-radius: 10px;
+      padding: 16px 24px;
+      display: inline-block;
+      cursor: pointer;
+      margin-top: 8px;
+      user-select: none;
+    }
+    .svar {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      min-height: 28px;
+      color: #ffe082;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🔥 Hendelser 11 – BOSS: Tre feil!</h2>
+    <p>
+      En markedsplass har tre paneler – alle tre hendelsene er ødelagt.
+      Finn og fiks <strong>tre feil</strong>.
+    </p>
+    <ul>
+      <li>🐛 <strong>Panel 1:</strong> Knappen reagerer ikke på klikk</li>
+      <li>🐛 <strong>Panel 2:</strong> Info forsvinner ikke når musen flyttes vekk</li>
+      <li>🐛 <strong>Panel 3:</strong> Nedtrekkslisten reagerer ikke på valg</li>
+    </ul>
+    <p>💡 Bruk det du lærte i oppgave 01, 03 og 10.</p>
+  </div>
+
+  <h1>🏪 Markedsplassen</h1>
+  <p class="undertittel">Kjøp, selg og utforsk</p>
+
+  <!-- PANEL 1: onlick i stedet for onclick -->
+  <div class="panel">
+    <h3>🛒 Panel 1 – Legg i handlekurv</h3>
+    <p>Skal legge varen i handlekurven når du klikker</p>
+    <button onlick="leggIKurv()">Legg i kurv</button>
+    <div id="kurv-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 2: onmouseout kaller feil funksjon -->
+  <div class="panel">
+    <h3>🏷️ Panel 2 – Prisinfo</h3>
+    <p>Hold musen over for å se pris – info skal forsvinne når du flytter musen vekk</p>
+    <div class="kort"
+      onmouseover="visPris()"
+      onmouseout="visPris()">
+      🧣 Skjerf
+    </div>
+    <div id="pris-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 3: onchange mangler -->
+  <div class="panel">
+    <h3>📦 Panel 3 – Velg størrelse</h3>
+    <p>Velg størrelse for å se lagerstatus</p>
+    <select>
+      <option value="">-- Velg størrelse --</option>
+      <option value="s">S</option>
+      <option value="m">M</option>
+      <option value="l">L</option>
+      <option value="xl">XL</option>
+    </select>
+    <div id="lager-ut" class="svar"></div>
+  </div>
+
+  <script>
+    // PANEL 1
+    function leggIKurv() {
+      document.getElementById("kurv-ut").innerText = "✅ Lagt i handlekurven!";
+    }
+
+    // PANEL 2
+    function visPris() {
+      document.getElementById("pris-ut").innerText = "💰 Pris: 299 kr";
+    }
+    function skjulPris() {
+      document.getElementById("pris-ut").innerText = "";
+    }
+
+    // PANEL 3
+    function velgStørrelse(valg) {
+      const lager = { s: "✅ S: 12 på lager", m: "✅ M: 3 på lager", l: "❌ L: Utsolgt", xl: "✅ XL: 8 på lager" };
+      document.getElementById("lager-ut").innerText = lager[valg] || "";
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Hendelser 11 – BOSS: Tre feil!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #100800;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    .oppgave-boks {
+      background: #1e1000;
+      border: 2px solid #ffb300;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 640px;
+      width: 100%;
+      margin-bottom: 32px;
+      box-shadow: 0 0 28px rgba(255,179,0,0.15);
+    }
+    .oppgave-boks h2 { color: #ffb300; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.7; }
+    .oppgave-boks ul { line-height: 2.2; }
+    code {
+      background: #120d00;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      color: #ffe082;
+    }
+    h1 { color: #ffb300; font-size: 2rem; margin-bottom: 4px; }
+    .undertittel { color: #554400; margin-bottom: 28px; }
+    .panel {
+      background: #1e1000;
+      border: 1px solid #3a2800;
+      border-radius: 10px;
+      padding: 20px 24px;
+      max-width: 580px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+    .panel h3 { color: #ffb300; margin-top: 0; }
+    .panel p   { margin: 4px 0 12px; font-size: 0.95rem; color: #887755; }
+    button {
+      background-color: #f57f17;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 6px 6px 0 0;
+    }
+    select {
+      padding: 10px 14px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 2px solid #f57f17;
+      background: #120d00;
+      color: #eee;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .kort {
+      background: #2a1800;
+      border: 2px solid #f57f17;
+      border-radius: 10px;
+      padding: 16px 24px;
+      display: inline-block;
+      cursor: pointer;
+      margin-top: 8px;
+      user-select: none;
+    }
+    .svar {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      min-height: 28px;
+      color: #ffe082;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🔥 Hendelser 11 – BOSS: Tre feil!</h2>
+    <p>
+      En markedsplass har tre paneler – alle tre hendelsene er ødelagt.
+      Finn og fiks <strong>tre feil</strong>.
+    </p>
+    <ul>
+      <li>🐛 <strong>Panel 1:</strong> Knappen reagerer ikke på klikk</li>
+      <li>🐛 <strong>Panel 2:</strong> Info forsvinner ikke når musen flyttes vekk</li>
+      <li>🐛 <strong>Panel 3:</strong> Nedtrekkslisten reagerer ikke på valg</li>
+    </ul>
+    <p>💡 Bruk det du lærte i oppgave 01, 03 og 10.</p>
+  </div>
+
+  <h1>🏪 Markedsplassen</h1>
+  <p class="undertittel">Kjøp, selg og utforsk</p>
+
+  <!-- PANEL 1: onlick i stedet for onclick -->
+  <div class="panel">
+    <h3>🛒 Panel 1 – Legg i handlekurv</h3>
+    <p>Skal legge varen i handlekurven når du klikker</p>
+    <button onlick="leggIKurv()">Legg i kurv</button>
+    <div id="kurv-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 2: onmouseout kaller feil funksjon -->
+  <div class="panel">
+    <h3>🏷️ Panel 2 – Prisinfo</h3>
+    <p>Hold musen over for å se pris – info skal forsvinne når du flytter musen vekk</p>
+    <div class="kort"
+      onmouseover="visPris()"
+      onmouseout="visPris()">
+      🧣 Skjerf
+    </div>
+    <div id="pris-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 3: onchange mangler -->
+  <div class="panel">
+    <h3>📦 Panel 3 – Velg størrelse</h3>
+    <p>Velg størrelse for å se lagerstatus</p>
+    <select>
+      <option value="">-- Velg størrelse --</option>
+      <option value="s">S</option>
+      <option value="m">M</option>
+      <option value="l">L</option>
+      <option value="xl">XL</option>
+    </select>
+    <div id="lager-ut" class="svar"></div>
+  </div>
+
+  <script>
+    // PANEL 1
+    function leggIKurv() {
+      document.getElementById("kurv-ut").innerText = "✅ Lagt i handlekurven!";
+    }
+
+    // PANEL 2
+    function visPris() {
+      document.getElementById("pris-ut").innerText = "💰 Pris: 299 kr";
+    }
+    function skjulPris() {
+      document.getElementById("pris-ut").innerText = "";
+    }
+
+    // PANEL 3
+    function velgStørrelse(valg) {
+      const lager = { s: "✅ S: 12 på lager", m: "✅ M: 3 på lager", l: "❌ L: Utsolgt", xl: "✅ XL: 8 på lager" };
+      document.getElementById("lager-ut").innerText = lager[valg] || "";
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg klarte boss-utfordringen «Hendelser 11 – BOSS: Tre feil!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='hendelse_boss';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

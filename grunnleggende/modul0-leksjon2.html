@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0 · Leksjon 2: Kode og programmeringsspråk</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 2: Kode og programmeringsspråk</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare hva <strong>kildekode</strong> er</li>
+                    <li>Vite hva et <strong>programmeringsspråk</strong> er</li>
+                    <li>Forstå hva <strong>syntaks</strong> er</li>
+                    <li>Kjenne forskjellen på <strong>høynivå-</strong> og <strong>lavnivåspråk</strong></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>I forrige leksjon lærte du at et program er en samling instruksjoner.
+            Men hvordan ser disse instruksjonene egentlig ut når vi skriver dem? Svaret er
+            <strong>kode</strong>.</p>
+
+            <h3>Hva er kode?</h3>
+            <p><strong>Kode</strong>, eller <strong>kildekode</strong>, er rett og slett teksten programmereren
+            skriver. Det er selve instruksjonene — ord, tall og tegn satt sammen på en bestemt måte.
+            Når du skriver kode, skriver du beskjeder til datamaskinen om hva den skal gjøre.</p>
+
+            <h3>Programmeringsspråk</h3>
+            <p>Vi kan ikke skrive kode på helt vanlig norsk, for da forstår ikke maskinen oss.
+            I stedet bruker vi et <strong>programmeringsspråk</strong> — et språk med faste ord og
+            faste regler som maskinen kan forstå. Det finnes mange ulike språk, akkurat som det
+            finnes mange menneskespråk. Noen kjente eksempler er <strong>Python</strong> og
+            <strong>JavaScript</strong>.</p>
+
+            <h3>Syntaks — kodens grammatikk</h3>
+            <p>Hvert programmeringsspråk har en <strong>syntaks</strong>. Det er reglene for hvordan
+            koden må skrives for at maskinen skal forstå den. Du kan tenke på syntaks som
+            grammatikken i et språk. Akkurat som et komma eller en stor bokstav kan endre meningen
+            i en norsk setning, kan ett eneste feilplassert tegn gjøre at koden ikke virker i det
+            hele tatt.</p>
+
+            <div class="analogy">Syntaks er som en postadresse. Skriver du gatenavnet og
+            husnummeret riktig, kommer brevet fram. Bytter du om på et par sifre, havner det helt
+            feil — selv om du «mente» riktig.</div>
+
+            <h3>Høynivå- og lavnivåspråk</h3>
+            <p>Programmeringsspråk deles ofte inn etter hvor nær de ligger menneskespråk.</p>
+            <ul>
+                <li><strong>Høynivåspråk</strong> ligner mye på menneskespråk og er lett for oss å
+                lese og skrive. Python er et godt eksempel.</li>
+                <li><strong>Lavnivåspråk</strong> ligger nært det maskinen faktisk gjør inni seg.
+                Det er kraftig, men vanskelig for mennesker å lese.</li>
+            </ul>
+
+            <div class="code-example">Den samme beskjeden, på to «nivåer»:
+
+Høynivå (lett for mennesker):
+    skriv "Hei!"
+
+Lavnivå (nært maskinen):
+    last register 1 med adressen til teksten
+    kall utskrift-rutinen
+    ...og mange flere små steg</div>
+
+            <div class="tip"><strong>Tips:</strong> De fleste begynner med et høynivåspråk, fordi
+            det ligner mest på vanlig språk og er lettest å forstå.</div>
+
+            <div class="ordbok">
+                <h3>📖 Nye ord i denne leksjonen</h3>
+                <dl>
+                    <dt>Kode / kildekode <span class="en">(source code)</span></dt>
+                    <dd>Teksten programmereren skriver — selve instruksjonene i et program.</dd>
+
+                    <dt>Programmeringsspråk <span class="en">(programming language)</span></dt>
+                    <dd>Et språk med faste ord og regler som brukes til å skrive kode, f.eks. Python eller JavaScript.</dd>
+
+                    <dt>Syntaks <span class="en">(syntax)</span></dt>
+                    <dd>Reglene for hvordan kode må skrives for at maskinen skal forstå den — kodens grammatikk.</dd>
+
+                    <dt>Høynivåspråk <span class="en">(high-level language)</span></dt>
+                    <dd>Et språk som ligner menneskespråk og er lett for oss å lese.</dd>
+
+                    <dt>Lavnivåspråk <span class="en">(low-level language)</span></dt>
+                    <dd>Et språk som ligger nært det maskinen gjør, og er vanskelig for mennesker å lese.</dd>
+                </dl>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva <em>kildekode</em> er med egne ord</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg forstår hva <em>syntaks</em> er og hvorfor små feil betyr noe</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kan forklare forskjellen på høynivå- og lavnivåspråk</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Bra jobbet! Leksjonen er fullført, og du har fått flere nye ord i ordboken.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul0_les2_kode';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

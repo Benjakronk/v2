@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Sett alt sammen: gjør et trekk</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 5: Sett alt sammen: gjør et trekk</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Sette sammen <code>finnLedigRad</code>, brettet og <code>byttTur</code> til funksjonen <code>gjorTrekk(kol)</code></li>
+                    <li>Koble klikk-lytteren til å gjøre et ekte trekk</li>
+                    <li>Spille: slippe brikker som veksler farge og stabler seg med gravitasjon</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Nå har vi alle delene: vi vet hvilken kolonne som ble klikket (les2), vi kan finne hvilken rad brikken faller til (les3), og vi kan bytte tur (les4). I denne leksjonen <strong>limer vi dem sammen</strong> til et komplett trekk — og endelig kan vi spille!</p>
+
+            <h3>Hva er «et trekk»?</h3>
+            <p>Når en spiller slipper en brikke i en kolonne, skjer fire ting i rekkefølge:</p>
+            <ol>
+                <li>Finn hvilken rad brikken faller ned til (<code>finnLedigRad</code>).</li>
+                <li>Hvis kolonnen er full, gjør ingenting.</li>
+                <li>Sett spillerens farge inn i brettet på den raden, og tegn brettet på nytt.</li>
+                <li>Bytt tur til den andre spilleren.</li>
+            </ol>
+            <p>Vi samler alt dette i én funksjon, <code>gjorTrekk(kol)</code>:</p>
+            <div class="code-example">function gjorTrekk(kol) {
+    const rad = finnLedigRad(kol);
+    if (rad === -1) return;
+
+    brett[rad][kol] = aktivSpiller;
+    tegnBrett();
+    byttTur();
+}</div>
+            <p>Linje for linje:</p>
+            <ul>
+                <li><code>const rad = finnLedigRad(kol);</code> — spør gravitasjons-funksjonen hvor brikken lander.</li>
+                <li><code>if (rad === -1) return;</code> — kolonnen er full (husk: <code>-1</code> var «ingen ledig plass»). Da avbryter vi trekket.</li>
+                <li><code>brett[rad][kol] = aktivSpiller;</code> — skriv spillerens farge (ROD eller GUL) inn i datamodellen.</li>
+                <li><code>tegnBrett();</code> — tegn brettet på nytt så den nye brikken vises på skjermen.</li>
+                <li><code>byttTur();</code> — nå er det den andre spillerens tur.</li>
+            </ul>
+            <div class="tip notification-box">
+                Legg merke til mønsteret: vi endrer <strong>først dataene</strong> (<code>brett[rad][kol] = ...</code>), <strong>så tegner vi</strong> (<code>tegnBrett()</code>). Skjermen speiler alltid dataene. Det er det samme prinsippet vi brukte i Modul 1.
+            </div>
+
+            <h3>Koble klikket til trekket</h3>
+            <p>Helt til nå har klikk-lytteren bare skrevet ut kolonnen i konsollen. Nå bytter vi den siste linja: i stedet for <code>console.log</code> kaller vi <code>gjorTrekk(kol)</code>.</p>
+            <div class="code-example">brettEl.addEventListener("click", (e) =&gt; {
+    const kol = Number(e.target.dataset.kolonne);
+    if (Number.isNaN(kol)) return;
+    gjorTrekk(kol);
+});</div>
+            <p>Nå er kjeden komplett: <em>klikk → finn kolonne → gjør trekk → finn rad → legg brikke → tegn → bytt tur</em>. Klikker du på en kolonne, faller en brikke ned til bunnen, og fargen veksler for hvert klikk.</p>
+
+            <h3>Hva mangler fortsatt?</h3>
+            <p>Prøvespill litt: du kan stable røde og gule brikker, og gravitasjonen virker. Men spillet sier <strong>ikke</strong> fra om noen får fire på rad — du kan legge fire røde på rad og ingenting skjer. Det er helt med vilje: <strong>vinnersjekken kommer i Modul 3</strong>. Akkurat nå har vi bygd «motoren» som slipper brikker korrekt; å oppdage en vinner er neste store steg.</p>
+            <div class="checkpoint notification-box">
+                Dette er en god vane i programmering: bygg én ting om gangen og test at den virker, før du legger på neste. Vi har nå et fungerende «slipp brikker»-spill. I Modul 3 lærer det å kjenne igjen en vinner.
+            </div>
+
+            <div class="exercise">
+                <h3>Liten øvelse: to klikk i samme kolonne</h3>
+                <p>Brettet er tomt. Spilleren klikker <strong>to ganger</strong> i kolonne 3 (rød har første tur). Hva ligger i <code>brett</code> etterpå, og hvem sin tur er det blitt?</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>Første klikk: <code>finnLedigRad(3)</code> gir 5 (nederst). <code>brett[5][3] = ROD</code>, tegn, bytt til gul. Andre klikk: <code>finnLedigRad(3)</code> gir nå 4 (rad 5 er opptatt). <code>brett[4][3] = GUL</code>, tegn, bytt tilbake til rød. Så kolonne 3 har en rød brikke nederst (rad 5) og en gul oppå (rad 4), og det er igjen <strong>rød</strong> sin tur. Gravitasjonen sørget for at den andre brikken la seg pent oppå den første.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <p>I <code>spill.js</code>:</p>
+                <ol>
+                    <li>Skriv funksjonen <code>gjorTrekk(kol)</code> nøyaktig som i fagstoffet (Modul-2-versjonen, uten vinnersjekk).</li>
+                    <li>Endre klikk-lytteren så den kaller <code>gjorTrekk(kol)</code> i stedet for å skrive ut kolonnen.</li>
+                    <li>Hvis du la inn testlinjer i fila i en tidligere leksjon (som <code>brett[5][3] = ROD;</code>), fjern dem nå.</li>
+                    <li>Prøvespill! Klikk i forskjellige kolonner og slipp flere brikker. Sjekk at fargene veksler rød–gul, at brikkene faller til bunnen og stabler seg, og at en full kolonne ikke tar imot flere.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">// ===== Et trekk =====
+function gjorTrekk(kol) {
+    const rad = finnLedigRad(kol);
+    if (rad === -1) return;
+
+    brett[rad][kol] = aktivSpiller;
+    tegnBrett();
+    byttTur();
+}
+
+// ===== Klikk på brettet =====
+brettEl.addEventListener("click", (e) =&gt; {
+    const kol = Number(e.target.dataset.kolonne);
+    if (Number.isNaN(kol)) return;
+    gjorTrekk(kol);
+});</div>
+                    <p>Gratulerer — du har et spillbart Fire på rad-brett! Det stabler brikker med gravitasjon og bytter mellom rød og gul. I Modul 3 lærer spillet å oppdage fire på rad, så det faktisk kan kåre en vinner.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har skrevet <code>gjorTrekk(kol)</code> (uten vinnersjekk).</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Klikk-lytteren kaller <code>gjorTrekk(kol)</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Brikkene faller til bunnen og stabler seg riktig.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Fargen veksler mellom rød og gul for hvert klikk.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> En full kolonne tar ikke imot flere brikker.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Modul 2 er ferdig!</strong> Du har en spillbar brett-motor. Videre til Modul 3: vinnersjekken!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul2_les5_oppdater';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

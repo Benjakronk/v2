@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Velge og sortere</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 3: Velge og sortere</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Sortere linjer med <code>sort</code></li>
+                    <li>Fjerne duplikater med <code>uniq</code> og telle med <code>uniq -c</code></li>
+                    <li>Telle linjer/ord/tegn med <code>wc</code></li>
+                    <li>Plukke ut kolonner med <code>cut</code> og <code>awk</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Pipen + <code>grep</code> + disse verktøyene = Unix-terminalens superkraft. Du kan grave i tekst nesten like raskt som i et regneark.</p>
+
+            <h3><code>sort</code> — sortér linjer</h3>
+            <div class="code-example">sort handleliste.txt
+sort -r handleliste.txt    # omvendt rekkefølge
+sort -n tall.txt           # numerisk (1, 2, 10 — ikke 1, 10, 2)
+sort -u handleliste.txt    # fjern duplikater samtidig
+sort -k 2 personer.txt     # sorter etter andre kolonne</div>
+
+            <h3><code>uniq</code> — fjern påfølgende duplikater</h3>
+            <p>Viktig: <code>uniq</code> fjerner bare <em>påfølgende</em> like linjer. Derfor sorterer du nesten alltid før <code>uniq</code>:</p>
+            <div class="code-example">sort fil.txt | uniq
+sort fil.txt | uniq -c        # tell hvor mange ganger hver linje gjentas
+sort fil.txt | uniq -c | sort -rn   # mest vanlige først</div>
+
+            <h3><code>wc</code> — tell linjer, ord, tegn</h3>
+            <div class="code-example">wc fil.txt        # linjer  ord  tegn  filnavn
+wc -l fil.txt     # bare linjer
+wc -w fil.txt     # bare ord
+wc -c fil.txt     # bare bytes</div>
+
+            <h3><code>head</code> og <code>tail</code> som filtrer</h3>
+            <p>Du kjenner dem fra Modul 2. I en pipeline brukes de ofte til å begrense:</p>
+            <div class="code-example">ls -lt | head -n 5      # de fem nyeste
+sort tall.txt | tail -n 3   # de tre største</div>
+
+            <h3><code>cut</code> — plukk ut kolonner</h3>
+            <p>Filer med skilletegn (CSV, kolonner med mellomrom, <code>/etc/passwd</code> ...) kan deles opp:</p>
+            <div class="code-example"># /etc/passwd har felt skilt med kolon
+cut -d ':' -f 1 /etc/passwd       # bare brukernavn (felt 1)
+cut -d ':' -f 1,3 /etc/passwd     # brukernavn og UID
+
+# Standard skilletegn er TAB
+cut -f 2 tabular-fil.txt</div>
+
+            <h3><code>awk</code> — som <code>cut</code>, men kraftigere</h3>
+            <p><code>awk</code> deler automatisk på mellomrom og kan gjøre mer enn å bare velge kolonner:</p>
+            <div class="code-example">ls -l | awk '{print $5, $9}'         # kolonne 5 (størrelse) og 9 (navn)
+ps aux | awk '{print $2, $11}'        # PID og kommando
+awk -F ':' '{print $1}' /etc/passwd   # som cut, med -F som skilletegn
+
+# Filtrer mens du plukker
+ls -l | awk '$5 &gt; 1000 {print $9, $5}'   # bare filer over 1000 bytes</div>
+
+            <div class="tip notification-box">
+                <code>$0</code> i awk er hele linja, <code>$1</code> er første kolonne, <code>$2</code> andre, osv. Du trenger ikke lære awk fullt ut for å bruke det — du kan se mye lenger med bare <code>{print $N}</code>.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Topp 5</h3>
+                <ol>
+                    <li>Lag fila <code>navn.txt</code> med 10 navn, der noen går igjen flere ganger.</li>
+                    <li>Sortér og fjern duplikater: <code>sort navn.txt | uniq</code>.</li>
+                    <li>Tell hvor mange ganger hvert navn forekommer, sortert med vanligste først: <code>sort navn.txt | uniq -c | sort -rn</code>.</li>
+                    <li>Tell totalt antall linjer i fila med <code>wc -l</code>.</li>
+                    <li>Bruk <code>cut</code> på <code>/etc/passwd</code> til å skrive ut bare brukernavnene (felt 1).</li>
+                    <li>Bruk <code>awk</code> til å skrive ut filnavn og størrelse fra <code>ls -l</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> cat &gt; navn.txt &lt;&lt;EOF
+Anna
+Bjørn
+Anna
+Carl
+Bjørn
+Anna
+Dina
+Erik
+Carl
+Frank
+EOF
+<span class="unix-prompt">elev@laptop:~$</span> sort navn.txt | uniq
+<span class="unix-output">Anna
+Bjørn
+Carl
+Dina
+Erik
+Frank</span>
+<span class="unix-prompt">elev@laptop:~$</span> sort navn.txt | uniq -c | sort -rn
+<span class="unix-output">   3 Anna
+   2 Carl
+   2 Bjørn
+   1 Frank
+   1 Erik
+   1 Dina</span>
+<span class="unix-prompt">elev@laptop:~$</span> wc -l navn.txt
+<span class="unix-output">      10 navn.txt</span>
+<span class="unix-prompt">elev@laptop:~$</span> cut -d ':' -f 1 /etc/passwd | head
+<span class="unix-output">root
+daemon
+bin
+...</span>
+<span class="unix-prompt">elev@laptop:~$</span> ls -l | awk '{print $9, $5}'
+<span class="unix-output">handleliste.txt 26
+navn.txt 53
+...</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Hvilke 10 mest brukte kommandoer er i historien din? <code>history | awk '{print $2}' | sort | uniq -c | sort -rn | head</code>.</li>
+                    <li>Sortér <code>/etc/passwd</code> etter UID (felt 3) numerisk.</li>
+                    <li>Søk opp <code>column -t</code> for å lage pene tabeller fra kolonner.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har sortert med <code>sort</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har telt med <code>wc -l</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har telt forekomster med <code>uniq -c</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har plukket en kolonne med <code>cut</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har plukket kolonner med <code>awk</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul3_les3_select';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

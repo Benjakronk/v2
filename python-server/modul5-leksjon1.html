@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: HTML-skjelett</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 1: HTML-skjelett</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Bygge HTML-strukturen for hele frontend</li>
+                    <li>Lage et skjema for å legge til, og en liste for å vise</li>
+                    <li>Få det til å se grei ut med litt CSS</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>I denne leksjonen lager vi <em>kun</em> HTML — ingen JS. Vi får alle elementene på plass og gjør det pent. Funksjonaliteten kommer i de neste leksjonene.</p>
+
+            <h3>Erstatt <code>skapet-frontend\index.html</code></h3>
+            <div class="code-example">&lt;!DOCTYPE html&gt;
+&lt;html lang="no"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Skapet mitt&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;🎒 Skapet mitt&lt;/h1&gt;
+        &lt;p&gt;Hva har jeg i bokskapet på skolen?&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;section class="legg-til"&gt;
+            &lt;h2&gt;Legg til ny ting&lt;/h2&gt;
+            &lt;form id="ny-form"&gt;
+                &lt;input type="text" id="nytt-navn" placeholder="Hva er det?" required&gt;
+                &lt;select id="ny-kategori"&gt;
+                    &lt;option value="bok"&gt;Bok&lt;/option&gt;
+                    &lt;option value="klær"&gt;Klær&lt;/option&gt;
+                    &lt;option value="mat"&gt;Mat&lt;/option&gt;
+                    &lt;option value="utstyr"&gt;Utstyr&lt;/option&gt;
+                    &lt;option value="annet"&gt;Annet&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;button type="submit"&gt;Legg til&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/section&gt;
+
+        &lt;section class="liste"&gt;
+            &lt;h2&gt;Innhold&lt;/h2&gt;
+            &lt;p id="status"&gt;Laster…&lt;/p&gt;
+            &lt;ul id="ting-liste"&gt;&lt;/ul&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+            <h3>Lag <code>style.css</code> ved siden av</h3>
+            <div class="code-example">body {
+    font-family: 'Segoe UI', sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+    background: #f4f7f5;
+    color: #222;
+}
+
+header { text-align: center; margin-bottom: 30px; }
+header h1 { color: #0d8847; }
+
+section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+#ny-form { display: flex; gap: 8px; flex-wrap: wrap; }
+#ny-form input, #ny-form select, #ny-form button {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+#ny-form input { flex: 1; min-width: 200px; }
+#ny-form button {
+    background: #0d8847;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+#ny-form button:hover { background: #064d28; }
+
+#ting-liste { list-style: none; padding: 0; }
+#ting-liste li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#ting-liste li:last-child { border-bottom: none; }
+
+.kategori-tag {
+    font-size: 0.85em;
+    background: #e6f3ec;
+    color: #0d8847;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 8px;
+}</div>
+
+            <h3>Lag tom <code>app.js</code></h3>
+            <div class="code-example">// app.js — fylles ut i de neste leksjonene</div>
+
+            <h3>Test</h3>
+            <p>Last <code>index.html</code> i nettleseren. Du skal se:</p>
+            <ul>
+                <li>Tittelen og en beskrivelse</li>
+                <li>Et skjema med tekstfelt, dropdown og knapp</li>
+                <li>Tom liste med teksten «Laster…»</li>
+            </ul>
+            <p>Skjemaet gjør ikke noe ennå — det er meningen.</p>
+
+            <h3>Filstrukturen din nå</h3>
+            <div class="code-example">skapet-frontend\
+├── index.html
+├── style.css
+└── app.js</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag de tre filene som beskrevet.</li>
+                    <li>Åpne <code>index.html</code> og bekreft at det ser bra ut.</li>
+                    <li>Endre litt på fargene og fonten i <code>style.css</code> så det blir <em>din</em> stil.</li>
+                    <li>Legg gjerne til en emoji i tittelen.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Filene over er fasiten. De viktigste detaljene:</p>
+                    <ul>
+                        <li><code>&lt;form id="ny-form"&gt;</code> — vi trenger id-en for å hente skjemaet i JS senere.</li>
+                        <li><code>&lt;input id="nytt-navn"&gt;</code> og <code>&lt;select id="ny-kategori"&gt;</code> — id-er vi vil lese.</li>
+                        <li><code>&lt;ul id="ting-liste"&gt;</code> — der vi setter inn rader fra fetch.</li>
+                        <li><code>&lt;p id="status"&gt;</code> — for å vise lasting/tomt skap/feil.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> <code>index.html</code> er på plass.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> <code>style.css</code> er på plass og siden er stilret.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> <code>app.js</code> er på plass (selv om den er tom).</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Skjema og liste er synlig i nettleseren.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul5_les1_skjelett';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

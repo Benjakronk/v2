@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Oppgave 11 – BOSS: Tre feil!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d0d0d;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .oppgave-boks {
+      background: #1a0a0a;
+      border: 2px solid #ff4444;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+      box-shadow: 0 0 24px rgba(255,68,68,0.3);
+    }
+
+    .oppgave-boks h2 { color: #ff4444; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.6; }
+    .oppgave-boks ul { line-height: 2; }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #f5a623;
+      margin-bottom: 4px;
+    }
+
+    .undertittel {
+      color: #aaa;
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+
+    /* === SPILLKORT === */
+    .kort-rad {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    /* Dette kortet fungerer som referanse */
+    .kort {
+      background-color: #1a1a3e;
+      border: 2px solid #4fc3f7;
+      border-radius: 10px;
+      padding: 18px;
+      width: 180px;
+      text-align: center;
+    }
+
+    /* FEIL 1: Mangler background-color */
+    .kort-spesiell {
+      border: 2px solid #f5a623;
+      border-radius: 10px;
+      padding: 18px;
+      width: 180px;
+      text-align: center;
+    }
+
+    .kort h3, .kort-spesiell h3 { margin: 0 0 8px; color: #f5a623; font-size: 1rem; }
+    .kort p, .kort-spesiell p { margin: 0; font-size: 0.9rem; color: #bbb; }
+
+    /* === KNAPPER === */
+    .knapp-seksjon {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 500px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .knapp-seksjon h3 { color: #4fc3f7; margin-top: 0; }
+
+    /* Fungerende knapp */
+    .knapp-ok {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    /* FEIL 2 – Knapp mangler onclick */
+    .knapp-feil {
+      background-color: #e94560;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .melding {
+      margin-top: 12px;
+      min-height: 28px;
+      color: #a5d6a7;
+      font-size: 1.05rem;
+    }
+
+    /* === POENG-SEKSJON === */
+    .poeng-seksjon {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .poeng-seksjon h3 { color: #ce93d8; margin-top: 0; }
+
+    .poeng-tall {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #f5a623;
+    }
+
+    .poeng-knapp {
+      background-color: #9c27b0;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🔥 Oppgave 11 – BOSS: Tre feil!</h2>
+    <p>
+      Dette er den siste og vanskeligste oppgaven. Nettsiden har <strong>tre feil</strong> du må finne og fikse.
+      Det er ingen hint om akkurat hvor de er – du må lete selv!
+    </p>
+    <ul>
+      <li>🐛 <strong>Feil 1:</strong> Et kort mangler bakgrunnsfarge</li>
+      <li>🐛 <strong>Feil 2:</strong> En knapp mangler <code>onclick</code></li>
+      <li>🐛 <strong>Feil 3:</strong> En <code>getElementById</code> bruker feil ID</li>
+    </ul>
+    <p>💡 Bruk det du har lært i oppgave 1, 4 og 6 til å finne alle tre feilene.</p>
+  </div>
+
+  <h1>🎮 Spillportalen</h1>
+  <p class="undertittel">Din favorittside for spillanmeldelser</p>
+
+  <!-- SPILLKORT – Feil 1: .kort-spesiell mangler background-color -->
+  <div class="kort-rad">
+    <div class="kort">
+      <h3>Minecraft</h3>
+      <p>⭐⭐⭐⭐⭐</p>
+    </div>
+    <div class="kort-spesiell">
+      <h3>🏆 Ukens spill</h3>
+      <p>Hollow Knight<br>⭐⭐⭐⭐⭐</p>
+    </div>
+    <div class="kort">
+      <h3>Stardew Valley</h3>
+      <p>⭐⭐⭐⭐</p>
+    </div>
+  </div>
+
+  <!-- KNAPPER – Feil 2: .knapp-feil mangler onclick="visNyhet()" -->
+  <div class="knapp-seksjon">
+    <h3>Nyheter</h3>
+    <button class="knapp-ok" onclick="visVelkommen()">Vis velkomst</button>
+    <button class="knapp-feil">Vis siste nyhet</button>
+    <div id="melding-boks" class="melding"></div>
+  </div>
+
+  <!-- POENG – Feil 3: getElementById bruker feil ID -->
+  <div class="poeng-seksjon">
+    <h3>🏅 Poengtracker</h3>
+    <div id="poeng-visning" class="poeng-tall">0</div>
+    <br>
+    <button class="poeng-knapp" onclick="leggTilPoeng()">+ 10 poeng</button>
+    <button class="poeng-knapp" onclick="nullstillPoeng()">Nullstill</button>
+  </div>
+
+  <script>
+    // === KNAPP-FUNKSJONER ===
+    function visVelkommen() {
+      document.getElementById("melding-boks").innerText = "Velkommen til Spillportalen! 🎮";
+    }
+
+    function visNyhet() {
+      document.getElementById("melding-boks").innerText = "Nyhet: Hollow Knight 2 er bekreftet! 🎉";
+    }
+
+    // === POENG-FUNKSJONER – FEIL 3: Feil ID! ===
+    let poeng = 0;
+
+    function leggTilPoeng() {
+      poeng = poeng + 10;
+      document.getElementById("poeng-feil-id").innerText = poeng;
+    }
+
+    function nullstillPoeng() {
+      poeng = 0;
+      document.getElementById("poeng-feil-id").innerText = poeng;
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Oppgave 11 – BOSS: Tre feil!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0d0d0d;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .oppgave-boks {
+      background: #1a0a0a;
+      border: 2px solid #ff4444;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 620px;
+      width: 100%;
+      margin-bottom: 32px;
+      box-shadow: 0 0 24px rgba(255,68,68,0.3);
+    }
+
+    .oppgave-boks h2 { color: #ff4444; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.6; }
+    .oppgave-boks ul { line-height: 2; }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #f5a623;
+      margin-bottom: 4px;
+    }
+
+    .undertittel {
+      color: #aaa;
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+
+    /* === SPILLKORT === */
+    .kort-rad {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    /* Dette kortet fungerer som referanse */
+    .kort {
+      background-color: #1a1a3e;
+      border: 2px solid #4fc3f7;
+      border-radius: 10px;
+      padding: 18px;
+      width: 180px;
+      text-align: center;
+    }
+
+    /* FEIL 1: Mangler background-color */
+    .kort-spesiell {
+      border: 2px solid #f5a623;
+      border-radius: 10px;
+      padding: 18px;
+      width: 180px;
+      text-align: center;
+    }
+
+    .kort h3, .kort-spesiell h3 { margin: 0 0 8px; color: #f5a623; font-size: 1rem; }
+    .kort p, .kort-spesiell p { margin: 0; font-size: 0.9rem; color: #bbb; }
+
+    /* === KNAPPER === */
+    .knapp-seksjon {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 500px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .knapp-seksjon h3 { color: #4fc3f7; margin-top: 0; }
+
+    /* Fungerende knapp */
+    .knapp-ok {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    /* FEIL 2 – Knapp mangler onclick */
+    .knapp-feil {
+      background-color: #e94560;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .melding {
+      margin-top: 12px;
+      min-height: 28px;
+      color: #a5d6a7;
+      font-size: 1.05rem;
+    }
+
+    /* === POENG-SEKSJON === */
+    .poeng-seksjon {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .poeng-seksjon h3 { color: #ce93d8; margin-top: 0; }
+
+    .poeng-tall {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #f5a623;
+    }
+
+    .poeng-knapp {
+      background-color: #9c27b0;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🔥 Oppgave 11 – BOSS: Tre feil!</h2>
+    <p>
+      Dette er den siste og vanskeligste oppgaven. Nettsiden har <strong>tre feil</strong> du må finne og fikse.
+      Det er ingen hint om akkurat hvor de er – du må lete selv!
+    </p>
+    <ul>
+      <li>🐛 <strong>Feil 1:</strong> Et kort mangler bakgrunnsfarge</li>
+      <li>🐛 <strong>Feil 2:</strong> En knapp mangler <code>onclick</code></li>
+      <li>🐛 <strong>Feil 3:</strong> En <code>getElementById</code> bruker feil ID</li>
+    </ul>
+    <p>💡 Bruk det du har lært i oppgave 1, 4 og 6 til å finne alle tre feilene.</p>
+  </div>
+
+  <h1>🎮 Spillportalen</h1>
+  <p class="undertittel">Din favorittside for spillanmeldelser</p>
+
+  <!-- SPILLKORT – Feil 1: .kort-spesiell mangler background-color -->
+  <div class="kort-rad">
+    <div class="kort">
+      <h3>Minecraft</h3>
+      <p>⭐⭐⭐⭐⭐</p>
+    </div>
+    <div class="kort-spesiell">
+      <h3>🏆 Ukens spill</h3>
+      <p>Hollow Knight<br>⭐⭐⭐⭐⭐</p>
+    </div>
+    <div class="kort">
+      <h3>Stardew Valley</h3>
+      <p>⭐⭐⭐⭐</p>
+    </div>
+  </div>
+
+  <!-- KNAPPER – Feil 2: .knapp-feil mangler onclick="visNyhet()" -->
+  <div class="knapp-seksjon">
+    <h3>Nyheter</h3>
+    <button class="knapp-ok" onclick="visVelkommen()">Vis velkomst</button>
+    <button class="knapp-feil">Vis siste nyhet</button>
+    <div id="melding-boks" class="melding"></div>
+  </div>
+
+  <!-- POENG – Feil 3: getElementById bruker feil ID -->
+  <div class="poeng-seksjon">
+    <h3>🏅 Poengtracker</h3>
+    <div id="poeng-visning" class="poeng-tall">0</div>
+    <br>
+    <button class="poeng-knapp" onclick="leggTilPoeng()">+ 10 poeng</button>
+    <button class="poeng-knapp" onclick="nullstillPoeng()">Nullstill</button>
+  </div>
+
+  <script>
+    // === KNAPP-FUNKSJONER ===
+    function visVelkommen() {
+      document.getElementById("melding-boks").innerText = "Velkommen til Spillportalen! 🎮";
+    }
+
+    function visNyhet() {
+      document.getElementById("melding-boks").innerText = "Nyhet: Hollow Knight 2 er bekreftet! 🎉";
+    }
+
+    // === POENG-FUNKSJONER – FEIL 3: Feil ID! ===
+    let poeng = 0;
+
+    function leggTilPoeng() {
+      poeng = poeng + 10;
+      document.getElementById("poeng-feil-id").innerText = poeng;
+    }
+
+    function nullstillPoeng() {
+      poeng = 0;
+      document.getElementById("poeng-feil-id").innerText = poeng;
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg klarte boss-utfordringen «Oppgave 11 – BOSS: Tre feil!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='css_boss';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

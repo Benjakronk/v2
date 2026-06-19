@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: Query-parametre</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 5: Query-parametre</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå forskjellen på URL-parametre og query-parametre</li>
+                    <li>Lese query-parametre med <code>request.args.get()</code></li>
+                    <li>Sette en standardverdi når parameteren mangler</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Det du har sett før — på Google</h3>
+            <p>Når du søker på Google, ser du at URL-en blir noe sånt som:</p>
+            <div class="code-example">https://www.google.com/search?q=skapet&hl=no</div>
+            <p>Alt etter <code>?</code> kalles <strong>query-strengen</strong>. Den er en liste av <em>nøkkel=verdi</em>-par, skilt med <code>&amp;</code>.</p>
+
+            <h3>URL-param vs query-param</h3>
+            <table class="demo-table">
+                <thead><tr><th>URL-param</th><th>Query-param</th></tr></thead>
+                <tbody>
+                    <tr><td><code>/ting/3</code></td><td><code>/ting?id=3</code></td></tr>
+                    <tr><td>Del av selve stien</td><td>Etter <code>?</code></td></tr>
+                    <tr><td>Vanligvis et obligatorisk «hva»</td><td>Ofte valgfritt — filtre, sortering</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Lese query-parametre i Flask</h3>
+            <div class="code-example">from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.route("/sok")
+def sok():
+    ord = request.args.get("ord")
+    return f"Du søkte etter: {ord}"</div>
+
+            <p>Test: <code>http://127.0.0.1:5000/sok?ord=mat</code></p>
+            <p>Resultat: <code>Du søkte etter: mat</code>.</p>
+
+            <h3>Standardverdi når parameteren mangler</h3>
+            <p>Hvis brukeren går til <code>/sok</code> uten <code>?ord=...</code>, blir <code>ord</code> <code>None</code>. Det er stygt. Gi en standard:</p>
+            <div class="code-example">@app.route("/sok")
+def sok():
+    ord = request.args.get("ord", default="alt")
+    return f"Du søkte etter: {ord}"</div>
+
+            <h3>Flere query-parametre</h3>
+            <div class="code-example">@app.route("/produkter")
+def produkter():
+    kategori = request.args.get("kategori", default="alle")
+    sort = request.args.get("sort", default="navn")
+    return f"Viser {kategori} sortert etter {sort}"</div>
+
+            <p>Test: <code>/produkter?kategori=bok&sort=pris</code></p>
+
+            <h3>Konverter til int</h3>
+            <p>Query-verdier er alltid tekst — hvis du trenger tall, gjør om:</p>
+            <div class="code-example">antall = request.args.get("antall", default=10, type=int)</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag en route <code>/sok</code> som leser <code>?ord=...</code> og returnerer søkestrengen.</li>
+                    <li>Test: <code>/sok?ord=banan</code>.</li>
+                    <li>Hva skjer hvis du går til <code>/sok</code> uten parameter? Legg til en standardverdi.</li>
+                    <li>Lag en route <code>/repeter</code> som tar <code>?tekst=...</code> og <code>?antall=...</code>, og returnerer teksten gjentatt så mange ganger.</li>
+                    <li>Bruk <code>type=int</code> for <code>antall</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.route("/sok")
+def sok():
+    ord = request.args.get("ord", default="alt")
+    return f"Du søkte etter: {ord}"
+
+@app.route("/repeter")
+def repeter():
+    tekst = request.args.get("tekst", default="hei")
+    antall = request.args.get("antall", default=3, type=int)
+    return tekst * antall
+
+if __name__ == "__main__":
+    app.run(debug=True)</div>
+                    <p>Test: <code>/repeter?tekst=ha&antall=5</code> → <code>hahahahaha</code>.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet forskjellen på URL- og query-parametre.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>request.args.get()</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har satt en standardverdi.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har konvertert en query-verdi til <code>int</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført Modul 1!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul1_les5_query';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

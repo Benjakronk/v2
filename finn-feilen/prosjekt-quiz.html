@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodeoppgave: Quiz</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>❓ Kodeoppgave: Quiz</h1>
+
+            <div class="learning-goals">
+                <h2>Nå skal du bygge selv</h2>
+                <p>Det største prosjektet: en quiz med flere spørsmål, poeng og resultat. Her kombinerer du
+                objekter, arrays, løkker, hendelser og DOM — alt du har øvd på. Prosjektet er delt i mange
+                små steg så du bygger litt etter litt.</p>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <p>Følg prosjektet steg for steg. Du lagrer spørsmål i objekter i en liste, viser ett om gangen,
+                teller poeng og viser resultatet til slutt.</p>
+                <p style="margin-top:16px;">
+                    <a class="btn-primary" href="prosjekter/quiz/OVERSIKT.html" target="_blank" rel="noopener"
+                       style="display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold;">
+                        🚀 Åpne quiz-prosjektet (ny fane)
+                    </a>
+                </p>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har fullført alle stegene i quiz-prosjektet</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Quizen viser spørsmål, teller poeng og viser resultat</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kan forklare hvordan jeg brukte objekter og en liste til spørsmålene</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Imponerende! Du har bygget en hel quiz-app.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'prosjekt_quiz';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

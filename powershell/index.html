@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjamins PowerShell-kurs</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>⚡ Benjamins PowerShell-kurs</h1>
+            <p>Lær å bruke PowerShell — skallet som lar deg styre Windows fra tastaturet. Naviger, lag filer, automatiser hverdagslige oppgaver.</p>
+        </div>
+
+        <div class="progress-overview">
+            <h2>📊 Din fremgang</h2>
+            <p>Hold styr på hvor langt du har kommet i kurset</p>
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="completedLessons">0</div>
+                    <div class="stat-label">Fullførte leksjoner</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalProgress">0%</div>
+                    <div class="stat-label">Total fremgang</div>
+                </div>
+            </div>
+        </div>
+
+        <a class="finn-feilen-callout" href="../finn-feilen/index.html" style="display:block;text-decoration:none;background:linear-gradient(135deg,#0d1b2a,#1b3a5a);color:#fff;border:2px solid #f9a825;border-radius:14px;padding:18px 24px;margin:0 0 26px;box-shadow:0 6px 20px rgba(0,0,0,.18);">
+            <strong style="color:#f9a825;font-size:1.12em;">🐞 Øv ved å finne og fikse feil</strong><br>
+            <span style="opacity:.92;">Lær konseptene ved å jakte på bugs — minst 10 oppgaver per tema før et eget kodeprosjekt. Prøv <u>Finn og fiks feilen</u> →</span>
+        </a>
+        <div class="modules-grid">
+
+            <!-- Modul 0 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🧑‍🚀</div>
+                    <div class="module-title">Modul 0: Kom i gang</div>
+                    <div class="module-description">Bli kjent med PowerShell-vinduet og lær å hjelpe deg selv.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item">
+                            <a href="modul0-leksjon1.html">
+                                <span>Hva er PowerShell?<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span>
+                                <span class="lesson-status" data-lesson="modul0_les1_intro">1</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul0-leksjon2.html">
+                                <span>Bli kjent med vinduet<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span>
+                                <span class="lesson-status" data-lesson="modul0_les2_vinduet">2</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul0-leksjon3.html">
+                                <span>Få hjelp selv (Get-Help)<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span>
+                                <span class="lesson-status" data-lesson="modul0_les3_hjelp">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 1 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">📂</div>
+                    <div class="module-title">Modul 1: Navigere</div>
+                    <div class="module-description">Beveg deg rundt i filsystemet uten musa.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item">
+                            <a href="modul1-leksjon1.html">
+                                <span>Hvor er jeg? (cd, pwd)<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span>
+                                <span class="lesson-status" data-lesson="modul1_les1_hvor">1</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul1-leksjon2.html">
+                                <span>Liste innhold (Get-ChildItem)<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span>
+                                <span class="lesson-status" data-lesson="modul1_les2_liste">2</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul1-leksjon3.html">
+                                <span>Stier i praksis<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul1_les3_stier">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 2 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">📝</div>
+                    <div class="module-title">Modul 2: Filer og mapper</div>
+                    <div class="module-description">Opprett, kopier, slett og les filer fra terminalen.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item">
+                            <a href="modul2-leksjon1.html">
+                                <span>Opprette filer og mapper<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span>
+                                <span class="lesson-status" data-lesson="modul2_les1_opprette">1</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul2-leksjon2.html">
+                                <span>Kopiere, flytte og gi nytt navn<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span>
+                                <span class="lesson-status" data-lesson="modul2_les2_kopiere">2</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul2-leksjon3.html">
+                                <span>Slette trygt<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul2_les3_slette">3</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul2-leksjon4.html">
+                                <span>Lese og skrive innhold<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul2_les4_innhold">4</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 3 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🔗</div>
+                    <div class="module-title">Modul 3: Pipeline og objekter</div>
+                    <div class="module-description">PowerShells superkraft: send objekter mellom kommandoer.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item">
+                            <a href="modul3-leksjon1.html">
+                                <span>Alt er objekter (pipelinen)<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul3_les1_pipeline">1</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul3-leksjon2.html">
+                                <span>Filtrere med Where-Object<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul3_les2_where">2</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul3-leksjon3.html">
+                                <span>Velge og sortere<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul3_les3_select">3</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul3-leksjon4.html">
+                                <span>Iterere med ForEach-Object<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul3_les4_foreach">4</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 4 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🛠️</div>
+                    <div class="module-title">Modul 4: Variabler og scripting</div>
+                    <div class="module-description">Lagre verdier, ta valg, og lagre kommandoene dine i skript.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item">
+                            <a href="modul4-leksjon1.html">
+                                <span>Variabler og typer<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul4_les1_variabler">1</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul4-leksjon2.html">
+                                <span>Strenger og formattering<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul4_les2_strenger">2</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul4-leksjon3.html">
+                                <span>If/else og sammenligning<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul4_les3_if">3</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul4-leksjon4.html">
+                                <span>Løkker (foreach, for, while)<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul4_les4_lokker">4</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul4-leksjon5.html">
+                                <span>Lage og kjøre .ps1-skript<span class="lesson-difficulty difficulty-advanced">Avansert</span></span>
+                                <span class="lesson-status" data-lesson="modul4_les5_skript">5</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 5 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">⚡</div>
+                    <div class="module-title">Modul 5: Praktisk hverdagsbruk</div>
+                    <div class="module-description">Sett alt sammen og løs reelle oppgaver.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item">
+                            <a href="modul5-leksjon1.html">
+                                <span>Søke i filer (Select-String)<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul5_les1_select-string">1</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul5-leksjon2.html">
+                                <span>Prosesser og tjenester<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul5_les2_prosesser">2</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul5-leksjon3.html">
+                                <span>System og nettverk<span class="lesson-difficulty difficulty-intermediate">Middels</span></span>
+                                <span class="lesson-status" data-lesson="modul5_les3_system">3</span>
+                            </a>
+                        </li>
+                        <li class="lesson-item">
+                            <a href="modul5-leksjon4.html">
+                                <span>Mini-prosjekt: opprydningsskript<span class="lesson-difficulty difficulty-advanced">Avansert</span></span>
+                                <span class="lesson-status" data-lesson="modul5_les4_prosjekt">4</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    </div>
+
+    <script src="lesson.js"></script>
+    <script>
+        // Tell hvor mange leksjoner som er fullført ved å lese ps_<lesson>_completed-nøklene.
+        function refreshProgress() {
+            const statusEls = document.querySelectorAll('.lesson-status[data-lesson]');
+            let total = statusEls.length;
+            let done = 0;
+            statusEls.forEach((el, idx) => {
+                const id = el.getAttribute('data-lesson');
+                const isDone = localStorage.getItem(`ps_${id}_completed`) === 'true';
+                if (isDone) {
+                    el.classList.add('completed');
+                    el.textContent = '✓';
+                    done++;
+                } else {
+                    el.classList.remove('completed');
+                    // Behold opprinnelig nummer hvis det allerede står et tall
+                    if (el.textContent === '✓' || el.textContent.trim() === '') {
+                        el.textContent = String((idx % 5) + 1);
+                    }
+                }
+            });
+            document.getElementById('completedLessons').textContent = done;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('totalProgress').textContent = pct + '%';
+        }
+
+        window.addEventListener('load', refreshProgress);
+        // Oppdater hvis fanen kommer i forgrunnen igjen etter en leksjon
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) refreshProgress();
+        });
+    </script>
+    <script src="../shared/courses.js"></script>
+    <script src="../shared/progression.js"></script>
+</body>
+</html>

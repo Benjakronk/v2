@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Få hjelp selv</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 3: Få hjelp selv</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Slå opp dokumentasjon med <code>man</code></li>
+                    <li>Få en kortversjon med <code>--help</code> eller <code>-h</code></li>
+                    <li>Bruke <code>tldr</code> for praktiske eksempler</li>
+                    <li>Søke i alle manualene med <code>apropos</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Ingen husker alt. Det viktigste du lærer i dette kurset er ikke kommandoene — det er <strong>hvordan du finner ut hva en kommando gjør</strong>. Da kan du lære nye kommandoer alene resten av livet.</p>
+
+            <h3>1. <code>man</code> — den offisielle manualen</h3>
+            <p><code>man</code> (kort for <em>manual</em>) viser den fulle dokumentasjonen for en kommando.</p>
+            <div class="code-example">man ls</div>
+            <p>Inne i <code>man</code> kan du:</p>
+            <ul>
+                <li>Bla med piltastene eller <kbd>Space</kbd></li>
+                <li>Søke med <kbd>/</kbd> + søkeord, og <kbd>n</kbd> for neste treff</li>
+                <li>Avslutte med <kbd>q</kbd></li>
+            </ul>
+
+            <div class="tip notification-box">
+                Manualer er svært tekniske. Ikke bli skremt — du trenger ikke skjønne alt. Hopp til seksjonene <strong>SYNOPSIS</strong> og <strong>EXAMPLES</strong> først.
+            </div>
+
+            <h3>2. <code>--help</code> / <code>-h</code> — kortversjonen</h3>
+            <p>Mange kommandoer viser en kortere oversikt med <code>--help</code> (eller <code>-h</code>):</p>
+            <div class="code-example">ls --help
+grep --help</div>
+            <p>Dette er ofte nok når du bare har glemt navnet på en flagg.</p>
+
+            <div class="warning-box notification-box">
+                På macOS bruker mange BSD-baserte kommandoer (<code>ls</code>, <code>find</code>, <code>sed</code>...) <code>-h</code> for noe helt annet enn hjelp. På macOS gir <code>man ls</code> deg dokumentasjonen — bruk <code>man</code> som standard her.
+            </div>
+
+            <h3>3. <code>tldr</code> — praktiske eksempler først</h3>
+            <p><code>man</code>-sider kan være lange og tungleste. <code>tldr</code> («too long; didn't read») er et fellesskapsdrevet eksempelverktøy som gir deg de 5–10 vanligste bruksmåtene først.</p>
+            <div class="code-example">tldr tar
+tldr find</div>
+            <p>Du må kanskje installere det først:</p>
+            <div class="code-example"># macOS (med Homebrew)
+brew install tldr
+
+# Ubuntu / Debian
+sudo apt install tldr</div>
+
+            <h3>4. <code>apropos</code> — finn en kommando du har glemt</h3>
+            <p>Husker du ikke hva kommandoen heter? <code>apropos</code> søker i alle manualtekstene:</p>
+            <div class="code-example">apropos copy
+apropos "list directory"</div>
+
+            <h3>5. <code>type</code> og <code>which</code> — hva er denne kommandoen egentlig?</h3>
+            <div class="code-example">type ls
+which python3</div>
+            <p><code>type</code> sier om noe er en innebygd kommando, et alias eller et skript. <code>which</code> sier hvor på disken kommandoen ligger.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Trene på å slå opp</h3>
+                <ol>
+                    <li>Åpne manualen for <code>echo</code> med <code>man echo</code>. Bla litt rundt og avslutt med <kbd>q</kbd>.</li>
+                    <li>Bruk <code>man ls</code> og søk etter ordet <em>hidden</em> med <kbd>/</kbd>. Hvilken flagg trenger du for å vise skjulte filer?</li>
+                    <li>Kjør <code>apropos directory</code>. Skriv ned tre kommandoer du ikke kjente fra før.</li>
+                    <li>Bruk <code>type cd</code> og <code>type ls</code>. Er de begge eksterne programmer?</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> man echo
+<span class="unix-comment"># bla med piltaster, q for å avslutte</span>
+<span class="unix-prompt">elev@laptop:~$</span> man ls
+<span class="unix-comment"># /hidden &lt;Enter&gt; -- finner -a flagget</span>
+<span class="unix-prompt">elev@laptop:~$</span> apropos directory
+<span class="unix-output">cd (1)               - change the working directory
+mkdir (1)            - make directories
+rmdir (1)            - remove empty directories
+...</span>
+<span class="unix-prompt">elev@laptop:~$</span> type cd
+<span class="unix-output">cd is a shell builtin</span>
+<span class="unix-prompt">elev@laptop:~$</span> type ls
+<span class="unix-output">ls is /bin/ls</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Slå opp <code>man man</code>. Hva betyr seksjonsnumrene (1, 5, 8)?</li>
+                    <li>Installer <code>tldr</code> hvis du ikke har det, og kjør <code>tldr ls</code>. Sammenlign med <code>man ls</code>.</li>
+                    <li>Søk på nett etter «explainshell» — en webside som forklarer kommandoer i detalj.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har åpnet og lukket en man-side.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har søkt inni en man-side med <kbd>/</kbd>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>--help</code> på minst én kommando.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt <code>apropos</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet hvor jeg slår opp neste gang jeg står fast.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført Modul 0 — videre til Modul 1!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul0_les3_hjelp';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

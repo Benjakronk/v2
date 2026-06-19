@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Kopiere, flytte og gi nytt navn</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 2: Kopiere, flytte og gi nytt navn</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Kopiere filer med <code>Copy-Item</code> / <code>cp</code></li>
+                    <li>Flytte filer med <code>Move-Item</code> / <code>mv</code></li>
+                    <li>Gi nytt navn med <code>Rename-Item</code></li>
+                    <li>Bruke jokertegn for å håndtere mange filer på én gang</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Copy-Item: kopiere</h3>
+            <div class="code-example"># Kopier én fil
+Copy-Item kilde.txt -Destination kopi.txt
+
+# Korte alias:
+cp kilde.txt kopi.txt
+
+# Kopier til en annen mappe (samme filnavn)
+cp rapport.txt C:\Backup\</div>
+
+            <h3>Kopiere mange filer</h3>
+            <div class="code-example"># Alle .txt-filer til Backup-mappa
+cp *.txt C:\Backup\
+
+# Hele mappestrukturen, rekursivt
+cp .\prosjekt -Destination C:\Backup -Recurse</div>
+
+            <h3>Move-Item: flytte (eller gi nytt navn)</h3>
+            <p>Flytting er det samme som kopi + slett. PowerShell ser det som én operasjon.</p>
+            <div class="code-example">Move-Item rapport.txt C:\Arkiv\
+mv rapport.txt C:\Arkiv\</div>
+            <p>Hvis kilde og destinasjon er i samme mappe, blir det i praksis et navnebytte:</p>
+            <div class="code-example">mv gammelt-navn.txt nytt-navn.txt</div>
+
+            <h3>Rename-Item: gi nytt navn (uten å flytte)</h3>
+            <div class="code-example">Rename-Item gammel.txt -NewName ny.txt
+ren gammel.txt ny.txt</div>
+
+            <h3>Praktisk: endre filtype på mange filer</h3>
+            <p>Du har 50 filer som heter <code>.JPEG</code> men du vil at de skal hete <code>.jpg</code>:</p>
+            <div class="code-example">Get-ChildItem *.JPEG | Rename-Item -NewName { $_.Name -replace '\.JPEG$', '.jpg' }</div>
+            <p>Det skjer mye her — vi forklarer pipelinen <code>|</code> grundig i Modul 3, og <code>$_.Name</code> i Modul 4. For nå: bare se at det er <em>mulig</em>.</p>
+
+            <div class="tip notification-box">
+                Bruk <code>-WhatIf</code> for å se hva som <em>ville</em> skjedd uten faktisk å gjøre det:
+                <code>cp *.txt C:\Backup\ -WhatIf</code>
+            </div>
+
+            <h3>Hva med Filutforsker?</h3>
+            <p>PowerShell-kommandoer fungerer på <em>nøyaktig</em> samme filer som du ser i Filutforsker. Hvis du flytter en fil i terminalen, forsvinner den også fra Filutforsker. Det er ingen «PowerShell-versjon» av filsystemet.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Organiser et rotete prosjekt</h3>
+                <p>Forarbeid: lag en testmappe vi kan rote til.</p>
+                <div class="code-example">cd ~\Desktop
+mkdir oppgave-2-2
+cd oppgave-2-2
+"Test 1" | Set-Content fil1.txt
+"Test 2" | Set-Content fil2.TXT
+"Test 3" | Set-Content notat.md
+mkdir backup</div>
+                <p>Nå skal du:</p>
+                <ol>
+                    <li>Kopiere <code>fil1.txt</code> til <code>backup\fil1.txt</code>.</li>
+                    <li>Endre filtypen på <code>fil2.TXT</code> til små bokstaver (<code>fil2.txt</code>).</li>
+                    <li>Flytte <code>notat.md</code> inn i <code>backup</code>.</li>
+                    <li>Kopiere <em>alle</em> .txt-filer fra hovedmappa til <code>backup</code>.</li>
+                    <li>Bruk <code>ls -Recurse</code> til å verifisere at alt ligger riktig.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS&gt;</span> cp fil1.txt backup\fil1.txt
+<span class="ps-prompt">PS&gt;</span> Rename-Item fil2.TXT -NewName fil2.txt
+<span class="ps-prompt">PS&gt;</span> mv notat.md backup\
+<span class="ps-prompt">PS&gt;</span> cp *.txt backup\
+<span class="ps-prompt">PS&gt;</span> ls -Recurse</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Bruk <code>-WhatIf</code> til å forhåndsvise hva <code>rm *.txt</code> ville gjort (men ikke kjør det uten <code>-WhatIf</code> ennå!).</li>
+                    <li>Lag en kopi av hele <code>oppgave-2-2</code>-mappa et annet sted med <code>-Recurse</code>.</li>
+                    <li>Hvis to filer har samme navn ved kopiering, hva skjer? Test det.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har kopiert en fil med <code>cp</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har flyttet en fil med <code>mv</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har gitt nytt navn til en fil.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har kopiert mange filer med jokertegn.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet hva <code>-WhatIf</code> gjør.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul2_les2_kopiere';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

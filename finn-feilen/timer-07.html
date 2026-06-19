@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Timere 07 – Feil ID i clearInterval!</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #1a0a00; color: #eee; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+    .oppgave-boks { background: #2a1500; border: 2px solid #ff9800; border-radius: 12px; padding: 24px 32px; max-width: 620px; width: 100%; margin-bottom: 32px; }
+    .oppgave-boks h2 { color: #ff9800; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code { background: #120800; padding: 2px 7px; border-radius: 4px; font-family: 'Courier New', monospace; color: #ffcc80; }
+    .seksjon { background: #2a1500; border: 1px solid #3a2500; border-radius: 10px; padding: 20px 24px; max-width: 560px; width: 100%; margin-bottom: 20px; }
+    .seksjon h3 { color: #ff9800; margin-top: 0; }
+    button { background-color: #e65100; color: white; border: none; padding: 10px 20px; font-size: 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 6px 6px 0 0; }
+    .teller { margin-top: 14px; font-size: 2rem; font-weight: bold; color: #ffcc80; min-height: 50px; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Timere 07 – Feil ID i clearInterval!</h2>
+    <p>
+      Når du har to timere, er det viktig å stoppe riktig en.
+      Bruker du feil ID i <code>clearInterval</code>, stopper du feil timer!
+    </p>
+    <p>
+      Den første timeren stopper riktig. Den andre stopper ikke –
+      den sender inn IDen til den første timeren i stedet!
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn <code>stoppTimer2()</code>.
+      Rett opp variabelnavnet slik at den stopper riktig timer.
+    </p>
+    <p>💡 To timere = to IDer. <code>clearInterval</code> må alltid bruke IDen til den timeren du vil stoppe.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Timer 1 ✅</h3>
+    <button onclick="startTimer1()">Start</button>
+    <button onclick="stoppTimer1()">Stopp</button>
+    <div id="t1" class="teller">0</div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Timer 2 🔧 – Stopp fungerer ikke</h3>
+    <button onclick="startTimer2()">Start</button>
+    <button onclick="stoppTimer2()">Stopp</button>
+    <div id="t2" class="teller">0</div>
+  </div>
+
+  <script>
+    let v1 = 0, v2 = 0;
+    let id1, id2;
+
+    function startTimer1() {
+      v1 = 0;
+      clearInterval(id1);
+      id1 = setInterval(function() {
+        v1++;
+        document.getElementById("t1").innerText = v1;
+      }, 1000);
+    }
+    // Riktig
+    function stoppTimer1() {
+      clearInterval(id1);
+    }
+
+    function startTimer2() {
+      v2 = 0;
+      clearInterval(id2);
+      id2 = setInterval(function() {
+        v2++;
+        document.getElementById("t2").innerText = v2;
+      }, 1000);
+    }
+    // FEIL: Stopper id1 i stedet for id2!
+    function stoppTimer2() {
+      clearInterval(id1);
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Timere 07 – Feil ID i clearInterval!</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #1a0a00; color: #eee; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+    .oppgave-boks { background: #2a1500; border: 2px solid #ff9800; border-radius: 12px; padding: 24px 32px; max-width: 620px; width: 100%; margin-bottom: 32px; }
+    .oppgave-boks h2 { color: #ff9800; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.7; }
+    code { background: #120800; padding: 2px 7px; border-radius: 4px; font-family: 'Courier New', monospace; color: #ffcc80; }
+    .seksjon { background: #2a1500; border: 1px solid #3a2500; border-radius: 10px; padding: 20px 24px; max-width: 560px; width: 100%; margin-bottom: 20px; }
+    .seksjon h3 { color: #ff9800; margin-top: 0; }
+    button { background-color: #e65100; color: white; border: none; padding: 10px 20px; font-size: 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 6px 6px 0 0; }
+    .teller { margin-top: 14px; font-size: 2rem; font-weight: bold; color: #ffcc80; min-height: 50px; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Timere 07 – Feil ID i clearInterval!</h2>
+    <p>
+      Når du har to timere, er det viktig å stoppe riktig en.
+      Bruker du feil ID i <code>clearInterval</code>, stopper du feil timer!
+    </p>
+    <p>
+      Den første timeren stopper riktig. Den andre stopper ikke –
+      den sender inn IDen til den første timeren i stedet!
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Finn <code>stoppTimer2()</code>.
+      Rett opp variabelnavnet slik at den stopper riktig timer.
+    </p>
+    <p>💡 To timere = to IDer. <code>clearInterval</code> må alltid bruke IDen til den timeren du vil stoppe.</p>
+  </div>
+
+  <div class="seksjon">
+    <h3>Timer 1 ✅</h3>
+    <button onclick="startTimer1()">Start</button>
+    <button onclick="stoppTimer1()">Stopp</button>
+    <div id="t1" class="teller">0</div>
+  </div>
+
+  <div class="seksjon">
+    <h3>Timer 2 🔧 – Stopp fungerer ikke</h3>
+    <button onclick="startTimer2()">Start</button>
+    <button onclick="stoppTimer2()">Stopp</button>
+    <div id="t2" class="teller">0</div>
+  </div>
+
+  <script>
+    let v1 = 0, v2 = 0;
+    let id1, id2;
+
+    function startTimer1() {
+      v1 = 0;
+      clearInterval(id1);
+      id1 = setInterval(function() {
+        v1++;
+        document.getElementById("t1").innerText = v1;
+      }, 1000);
+    }
+    // Riktig
+    function stoppTimer1() {
+      clearInterval(id1);
+    }
+
+    function startTimer2() {
+      v2 = 0;
+      clearInterval(id2);
+      id2 = setInterval(function() {
+        v2++;
+        document.getElementById("t2").innerText = v2;
+      }, 1000);
+    }
+    // FEIL: Stopper id1 i stedet for id2!
+    function stoppTimer2() {
+      clearInterval(id1);
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg fant og fikset feilen i «Timere 07 – Feil ID i clearInterval!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='timer_07';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

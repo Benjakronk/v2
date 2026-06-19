@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjamins Server- og databasekurs</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🌱 Skapet Mitt — Server og database</h1>
+            <p>Bygg din egen webapp fra bunnen: Python-server med Flask, en SQLite-database, og en HTML/JS-frontend som snakker med din egen backend. Sluttproduktet er «Skapet mitt» — en oversikt over hva du har i bokskapet ditt på skolen.</p>
+        </div>
+
+        <div class="progress-overview">
+            <h2>📊 Din fremgang</h2>
+            <p>Hold styr på hvor langt du har kommet</p>
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="completedLessons">0</div>
+                    <div class="stat-label">Fullførte leksjoner</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalProgress">0%</div>
+                    <div class="stat-label">Total fremgang</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modules-grid">
+
+            <!-- Modul 0 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🧰</div>
+                    <div class="module-title">Modul 0: Oppsett</div>
+                    <div class="module-description">Få verktøyene på plass før du skriver første kodelinje.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul0-leksjon1.html"><span>Hva er en server og en database?<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les1_konsept">1</span></a></li>
+                        <li class="lesson-item"><a href="modul0-leksjon2.html"><span>Sjekk Python og lag prosjektmappa<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les2_oppsett">2</span></a></li>
+                        <li class="lesson-item"><a href="modul0-leksjon3.html"><span>Virtuelt miljø (venv)<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les3_venv">3</span></a></li>
+                        <li class="lesson-item"><a href="modul0-leksjon4.html"><span>Installere Flask med pip<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul0_les4_pip">4</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 1 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🚀</div>
+                    <div class="module-title">Modul 1: Din første Flask-server</div>
+                    <div class="module-description">Få en server til å svare i nettleseren.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul1-leksjon1.html"><span>«Hei verden» — første route<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul1_les1_hei">1</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon2.html"><span>Hvordan nettleseren snakker med serveren<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul1_les2_http">2</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon3.html"><span>Flere routes<span class="lesson-difficulty difficulty-beginner">Nybegynner</span></span><span class="lesson-status" data-lesson="modul1_les3_routes">3</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon4.html"><span>URL-parametre<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul1_les4_urlparam">4</span></a></li>
+                        <li class="lesson-item"><a href="modul1-leksjon5.html"><span>Query-parametre<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul1_les5_query">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 2 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🔌</div>
+                    <div class="module-title">Modul 2: JSON, frontend og CORS</div>
+                    <div class="module-description">Lag en separat HTML-side som snakker med serveren.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul2-leksjon1.html"><span>Returnere JSON<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les1_json">1</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon2.html"><span>Lag en separat frontend<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les2_frontend">2</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon3.html"><span>Møt CORS-feilen<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les3_corsfeil">3</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon4.html"><span>Fiks CORS med flask-cors<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les4_corsfix">4</span></a></li>
+                        <li class="lesson-item"><a href="modul2-leksjon5.html"><span>fetch() henter og viser data<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul2_les5_fetch">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 3 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🗃️</div>
+                    <div class="module-title">Modul 3: SQLite</div>
+                    <div class="module-description">Møt databasen alene før vi kobler den til serveren.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul3-leksjon1.html"><span>Hva er SQL?<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul3_les1_sql">1</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon2.html"><span>Opprette database og tabell<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul3_les2_create">2</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon3.html"><span>INSERT — legg inn data<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul3_les3_insert">3</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon4.html"><span>SELECT — hent data<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul3_les4_select">4</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon5.html"><span>WHERE og ORDER BY<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul3_les5_where">5</span></a></li>
+                        <li class="lesson-item"><a href="modul3-leksjon6.html"><span>UPDATE, DELETE og SQL-injection<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul3_les6_trygg">6</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 4 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🛠️</div>
+                    <div class="module-title">Modul 4: Skapet-API</div>
+                    <div class="module-description">Bygg backend-en til Skapet mitt steg for steg.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul4-leksjon1.html"><span>Planlegg API-en<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul4_les1_plan">1</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon2.html"><span>Koble Flask til SQLite<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul4_les2_koble">2</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon3.html"><span>GET /ting — hent alle<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul4_les3_getall">3</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon4.html"><span>POST /ting — legg til<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul4_les4_post">4</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon5.html"><span>GET og DELETE pr. id<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul4_les5_iden">5</span></a></li>
+                        <li class="lesson-item"><a href="modul4-leksjon6.html"><span>Feilhåndtering og statuskoder<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul4_les6_feil">6</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 5 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🎨</div>
+                    <div class="module-title">Modul 5: Frontend for Skapet</div>
+                    <div class="module-description">Bygg HTML/JS-siden som snakker med ditt eget API.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul5-leksjon1.html"><span>HTML-skjelett<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul5_les1_skjelett">1</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon2.html"><span>fetch GET — vis alle ting<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul5_les2_fetchget">2</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon3.html"><span>fetch POST — legg til via skjema<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul5_les3_fetchpost">3</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon4.html"><span>fetch DELETE — slettknapp<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul5_les4_fetchdel">4</span></a></li>
+                        <li class="lesson-item"><a href="modul5-leksjon5.html"><span>Polér: tomt skap, feil, lasting<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul5_les5_polish">5</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modul 6 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon">🌟</div>
+                    <div class="module-title">Modul 6: Sluttprosjekt</div>
+                    <div class="module-description">Gjør prosjektet til ditt eget — guidet, men uten fasit.</div>
+                </div>
+                <div class="module-content">
+                    <ul class="lessons-list">
+                        <li class="lesson-item"><a href="modul6-leksjon1.html"><span>Filtrere og sortere<span class="lesson-difficulty difficulty-advanced">Avansert</span></span><span class="lesson-status" data-lesson="modul6_les1_filter">1</span></a></li>
+                        <li class="lesson-item"><a href="modul6-leksjon2.html"><span>Personaliser stilen<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul6_les2_stil">2</span></a></li>
+                        <li class="lesson-item"><a href="modul6-leksjon3.html"><span>README og bruksanvisning<span class="lesson-difficulty difficulty-intermediate">Middels</span></span><span class="lesson-status" data-lesson="modul6_les3_readme">3</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    </div>
+
+    <script src="lesson.js"></script>
+    <script>
+        function refreshProgress() {
+            const statusEls = document.querySelectorAll('.lesson-status[data-lesson]');
+            let total = statusEls.length;
+            let done = 0;
+            const moduleCounters = {};
+            statusEls.forEach(el => {
+                const id = el.getAttribute('data-lesson');
+                const moduleKey = id.split('_')[0];
+                moduleCounters[moduleKey] = (moduleCounters[moduleKey] || 0) + 1;
+                const isDone = localStorage.getItem(`srv_${id}_completed`) === 'true';
+                if (isDone) {
+                    el.classList.add('completed');
+                    el.textContent = '✓';
+                    done++;
+                } else {
+                    el.classList.remove('completed');
+                    if (el.textContent === '✓' || el.textContent.trim() === '') {
+                        el.textContent = String(moduleCounters[moduleKey]);
+                    }
+                }
+            });
+            document.getElementById('completedLessons').textContent = done;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('totalProgress').textContent = pct + '%';
+        }
+        window.addEventListener('load', refreshProgress);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshProgress(); });
+    </script>
+    <script src="../shared/courses.js"></script>
+    <script src="../shared/progression.js"></script>
+</body>
+</html>

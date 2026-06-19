@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: Poengtavle og «spill igjen»</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 3: Poengtavle og «spill igjen»</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå <strong>objekter</strong> som navngitte bøtter for sammenhørende data (<code>poeng.rod</code>, <code>poeng.gul</code>)</li>
+                    <li>Vise poengsummen på skjermen med <code>oppdaterPoeng()</code></li>
+                    <li>Telle opp vinnerens poeng når en runde er ferdig</li>
+                    <li>Skrive <code>nyttSpill()</code> som nullstiller brettet, men <em>beholder</em> poengene</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Nå spiller man én runde og... så er det slutt. Vi vil at man skal kunne spille flere runder på rad og holde tellingen på hvor mange hver spiller har vunnet. Til det trenger vi to nye ting: et sted å lagre poengene, og en knapp for å starte en ny runde.</p>
+
+            <h3>Objekter: navngitte bøtter</h3>
+            <p>Vi skal lagre to tall — rød sine seire og gul sine seire. Vi <em>kunne</em> brukt to løse variabler, men det er ryddigere å samle ting som hører sammen i ett <strong>objekt</strong>:</p>
+            <div class="code-example">let poeng = { rod: 0, gul: 0 };</div>
+            <p>Et objekt er som en eske med <strong>navngitte bøtter</strong>. Her er det to bøtter: en som heter <code>rod</code> og en som heter <code>gul</code>. Begge starter på <code>0</code>. Vi når hver bøtte med et punktum:</p>
+            <div class="code-example">poeng.rod        // verdien i rod-bøtta (0 til å begynne med)
+poeng.gul        // verdien i gul-bøtta
+poeng.rod = 5;   // setter rod-bøtta til 5
+poeng.rod++;     // legger 1 til rod-bøtta</div>
+            <p>Sammenlign med en vanlig variabel: <code>let x = 0;</code> er én bøtte uten navn på innholdet. Objektet <code>poeng</code> er flere bøtter under ett navn, hver med sin egen etikett. Det gjør koden lettere å lese: <code>poeng.rod</code> sier tydelig <em>hva</em> tallet betyr.</p>
+            <div class="tip notification-box">
+                Du har faktisk brukt et objekt før uten å tenke på det: <code>celle.dataset.rad</code> og <code>celle.dataset.kolonne</code> — <code>dataset</code> er en eske med navngitte bøtter, akkurat som <code>poeng</code>.
+            </div>
+
+            <h3>Et sted å vise poengene</h3>
+            <p>Vi legger en poengtavle og en «Nytt spill»-knapp i <code>index.html</code>, under meldingsfeltet. Hele <code>&lt;body&gt;</code> ser nå slik ut:</p>
+            <div class="code-example">&lt;body&gt;
+    &lt;h1&gt;Fire på rad&lt;/h1&gt;
+    &lt;div id="turvisning"&gt;Rød sin tur&lt;/div&gt;
+    &lt;div id="brett"&gt;&lt;/div&gt;
+    &lt;div id="melding"&gt;&lt;/div&gt;
+    &lt;div id="poengtavle"&gt;
+        &lt;span&gt;🔴 Rød: &lt;span id="poengRod"&gt;0&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;🟡 Gul: &lt;span id="poengGul"&gt;0&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;button id="nyttSpill" onclick="nyttSpill()"&gt;Nytt spill&lt;/button&gt;
+    &lt;script src="spill.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</div>
+            <p>De to indre <code>&lt;span&gt;</code>-ene med <code>id="poengRod"</code> og <code>id="poengGul"</code> er hullene der tallene skal vises. Knappen kaller funksjonen <code>nyttSpill()</code> når man klikker.</p>
+
+            <p>Litt CSS i <code>style.css</code> så det ser bra ut:</p>
+            <div class="code-example">#poengtavle { margin: 12px; font-size: 1.2em; display: flex; gap: 20px; justify-content: center; }
+button { font-size: 1em; padding: 8px 16px; margin: 4px; border: none; border-radius: 8px; cursor: pointer; }</div>
+
+            <h3>Funksjonen <code>oppdaterPoeng()</code></h3>
+            <p>Akkurat som med turvisningen må vi <em>kopiere</em> tilstanden (tallene i <code>poeng</code>) ut til skjermen. Vi finner de to span-ene og setter teksten deres:</p>
+            <div class="code-example">function oppdaterPoeng() {
+    document.getElementById("poengRod").textContent = poeng.rod;
+    document.getElementById("poengGul").textContent = poeng.gul;
+}</div>
+
+            <h3>Tell opp vinneren</h3>
+            <p>Når en runde vinnes, legger vi 1 til riktig spiller og oppdaterer tavla. Det skjer i vinner-grenen av <code>gjorTrekk</code>, like før <code>return</code>:</p>
+            <div class="code-example">if (sjekkVinner(rad, kol)) {
+    spilletErSlutt = true;
+    markerVinner(rad, kol);
+    const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+    meldingEl.textContent = navn + " vant! 🎉";
+    if (aktivSpiller === ROD) poeng.rod++; else poeng.gul++;
+    oppdaterPoeng();
+    return;
+}</div>
+            <p><code>if (aktivSpiller === ROD) poeng.rod++; else poeng.gul++;</code> betyr: «var det rød som vant, øk rød sin bøtte med 1, ellers øk gul sin». Etterpå viser <code>oppdaterPoeng()</code> det nye tallet.</p>
+
+            <h3>Funksjonen <code>nyttSpill()</code></h3>
+            <p>En ny runde må nullstille det som hører til <em>brettet</em>: et tomt brett, rød begynner, spillet er ikke slutt, og meldingsfeltet tømmes. Men poengene rører vi <strong>ikke</strong> — de skal samle seg over flere runder:</p>
+            <div class="code-example">function nyttSpill() {
+    lagBrett();
+    aktivSpiller = ROD;
+    spilletErSlutt = false;
+    meldingEl.textContent = "";
+    tegnBrett();
+    oppdaterTurvisning();
+}</div>
+            <p>Legg merke til hva som <em>ikke</em> står her: <code>poeng</code> nevnes ikke i det hele tatt. Derfor blir tallene stående uendret hver gang vi starter en ny runde. Det er nettopp slik en poengtavle skal virke.</p>
+            <div class="checkpoint notification-box">
+                <code>nyttSpill()</code> nullstiller <strong>runden</strong> (brett, tur, melding, spilletErSlutt). Poengtavla lever <strong>over</strong> rundene. Skille mellom «hva som hører til én runde» og «hva som varer på tvers av runder» er en viktig vane.
+            </div>
+
+            <h3>Bruk <code>nyttSpill()</code> ved oppstart</h3>
+            <p>Se nøye: <code>nyttSpill()</code> gjør allerede alt det oppstarten vår gjorde — <code>lagBrett()</code>, <code>tegnBrett()</code> og <code>oppdaterTurvisning()</code>. Da kan vi erstatte de tre oppstartslinjene med ett enkelt kall. Helt nederst i <code>spill.js</code> bytter vi ut:</p>
+            <div class="code-example">// før:
+lagBrett();
+tegnBrett();
+oppdaterTurvisning();
+
+// etter:
+nyttSpill();</div>
+            <p>Nå starter spillet på nøyaktig samme måte som «Nytt spill»-knappen — ryddig og uten gjentakelse.</p>
+
+            <div class="exercise">
+                <h3>Liten øvelse: hva nullstilles, hva beholdes?</h3>
+                <p>Rød har vunnet 2 runder, gul 1. Midt i en ny runde (brettet er halvfullt) trykker noen «Nytt spill». For hver av disse — blir den nullstilt eller beholdt? <code>brett</code>, <code>aktivSpiller</code>, <code>poeng.rod</code>, <code>spilletErSlutt</code>, <code>poeng.gul</code>.</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <ul>
+                        <li><code>brett</code> — <strong>nullstilles</strong> (tomt brett via <code>lagBrett()</code>).</li>
+                        <li><code>aktivSpiller</code> — <strong>nullstilles</strong> til <code>ROD</code> (rød begynner alltid).</li>
+                        <li><code>spilletErSlutt</code> — <strong>nullstilles</strong> til <code>false</code>.</li>
+                        <li><code>poeng.rod</code> — <strong>beholdes</strong> (fortsatt 2).</li>
+                        <li><code>poeng.gul</code> — <strong>beholdes</strong> (fortsatt 1).</li>
+                    </ul>
+                    <p><code>nyttSpill()</code> nevner ikke <code>poeng</code>, så stillingen 2–1 står seg.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg <code>let poeng = { rod: 0, gul: 0 };</code> i tilstands-delen øverst i <code>spill.js</code>.</li>
+                    <li>Legg til poengtavla og «Nytt spill»-knappen i <code>index.html</code> (samme rekkefølge som over), og CSS-en i <code>style.css</code>.</li>
+                    <li>Skriv <code>oppdaterPoeng()</code>.</li>
+                    <li>I vinner-grenen av <code>gjorTrekk</code>: tell opp vinneren og kall <code>oppdaterPoeng()</code>.</li>
+                    <li>Skriv <code>nyttSpill()</code>, og bytt ut de tre oppstartslinjene nederst med ett <code>nyttSpill();</code>.</li>
+                    <li><strong>Test:</strong> vinn to ganger med rød — tavla skal vise 🔴 2. Trykk «Nytt spill» midt i en runde: brettet tømmes, men stillingen står.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p><strong>Tilstand</strong> øverst i <code>spill.js</code>:</p>
+                    <div class="code-example">let poeng = { rod: 0, gul: 0 };</div>
+                    <p><strong><code>index.html</code></strong> (<code>&lt;body&gt;</code>):</p>
+                    <div class="code-example">&lt;body&gt;
+    &lt;h1&gt;Fire på rad&lt;/h1&gt;
+    &lt;div id="turvisning"&gt;Rød sin tur&lt;/div&gt;
+    &lt;div id="brett"&gt;&lt;/div&gt;
+    &lt;div id="melding"&gt;&lt;/div&gt;
+    &lt;div id="poengtavle"&gt;
+        &lt;span&gt;🔴 Rød: &lt;span id="poengRod"&gt;0&lt;/span&gt;&lt;/span&gt;
+        &lt;span&gt;🟡 Gul: &lt;span id="poengGul"&gt;0&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;button id="nyttSpill" onclick="nyttSpill()"&gt;Nytt spill&lt;/button&gt;
+    &lt;script src="spill.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</div>
+                    <p><strong><code>style.css</code></strong>:</p>
+                    <div class="code-example">#poengtavle { margin: 12px; font-size: 1.2em; display: flex; gap: 20px; justify-content: center; }
+button { font-size: 1em; padding: 8px 16px; margin: 4px; border: none; border-radius: 8px; cursor: pointer; }</div>
+                    <p><strong><code>spill.js</code></strong> — funksjonene:</p>
+                    <div class="code-example">function oppdaterPoeng() {
+    document.getElementById("poengRod").textContent = poeng.rod;
+    document.getElementById("poengGul").textContent = poeng.gul;
+}
+
+function nyttSpill() {
+    lagBrett();
+    aktivSpiller = ROD;
+    spilletErSlutt = false;
+    meldingEl.textContent = "";
+    tegnBrett();
+    oppdaterTurvisning();
+}</div>
+                    <p>Vinner-grenen i <code>gjorTrekk</code>:</p>
+                    <div class="code-example">if (sjekkVinner(rad, kol)) {
+    spilletErSlutt = true;
+    markerVinner(rad, kol);
+    const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+    meldingEl.textContent = navn + " vant! 🎉";
+    if (aktivSpiller === ROD) poeng.rod++; else poeng.gul++;
+    oppdaterPoeng();
+    return;
+}</div>
+                    <p>Og oppstarten nederst i <code>spill.js</code>:</p>
+                    <div class="code-example">nyttSpill();</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg forstår objektet <code>poeng</code> og bøttene <code>poeng.rod</code> / <code>poeng.gul</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har lagt til poengtavla og «Nytt spill»-knappen i <code>index.html</code> med CSS.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har <code>oppdaterPoeng()</code> og teller opp vinneren i <code>gjorTrekk</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har <code>nyttSpill()</code> og starter spillet med ett <code>nyttSpill();</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Poengene øker når noen vinner, og beholdes når jeg trykker «Nytt spill».</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Nå kan man spille runde etter runde med poengtelling. Én leksjon igjen i Modul 4: finpuss og småfiks.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul4_les3_poengtavle';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

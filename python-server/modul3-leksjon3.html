@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: INSERT — legg inn data</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 3: INSERT — legg inn data</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Bruke <code>INSERT INTO ... VALUES ...</code></li>
+                    <li>Bruke <code>?</code>-plassholdere</li>
+                    <li>Legge inn flere rader med <code>executemany</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Den enkle versjonen</h3>
+            <p>Slik <strong>kunne</strong> man skrevet det:</p>
+            <div class="code-example">cursor.execute("INSERT INTO ting (navn, kategori) VALUES ('Norsk-bok', 'bok')")</div>
+            <p>Det fungerer — men er <strong>farlig</strong>. Hvis verdiene kommer fra brukeren, kan de inneholde tegn som ødelegger SQL-en eller hacker databasen. Dette skal vi lære om i Modul 3 leksjon 6.</p>
+
+            <h3>Den riktige versjonen — med <code>?</code></h3>
+            <div class="code-example">cursor.execute(
+    "INSERT INTO ting (navn, kategori) VALUES (?, ?)",
+    ("Norsk-bok", "bok")
+)</div>
+            <p>Hvert <code>?</code> er en plassholder. SQLite setter inn verdiene fra tuppelen — trygt, uten at noen tegn kan «slippe ut» og endre SQL-en.</p>
+
+            <div class="good-practice notification-box">
+                <strong>Alltid</strong> bruk <code>?</code>-plassholdere når verdier kommer fra variabler. Aldri bygg SQL med <code>+</code> eller f-strenger.
+            </div>
+
+            <h3>Komplett eksempel</h3>
+            <div class="code-example">import sqlite3
+
+conn = sqlite3.connect("skapet.db")
+cursor = conn.cursor()
+
+cursor.execute(
+    "INSERT INTO ting (navn, kategori) VALUES (?, ?)",
+    ("Norsk-bok", "bok")
+)
+cursor.execute(
+    "INSERT INTO ting (navn, kategori) VALUES (?, ?)",
+    ("Gymsko", "klær")
+)
+
+conn.commit()
+conn.close()
+
+print("La inn 2 rader.")</div>
+
+            <h3>Mange rader på én gang: <code>executemany</code></h3>
+            <div class="code-example">data = [
+    ("Matpakke",  "mat"),
+    ("Lader",     "utstyr"),
+    ("Pennal",    "utstyr"),
+]
+
+cursor.executemany(
+    "INSERT INTO ting (navn, kategori) VALUES (?, ?)",
+    data
+)
+conn.commit()</div>
+
+            <h3>Hva med id?</h3>
+            <p>Vi setter ikke inn <code>id</code> — den er <code>AUTOINCREMENT</code>, og SQLite gir hver rad sin egen.</p>
+
+            <h3>Hente inn id-en til den du nettopp la til</h3>
+            <div class="code-example">cursor.execute("INSERT INTO ting (navn, kategori) VALUES (?, ?)", ("Bok", "bok"))
+ny_id = cursor.lastrowid
+print(f"Ny id: {ny_id}")</div>
+            <p>Veldig nyttig når frontend trenger å vite hvilken id som ble laget.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag et nytt skript <code>fyll_inn.py</code>.</li>
+                    <li>Koble til <code>skapet.db</code>.</li>
+                    <li>Bruk <code>executemany</code> til å legge inn minst 5 ting fra ditt eget skap.</li>
+                    <li>Husk <code>commit()</code> til slutt.</li>
+                    <li>Kjør skriptet, og kjør det igjen — duplikatene legger seg på topp av hverandre. Det er greit nå.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">import sqlite3
+
+conn = sqlite3.connect("skapet.db")
+cursor = conn.cursor()
+
+mine_ting = [
+    ("Naturfag-bok",  "bok"),
+    ("Treningstights","klær"),
+    ("Yoghurt",       "mat"),
+    ("Lader",         "utstyr"),
+    ("Pennal",        "utstyr"),
+]
+
+cursor.executemany(
+    "INSERT INTO ting (navn, kategori) VALUES (?, ?)",
+    mine_ting
+)
+
+conn.commit()
+print(f"La inn {cursor.rowcount} rader.")
+conn.close()</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har brukt INSERT med <code>?</code>-plassholdere.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>executemany</code> for flere rader.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har lagt inn minst 5 av mine egne ting.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg vet hvorfor <code>?</code> er trygt.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul3_les3_insert';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

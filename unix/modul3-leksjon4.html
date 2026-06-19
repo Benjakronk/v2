@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Iterere (xargs, while)</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 4: Iterere (xargs, while)</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Bruke <code>xargs</code> for å mate utdata til en kommando som argumenter</li>
+                    <li>Sette inn ett argument om gangen med <code>xargs -I {}</code></li>
+                    <li>Bruke <code>while read</code> til å lese linje for linje</li>
+                    <li>Lage en enkel <code>for</code>-løkke over filer</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>I forrige leksjon plukket vi ut data. Nå skal vi <em>gjøre noe</em> for hver linje. I PowerShell het det <code>ForEach-Object</code>. I bash har vi tre vanlige måter.</p>
+
+            <h3><code>xargs</code> — mate utdata som argumenter</h3>
+            <p>Pipelinen sender tekst som <em>stdin</em>. Men noen kommandoer (som <code>rm</code>) tar ikke fil-input — de vil ha filnavn som <em>argumenter</em>. <code>xargs</code> oversetter:</p>
+            <div class="code-example"># Slett alle .tmp-filer i mappa
+ls *.tmp | xargs rm
+
+# Tell linjer i alle .py-filer
+find . -name "*.py" | xargs wc -l</div>
+
+            <h3><code>xargs -I {}</code> — sett inn ett argument om gangen</h3>
+            <p>Hva hvis du må ha argumentet et bestemt sted, ikke bare på slutten?</p>
+            <div class="code-example"># Lag en sikkerhetskopi av hver .txt-fil
+ls *.txt | xargs -I {} cp {} {}.bak
+
+# Skriv ut hvert filnavn med en tekst
+ls | xargs -I {} echo "Fant: {}"</div>
+
+            <div class="warning-box notification-box">
+                Filnavn med mellomrom forvirrer <code>xargs</code>. Bruk <code>find ... -print0 | xargs -0 ...</code> som en mer robust variant — <code>-print0</code> skiller filnavn med null-tegn i stedet for mellomrom.
+            </div>
+
+            <h3><code>while read</code> — løkke linje for linje</h3>
+            <div class="code-example">cat handleliste.txt | while read vare; do
+    echo "Husk å kjøpe: $vare"
+done</div>
+            <p>Hver runde leser <code>read</code> én linje fra stdin og lagrer den i variabelen <code>vare</code>.</p>
+
+            <h3><code>for f in *.txt</code> — løkke over filer direkte</h3>
+            <div class="code-example">for f in *.txt; do
+    echo "$f har $(wc -l &lt; "$f") linjer"
+done
+
+# En linje:
+for f in *.jpg; do echo "Bilde: $f"; done</div>
+
+            <div class="tip notification-box">
+                For-løkka over filnavn er ofte tryggere enn <code>ls | xargs</code> — <code>for</code>-syntaksen håndterer mellomrom riktig hvis du setter <code>"$f"</code> i anførselstegn.
+            </div>
+
+            <h3>Hvilken bør jeg bruke?</h3>
+            <table class="demo-table">
+                <thead><tr><th>Situasjon</th><th>Anbefalt</th></tr></thead>
+                <tbody>
+                    <tr><td>Mate filnavn til en enkel kommando</td><td><code>xargs</code></td></tr>
+                    <tr><td>Filnavn med rare tegn</td><td><code>find -print0 | xargs -0</code> eller <code>for</code></td></tr>
+                    <tr><td>Behandle linjer fra en tekstfil</td><td><code>while read</code></td></tr>
+                    <tr><td>Gjøre noe per fil i mappa</td><td><code>for f in *.ext</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Hilsen til alle</h3>
+                <ol>
+                    <li>Lag fila <code>klasse.txt</code> med fem navn (én per linje).</li>
+                    <li>Bruk <code>while read</code> til å skrive ut «Hei, &lt;navn&gt;!» for hver linje.</li>
+                    <li>Lag tre tomme test-filer: <code>touch a.txt b.txt c.txt</code>.</li>
+                    <li>Bruk en <code>for</code>-løkke til å skrive ut filnavnet til hver: <code>for f in *.txt; do echo "Fil: $f"; done</code>.</li>
+                    <li>Bruk <code>xargs -I {}</code> til å lage en kopi <code>.bak</code> av hver: <code>ls *.txt | xargs -I {} cp {} {}.bak</code>.</li>
+                    <li>Verifiser med <code>ls *.bak</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~$</span> cat &gt; klasse.txt &lt;&lt;EOF
+Anna
+Bjørn
+Carl
+Dina
+Erik
+EOF
+<span class="unix-prompt">elev@laptop:~$</span> cat klasse.txt | while read navn; do echo "Hei, $navn!"; done
+<span class="unix-output">Hei, Anna!
+Hei, Bjørn!
+Hei, Carl!
+Hei, Dina!
+Hei, Erik!</span>
+<span class="unix-prompt">elev@laptop:~$</span> touch a.txt b.txt c.txt
+<span class="unix-prompt">elev@laptop:~$</span> for f in *.txt; do echo "Fil: $f"; done
+<span class="unix-output">Fil: a.txt
+Fil: b.txt
+Fil: c.txt
+Fil: klasse.txt</span>
+<span class="unix-prompt">elev@laptop:~$</span> ls *.txt | xargs -I {} cp {} {}.bak
+<span class="unix-prompt">elev@laptop:~$</span> ls *.bak
+<span class="unix-output">a.txt.bak  b.txt.bak  c.txt.bak  klasse.txt.bak</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Bruk <code>xargs -n 1</code> for å kjøre kommandoen én gang per argument i stedet for samlet.</li>
+                    <li>Lag en løkke som teller bare <code>.py</code>-filer i et tre: <code>find . -name "*.py" | wc -l</code>. Sammenlign med <code>find . -name "*.py" | xargs wc -l</code>.</li>
+                    <li>Søk opp <code>parallel</code> (GNU parallel). Det er som <code>xargs</code> men kan kjøre flere ting samtidig.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har brukt <code>xargs</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>xargs -I {}</code> for å plassere argumenter.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har skrevet en <code>while read</code>-løkke.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har skrevet en <code>for f in *.txt</code>-løkke.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet når jeg bør velge hvilken løsning.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført Modul 3!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul3_les4_foreach';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Returnere JSON</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 1: Returnere JSON</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hva JSON er</li>
+                    <li>Returnere lister og dicts som JSON med <code>jsonify</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er JSON?</h3>
+            <p>JSON («JavaScript Object Notation») er det <em>universelle</em> språket for å sende data mellom systemer. Det ser slik ut:</p>
+            <div class="code-example">{
+    "navn": "Anna",
+    "alder": 17,
+    "hobbyer": ["lesing", "fotball"]
+}</div>
+            <p>Det er nesten identisk med en Python-dict — bare med <code>"</code> rundt nøkler og noen små forskjeller (<code>true</code> i stedet for <code>True</code>).</p>
+
+            <h3>Hvorfor JSON og ikke HTML?</h3>
+            <p>HTML er for <em>visning</em> (mennesker leser det). JSON er for <em>data</em> (programmer leser det). Når frontend snakker med backend, sendes data i JSON.</p>
+
+            <h3>Returnere JSON fra Flask</h3>
+            <div class="code-example">from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route("/info")
+def info():
+    return jsonify({
+        "app": "Skapet mitt",
+        "versjon": "0.1",
+        "klar": True
+    })</div>
+
+            <p>Test i nettleseren: <code>http://127.0.0.1:5000/info</code>.</p>
+
+            <h3>Returnere en liste</h3>
+            <div class="code-example">@app.route("/ting")
+def liste_ting():
+    ting = [
+        {"id": 1, "navn": "Norsk-bok",     "kategori": "bok"},
+        {"id": 2, "navn": "Gymtøy",        "kategori": "klær"},
+        {"id": 3, "navn": "Matpakke",      "kategori": "mat"},
+    ]
+    return jsonify(ting)</div>
+
+            <p>Du sender ut <strong>fast data</strong> — vi har ingen database ennå. Det får vi i Modul 4.</p>
+
+            <h3>Hva gjør <code>jsonify</code>?</h3>
+            <ul>
+                <li>Konverterer Python-dict/-liste til JSON-tekst</li>
+                <li>Setter riktig <code>Content-Type: application/json</code> i svaret</li>
+                <li>Håndterer norske tegn riktig</li>
+            </ul>
+
+            <div class="tip notification-box">
+                Du <em>kan</em> også bare returnere en dict direkte (Flask gjør det om automatisk). Men <code>jsonify</code> er tydeligere og virker også for lister på topp-nivå.
+            </div>
+
+            <h3>Hvordan ser JSON ut i nettleseren?</h3>
+            <p>Moderne nettlesere viser JSON som en pen tabell. Hvis det ser stygt ut, installer en JSON-formatter-utvidelse — eller sjekk under <strong>Network</strong>-fanen i F12 → klikk på <em>Response</em>.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag <code>app.py</code> med en route <code>/info</code> som returnerer din egen versjon av app-en (navn, versjon, ditt navn).</li>
+                    <li>Lag en route <code>/ting</code> som returnerer en hardkodet liste på minst 3 ting i skapet ditt.</li>
+                    <li>Test begge i nettleseren.</li>
+                    <li>Åpne F12 → Network → klikk på forespørselen mot <code>/ting</code>. Sjekk at <code>Content-Type</code> er <code>application/json</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route("/info")
+def info():
+    return jsonify({
+        "app": "Skapet mitt",
+        "versjon": "0.1",
+        "forfatter": "Anna"
+    })
+
+@app.route("/ting")
+def liste_ting():
+    return jsonify([
+        {"id": 1, "navn": "Norsk-bok",  "kategori": "bok"},
+        {"id": 2, "navn": "Gymsko",     "kategori": "klær"},
+        {"id": 3, "navn": "Matpakke",   "kategori": "mat"},
+        {"id": 4, "navn": "Lader",      "kategori": "utstyr"},
+    ])
+
+if __name__ == "__main__":
+    app.run(debug=True)</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet hva JSON er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har returnert en dict som JSON.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har returnert en liste som JSON.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har sett <code>Content-Type: application/json</code> i Network-fanen.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul2_les1_json';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

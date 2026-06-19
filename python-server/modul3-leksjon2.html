@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Opprette database og tabell</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 2: Opprette database og tabell</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Bruke <code>sqlite3</code>-modulen i Python</li>
+                    <li>Opprette en databasefil</li>
+                    <li>Lage en tabell med <code>CREATE TABLE</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Vi jobber midlertidig utenfor Flask</h3>
+            <p>I denne modulen lager vi små Python-skript for å øve på SQL alene. Vi bruker samme <code>skapet-server</code>-mappa, men lager nye filer for SQL-eksperimentene.</p>
+
+            <h3>Lag <code>db_eksperiment.py</code></h3>
+            <p>I <code>skapet-server</code>:</p>
+            <div class="code-example">import sqlite3
+
+# Koble til (lager fila hvis den ikke finnes)
+conn = sqlite3.connect("skapet.db")
+cursor = conn.cursor()
+
+# Lag tabellen
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS ting (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        navn TEXT NOT NULL,
+        kategori TEXT NOT NULL,
+        lagt_til TEXT
+    )
+""")
+
+conn.commit()  # lagre endringene
+conn.close()
+
+print("Database og tabell klar!")</div>
+
+            <h3>Forklart linje for linje</h3>
+            <ul>
+                <li><code>sqlite3.connect("skapet.db")</code> — kobler til databasefila. Lager den hvis den mangler.</li>
+                <li><code>conn.cursor()</code> — en <em>cursor</em> er objektet du sender SQL gjennom.</li>
+                <li><code>"""..."""</code> — en flerlinjet streng. Vanlig for lengre SQL.</li>
+                <li><code>CREATE TABLE IF NOT EXISTS</code> — lag tabellen hvis den ikke finnes (uten å feile om den finnes).</li>
+                <li><code>id INTEGER PRIMARY KEY AUTOINCREMENT</code> — id-en er et heltall som SQLite gir verdier til automatisk (1, 2, 3, ...).</li>
+                <li><code>NOT NULL</code> — kolonnen må ha en verdi.</li>
+                <li><code>conn.commit()</code> — lagre endringene til disk. Glem ikke!</li>
+                <li><code>conn.close()</code> — vær ryddig.</li>
+            </ul>
+
+            <h3>Kjør skriptet</h3>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> python db_eksperiment.py
+<span class="output">Database og tabell klar!</span></div>
+
+            <h3>Bekreft at fila finnes</h3>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> ls *.db
+<span class="output">skapet.db</span></div>
+
+            <p>(Husker du <code>ls</code> fra PowerShell-kurset?)</p>
+
+            <h3>Hva er en SQLite-fil?</h3>
+            <p>Bare en vanlig fil. Du kan kopiere, sikkerhetskopiere eller flytte den. Hele databasen (struktur + data) er der.</p>
+
+            <h3>Datatyper i SQLite</h3>
+            <table class="demo-table">
+                <thead><tr><th>Type</th><th>Brukes til</th></tr></thead>
+                <tbody>
+                    <tr><td><code>INTEGER</code></td><td>Heltall</td></tr>
+                    <tr><td><code>TEXT</code></td><td>Tekst (strenger)</td></tr>
+                    <tr><td><code>REAL</code></td><td>Desimaltall</td></tr>
+                    <tr><td><code>BLOB</code></td><td>Rådata (bilder etc.) — sjelden brukt</td></tr>
+                </tbody>
+            </table>
+
+            <div class="tip notification-box">
+                SQLite er <em>fleksibelt</em> med typer — du kan stappe en tekst inn i en INTEGER-kolonne uten at den klager. Andre databaser er strengere. Bruk likevel riktig type — det hjelper deg selv.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag <code>db_eksperiment.py</code> med koden ovenfor.</li>
+                    <li>Kjør den.</li>
+                    <li>Sjekk at <code>skapet.db</code> finnes.</li>
+                    <li>Kjør skriptet på nytt — får du feil? Hvorfor / hvorfor ikke?</li>
+                    <li>Endre tabellen til å ha en ekstra kolonne <code>vekt INTEGER</code>. Slett <code>skapet.db</code> først (siden vi ikke har lært å endre tabeller ennå), så kjør skriptet på nytt.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Skriptet kjøres uten feil andre gang takket være <code>IF NOT EXISTS</code>. Hadde det vært bare <code>CREATE TABLE ting (...)</code> ville du fått feil andre gang.</p>
+                    <div class="code-example">cursor.execute("""
+    CREATE TABLE IF NOT EXISTS ting (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        navn TEXT NOT NULL,
+        kategori TEXT NOT NULL,
+        lagt_til TEXT,
+        vekt INTEGER
+    )
+""")</div>
+                    <div class="terminal"><span class="prompt">(venv) PS&gt;</span> rm skapet.db
+<span class="prompt">(venv) PS&gt;</span> python db_eksperiment.py</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har laget <code>db_eksperiment.py</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har kjørt skriptet og fått <code>skapet.db</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet hva <code>commit()</code> gjør.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har lagt til en ekstra kolonne i tabellen.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har en database!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul3_les2_create';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

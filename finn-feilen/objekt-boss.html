@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Objekter 11 – BOSS: Tre feil!</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #080f08; color: #eee; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+    .oppgave-boks { background: #0f180f; border: 2px solid #69f04a; border-radius: 12px; padding: 24px 32px; max-width: 640px; width: 100%; margin-bottom: 32px; box-shadow: 0 0 28px rgba(105,240,74,0.12); }
+    .oppgave-boks h2 { color: #69f04a; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.7; }
+    .oppgave-boks ul { line-height: 2.2; }
+    code { background: #0a120a; padding: 2px 7px; border-radius: 4px; font-family: 'Courier New', monospace; color: #b9f6ca; }
+    h1 { color: #69f04a; font-size: 2rem; margin-bottom: 4px; }
+    .undertittel { color: #1a3a1a; margin-bottom: 28px; }
+    .panel { background: #0f180f; border: 1px solid #1a2e1a; border-radius: 10px; padding: 20px 24px; max-width: 580px; width: 100%; margin-bottom: 22px; }
+    .panel h3 { color: #69f04a; margin-top: 0; }
+    .panel p   { margin: 4px 0 12px; font-size: 0.95rem; color: #446644; }
+    button { background-color: #2e7d32; color: white; border: none; padding: 10px 22px; font-size: 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 6px 6px 0 0; }
+    .svar { margin-top: 12px; font-size: 1rem; line-height: 1.8; min-height: 28px; color: #a5d6a7; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🌿 Objekter 11 – BOSS: Tre feil!</h2>
+    <p>Et naturreservat har tre paneler – alle tre er ødelagt. Finn og fiks <strong>tre feil</strong>.</p>
+    <ul>
+      <li>🐛 <strong>Panel 1:</strong> Viser <code>undefined</code> for én egenskap</li>
+      <li>🐛 <strong>Panel 2:</strong> Teller ikke opp antallet riktig</li>
+      <li>🐛 <strong>Panel 3:</strong> Viser info om feil dyr</li>
+    </ul>
+    <p>💡 Bruk det du lærte i oppgave 02, 07 og 06.</p>
+  </div>
+
+  <h1>🦅 Naturreservatet</h1>
+  <p class="undertittel">Dyreregisteret</p>
+
+  <!-- PANEL 1: feil egenskapsnavn (Alder vs alder) -->
+  <div class="panel">
+    <h3>🦌 Panel 1 – Dyreinfo</h3>
+    <p>Skal vise all info om hjorten</p>
+    <button onclick="visHjort()">Vis hjort</button>
+    <div id="hjort-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 2: egenskap oppdateres ikke -->
+  <div class="panel">
+    <h3>🐺 Panel 2 – Ulvetelling</h3>
+    <p>Klikk for å registrere en ny ulveobservasjon</p>
+    <button onclick="registrerUlv()">Registrer observasjon</button>
+    <div id="ulv-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 3: feil objekt leses -->
+  <div class="panel">
+    <h3>🦅 Panel 3 – Fugleregisteret</h3>
+    <p>Knapp 1 viser ørnen. Knapp 2 skal vise havørnen – men viser ørnen!</p>
+    <button onclick="visOrn()">Vis ørn</button>
+    <button onclick="visHavorn()">Vis havørn</button>
+    <div id="fugl-ut" class="svar"></div>
+  </div>
+
+  <script>
+    // PANEL 1 – FEIL: .Alder finnes ikke, egenskapen heter .alder
+    let hjort = { navn: "Kronhjort", alder: 4, vekt: 180 };
+
+    function visHjort() {
+      document.getElementById("hjort-ut").innerText =
+        "🦌 " + hjort.navn + "\nAlder: " + hjort.Alder + " år\nVekt: " + hjort.vekt + " kg";
+    }
+
+    // PANEL 2 – FEIL: antallet oppdateres ikke
+    let ulveflokk = { art: "Ulv", antall: 0 };
+
+    function registrerUlv() {
+      document.getElementById("ulv-ut").innerText =
+        "🐺 " + ulveflokk.art + " – observasjoner: " + ulveflokk.antall;
+    }
+
+    // PANEL 3 – FEIL: visHavorn() leser fra orn i stedet for havorn
+    let orn    = { art: "Kongeørn",  vingespenn: 220, status: "Truet" };
+    let havorn = { art: "Havørn",    vingespenn: 245, status: "Sårbar" };
+
+    function visOrn() {
+      document.getElementById("fugl-ut").innerText =
+        "🦅 " + orn.art + "\nVingespenn: " + orn.vingespenn + " cm\nStatus: " + orn.status;
+    }
+
+    function visHavorn() {
+      document.getElementById("fugl-ut").innerText =
+        "🦅 " + orn.art + "\nVingespenn: " + orn.vingespenn + " cm\nStatus: " + orn.status;
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Objekter 11 – BOSS: Tre feil!</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #080f08; color: #eee; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+    .oppgave-boks { background: #0f180f; border: 2px solid #69f04a; border-radius: 12px; padding: 24px 32px; max-width: 640px; width: 100%; margin-bottom: 32px; box-shadow: 0 0 28px rgba(105,240,74,0.12); }
+    .oppgave-boks h2 { color: #69f04a; margin-top: 0; font-size: 1.6rem; }
+    .oppgave-boks p  { line-height: 1.7; }
+    .oppgave-boks ul { line-height: 2.2; }
+    code { background: #0a120a; padding: 2px 7px; border-radius: 4px; font-family: 'Courier New', monospace; color: #b9f6ca; }
+    h1 { color: #69f04a; font-size: 2rem; margin-bottom: 4px; }
+    .undertittel { color: #1a3a1a; margin-bottom: 28px; }
+    .panel { background: #0f180f; border: 1px solid #1a2e1a; border-radius: 10px; padding: 20px 24px; max-width: 580px; width: 100%; margin-bottom: 22px; }
+    .panel h3 { color: #69f04a; margin-top: 0; }
+    .panel p   { margin: 4px 0 12px; font-size: 0.95rem; color: #446644; }
+    button { background-color: #2e7d32; color: white; border: none; padding: 10px 22px; font-size: 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; margin: 6px 6px 0 0; }
+    .svar { margin-top: 12px; font-size: 1rem; line-height: 1.8; min-height: 28px; color: #a5d6a7; }
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🌿 Objekter 11 – BOSS: Tre feil!</h2>
+    <p>Et naturreservat har tre paneler – alle tre er ødelagt. Finn og fiks <strong>tre feil</strong>.</p>
+    <ul>
+      <li>🐛 <strong>Panel 1:</strong> Viser <code>undefined</code> for én egenskap</li>
+      <li>🐛 <strong>Panel 2:</strong> Teller ikke opp antallet riktig</li>
+      <li>🐛 <strong>Panel 3:</strong> Viser info om feil dyr</li>
+    </ul>
+    <p>💡 Bruk det du lærte i oppgave 02, 07 og 06.</p>
+  </div>
+
+  <h1>🦅 Naturreservatet</h1>
+  <p class="undertittel">Dyreregisteret</p>
+
+  <!-- PANEL 1: feil egenskapsnavn (Alder vs alder) -->
+  <div class="panel">
+    <h3>🦌 Panel 1 – Dyreinfo</h3>
+    <p>Skal vise all info om hjorten</p>
+    <button onclick="visHjort()">Vis hjort</button>
+    <div id="hjort-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 2: egenskap oppdateres ikke -->
+  <div class="panel">
+    <h3>🐺 Panel 2 – Ulvetelling</h3>
+    <p>Klikk for å registrere en ny ulveobservasjon</p>
+    <button onclick="registrerUlv()">Registrer observasjon</button>
+    <div id="ulv-ut" class="svar"></div>
+  </div>
+
+  <!-- PANEL 3: feil objekt leses -->
+  <div class="panel">
+    <h3>🦅 Panel 3 – Fugleregisteret</h3>
+    <p>Knapp 1 viser ørnen. Knapp 2 skal vise havørnen – men viser ørnen!</p>
+    <button onclick="visOrn()">Vis ørn</button>
+    <button onclick="visHavorn()">Vis havørn</button>
+    <div id="fugl-ut" class="svar"></div>
+  </div>
+
+  <script>
+    // PANEL 1 – FEIL: .Alder finnes ikke, egenskapen heter .alder
+    let hjort = { navn: "Kronhjort", alder: 4, vekt: 180 };
+
+    function visHjort() {
+      document.getElementById("hjort-ut").innerText =
+        "🦌 " + hjort.navn + "\nAlder: " + hjort.Alder + " år\nVekt: " + hjort.vekt + " kg";
+    }
+
+    // PANEL 2 – FEIL: antallet oppdateres ikke
+    let ulveflokk = { art: "Ulv", antall: 0 };
+
+    function registrerUlv() {
+      document.getElementById("ulv-ut").innerText =
+        "🐺 " + ulveflokk.art + " – observasjoner: " + ulveflokk.antall;
+    }
+
+    // PANEL 3 – FEIL: visHavorn() leser fra orn i stedet for havorn
+    let orn    = { art: "Kongeørn",  vingespenn: 220, status: "Truet" };
+    let havorn = { art: "Havørn",    vingespenn: 245, status: "Sårbar" };
+
+    function visOrn() {
+      document.getElementById("fugl-ut").innerText =
+        "🦅 " + orn.art + "\nVingespenn: " + orn.vingespenn + " cm\nStatus: " + orn.status;
+    }
+
+    function visHavorn() {
+      document.getElementById("fugl-ut").innerText =
+        "🦅 " + orn.art + "\nVingespenn: " + orn.vingespenn + " cm\nStatus: " + orn.status;
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg klarte boss-utfordringen «Objekter 11 – BOSS: Tre feil!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='objekt_boss';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

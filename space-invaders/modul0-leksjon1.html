@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Hva skal vi bygge?</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 1: Hva skal vi bygge?</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hva Space Invaders er som spill</li>
+                    <li>Vite hvilke deler vi skal bygge — frontend og backend</li>
+                    <li>Forklare hvorfor vi trenger en server til å huske toppscoren</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Denne leksjonen er <strong>helt uten kode</strong>. Først tar vi bildet av hele prosjektet — så blir det mye lettere å forstå hvorfor vi gjør hver enkelt ting senere.</p>
+
+            <h3>Hva er Space Invaders?</h3>
+            <p>Space Invaders er et arkadespill fra 1978. Reglene er enkle:</p>
+            <ul>
+                <li>Du styrer et lite skip nederst på skjermen.</li>
+                <li>Et stort gitter av romvesen kommer ned mot deg.</li>
+                <li>Du skyter dem; de skyter tilbake.</li>
+                <li>Når du dreper alle: ny bølge, raskere fiender. Spillet fortsetter til du mister alle liv.</li>
+            </ul>
+            <p>Det er det vi skal lage — fra en blank HTML-fil til et fungerende spill med leaderboard.</p>
+
+            <h3>To deler: frontend og backend</h3>
+            <table class="demo-table">
+                <thead><tr><th>Del</th><th>Hva den gjør</th><th>Teknologi</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Frontend</strong></td><td>Selve spillet. Tegner skipet, fiendene, kulene. Tar imot tastetrykk.</td><td>HTML5 <code>&lt;canvas&gt;</code> + JavaScript</td></tr>
+                    <tr><td><strong>Backend</strong></td><td>Tar imot ferdige scoreposter, lagrer dem, sender ut topp 10.</td><td>Python (Flask) + SQLite</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Hvorfor trenger vi en server?</h3>
+            <p>Hvis vi bare lagret toppscoren i nettleseren (<code>localStorage</code>), ville den forsvinne hvis du byttet maskin. En server med database lar deg:</p>
+            <ul>
+                <li>Sammenligne deg selv med <em>alle</em> som har spilt.</li>
+                <li>Se topplisten på en helt annen PC.</li>
+                <li>Få det berømte «high score»-følelsen som arkadespill alltid har hatt.</li>
+            </ul>
+
+            <h3>Sluttproduktet</h3>
+            <p>Det skal se sånn ut når du er ferdig:</p>
+            <div class="code-example">┌──────────────────────────────────────┐   TOPP 10
+│                                      │   1. ANNA  ........  4 580
+│        👾  👾  👾  👾  👾            │   2. BJØRN ........  3 200
+│        👾  👾  👾  👾  👾            │   3. CARO  ........  2 990
+│        👾  👾  👾  👾  👾            │   4. ...
+│              |                       │
+│              | (kule)                │
+│            ▲▲▲                       │   POENG: 1 240
+│           SKIP                       │   BØLGE: 3
+└──────────────────────────────────────┘   LIV: ♥♥</div>
+
+            <h3>Hvordan henger delene sammen?</h3>
+            <div class="code-example">┌─────────────────┐   POST /score    ┌──────────────┐   INSERT      ┌──────────────┐
+│  Spillet        │ ───────────────▶ │  Flask       │ ────────────▶ │  SQLite      │
+│  (canvas + JS)  │   GET /topp10    │  (app.py)    │   SELECT      │  leaderboard │
+│                 │ ◀─────────────── │              │ ◀──────────── │              │
+└─────────────────┘                  └──────────────┘               └──────────────┘</div>
+
+            <h3>Hvilken rekkefølge bygger vi i?</h3>
+            <ol>
+                <li><strong>Modul 0–3</strong>: Vi bygger hele single-player-spillet uten server. Etter Modul 3 har du et fullt fungerende Space Invaders.</li>
+                <li><strong>Modul 4</strong>: Vi setter opp en Python-server med database — uten frontend.</li>
+                <li><strong>Modul 5</strong>: Vi kobler de to sammen, slik at spillet sender score til serveren og henter topplisten.</li>
+                <li><strong>Modul 6</strong>: Du gjør spillet til ditt eget — egne bølger, egne sprites, egne farger.</li>
+            </ol>
+
+            <div class="tip notification-box">
+                Denne rekkefølgen — frontend først, server etterpå — gjør at du aldri må jonglere to nye ting samtidig. Når serveren kommer inn, kan spillet alt fungere.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Søk opp «Space Invaders gameplay» på YouTube. Se 30 sekunder med original-spillet.</li>
+                    <li>Tegn på et ark (eller i et tegneprogram) sluttproduktet vårt: spill-vinduet til venstre, topplisten til høyre.</li>
+                    <li>Tegn de tre boksene Frontend, Server, Database — og pilene mellom.</li>
+                    <li>Forklar høyt for deg selv: «når jeg er ferdig med spillet, sender frontenden ___ til serveren, og serveren lagrer det i ___».</li>
+                </ol>
+
+                <h3>Fasit (eksempel-tegning)</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">Spillet i nettleseren           Serveren                  Databasen
+─────────────────────           ────────                  ─────────
+canvas + JavaScript    ──────▶  Flask (app.py)   ──────▶  SQLite (leaderboard.db)
+                       POST /score                INSERT INTO score
+                       { "navn": "ANNA",
+                         "poeng": 4580 }
+
+                       ◀──────  GET /topp10       ◀──────  SELECT * FROM score
+                                [{navn,poeng},...]          ORDER BY poeng DESC
+                                                            LIMIT 10</div>
+                    <p>Hovedpoeng: spillet snakker <em>aldri</em> direkte med databasen — alltid via serveren.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har sett en video av Space Invaders.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan forklare hva frontend og backend er hver for seg.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet hvorfor vi trenger en server (og ikke bare <code>localStorage</code>).</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har tegnet sammenhengen mellom de tre delene.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har planen klar. Nå setter vi opp mappa.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul0_les1_konsept';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

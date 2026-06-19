@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Fiender skyter</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 4: Fiender skyter</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Holde en separat array for fiende-kuler</li>
+                    <li>Fyre av kuler i tilfeldige intervaller</li>
+                    <li>Bruke <code>Math.random()</code> for sannsynlighetsbaserte hendelser</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>To kule-typer</h3>
+            <p>Spillerens kuler går oppover. Fiendenes kuler går nedover. Vi holder dem i hver sin array — det gjør koden mye lettere å følge.</p>
+            <div class="code-example">const fiendeKuler = [];</div>
+
+            <h3>Math.random()</h3>
+            <p><code>Math.random()</code> returnerer et tall mellom 0 (inkludert) og 1 (ekskludert). Det er kjernen i alt som er «tilfeldig» i et spill.</p>
+            <ul>
+                <li>«Tilfeldig én av fire»: <code>Math.floor(Math.random() * 4)</code> → 0, 1, 2 eller 3.</li>
+                <li>«1% sjanse hver ramme»: <code>Math.random() &lt; 0.01</code>.</li>
+            </ul>
+
+            <h3>Hvilken fiende skyter?</h3>
+            <p>I klassisk Space Invaders skyter <em>kun de nederste i hver kolonne</em>. La oss starte enklere: tilfeldig levende fiende, lav sannsynlighet per ramme.</p>
+            <div class="code-example">const FIENDE_SKUDD_SJANSE = 0.01;   // 1% per ramme
+
+function fiendeSkyterKanskje() {
+    if (Math.random() &gt; FIENDE_SKUDD_SJANSE) return;
+
+    // velg en levende fiende
+    const levende = fiender.filter(f =&gt; f.levende);
+    if (levende.length === 0) return;
+    const skytter = levende[Math.floor(Math.random() * levende.length)];
+
+    fiendeKuler.push({
+        x: skytter.x + skytter.bredde / 2 - 2,
+        y: skytter.y + skytter.høyde,
+        bredde: 4,
+        høyde: 12,
+        fart: 4
+    });
+}</div>
+
+            <h3>Oppdater fiendekulene (de går nedover)</h3>
+            <div class="code-example">function oppdaterFiendeKuler() {
+    for (const k of fiendeKuler) {
+        k.y += k.fart;       // nedover
+    }
+    // fjern de som har gått ut
+    for (let i = fiendeKuler.length - 1; i &gt;= 0; i--) {
+        if (fiendeKuler[i].y &gt; lerret.height) {
+            fiendeKuler.splice(i, 1);
+        }
+    }
+}</div>
+
+            <h3>Tegne dem</h3>
+            <p>I en annen farge enn spillerens kuler — så det er tydelig hva som er hva.</p>
+            <div class="code-example">function tegnFiendeKuler() {
+    ctx.fillStyle = "#ef4444";   // rød
+    for (const k of fiendeKuler) {
+        ctx.fillRect(k.x, k.y, k.bredde, k.høyde);
+    }
+}</div>
+
+            <h3>Kall fra spillSteg</h3>
+            <div class="code-example">function spillSteg() {
+    ctx.clearRect(0, 0, lerret.width, lerret.height);
+
+    oppdaterSpiller();
+    oppdaterKuler();
+    fjernDødeKuler();
+    oppdaterFiender();
+    fiendeSkyterKanskje();       // 👈 ny
+    oppdaterFiendeKuler();       // 👈 ny
+    sjekkKollisjoner();
+
+    tegnFiender();
+    tegnSpiller();
+    tegnKuler();
+    tegnFiendeKuler();           // 👈 ny
+
+    requestAnimationFrame(spillSteg);
+}</div>
+
+            <h3>Test</h3>
+            <p>Last siden. Etter et par sekunder skal du se røde kuler regne ned fra fiendene.</p>
+
+            <div class="tip notification-box">
+                <code>0.01</code> er bare et utgangspunkt. Hvis det er for sjeldent: prøv 0.02. Hvis det er kaos: 0.005. Du finner balansepunktet ved å spille.
+            </div>
+
+            <h3>Foreløpig: ingen konsekvens</h3>
+            <p>Kulene treffer ingen ennå. Det fikser vi i neste leksjon — der gir de faktisk skade på spilleren.</p>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag <code>fiendeKuler</code>-arrayen og de tre nye funksjonene.</li>
+                    <li>Kall dem fra <code>spillSteg</code>.</li>
+                    <li>Bekreft at fiendene skyter ned tilfeldig.</li>
+                    <li>Eksperimentér med <code>FIENDE_SKUDD_SJANSE</code> — 0.005, 0.02, 0.05.</li>
+                    <li>Bonus: La <code>fart</code> avhenge av fiendens rad — øvre rader skyter raskere.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">// game.js — nye deler
+const fiendeKuler = [];
+const FIENDE_SKUDD_SJANSE = 0.01;
+
+function fiendeSkyterKanskje() {
+    if (Math.random() &gt; FIENDE_SKUDD_SJANSE) return;
+    const levende = fiender.filter(f =&gt; f.levende);
+    if (levende.length === 0) return;
+    const skytter = levende[Math.floor(Math.random() * levende.length)];
+    fiendeKuler.push({
+        x: skytter.x + skytter.bredde / 2 - 2,
+        y: skytter.y + skytter.høyde,
+        bredde: 4,
+        høyde: 12,
+        fart: 4
+    });
+}
+
+function oppdaterFiendeKuler() {
+    for (const k of fiendeKuler) k.y += k.fart;
+    for (let i = fiendeKuler.length - 1; i &gt;= 0; i--) {
+        if (fiendeKuler[i].y &gt; lerret.height) fiendeKuler.splice(i, 1);
+    }
+}
+
+function tegnFiendeKuler() {
+    ctx.fillStyle = "#ef4444";
+    for (const k of fiendeKuler) ctx.fillRect(k.x, k.y, k.bredde, k.høyde);
+}</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Fiendene skyter kuler ned mot meg.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Det er en separat <code>fiendeKuler</code>-array.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Kuler som går utenfor blir ryddet bort.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Kulene har en annen farge enn mine.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har eksperimentert med skuddsjansen.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Romvesnene skyter tilbake!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul2_les4_fiender_skyter';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

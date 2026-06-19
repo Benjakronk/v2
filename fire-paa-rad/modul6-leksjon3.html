@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 6: README og del spillet</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 6 · Leksjon 3: README og del spillet</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Skrive en <code>README.md</code> som forklarer spillet ditt</li>
+                    <li>Teste spillet på en venn og fikse minst én feil</li>
+                    <li>Dele spillet — som zip, på en annen maskin, eller på nett</li>
+                    <li>Reflektere over hva du har lært gjennom kurset</li>
+                </ul>
+            </div>
+
+            <div class="checkpoint notification-box">
+                Siste leksjon — og ingen fasit her heller. Dette er <strong>ditt</strong> prosjekt og din historie om det. En god README er det som skiller en mappe med filer fra et ekte, delbart prosjekt.
+            </div>
+
+            <h2>Fagstoff</h2>
+            <p>Du har bygget et helt spill fra bunnen av. Nå skal vi gjøre det klart for verden: skrive litt dokumentasjon, teste det på noen andre, og dele det. Proffe utviklere gjør akkurat dette med hvert prosjekt.</p>
+
+            <div class="step-guide">
+                <h3>Steg 1: Skriv en README.md</h3>
+                <p>En <code>README.md</code> er en tekstfil som ligger i prosjektmappa og forklarer hva prosjektet er. <code>.md</code> betyr «Markdown» — en enkel måte å lage overskrifter og lister med <code>#</code> og <code>-</code>. Lag fila i samme mappe som <code>index.html</code>. Her er et skjelett du kan fylle ut:</p>
+                <div class="code-example"># Fire på rad
+
+Mitt eget «Fire på rad»-spill, laget med ren HTML, CSS og JavaScript.
+
+## Slik spiller du
+- Åpne `index.html` i en nettleser.
+- Velg «2 spillere» eller «Mot datamaskinen».
+- Klikk på en kolonne for å slippe en brikke.
+- Den som først får fire på rad – vannrett, loddrett eller diagonalt – vinner.
+
+## Kontroller
+- Museklikk på en kolonne = slipp brikke.
+- «Nytt spill»-knappen nullstiller brettet.
+
+## Hva jeg bygget
+- Et 7x6 brett lagret som en 2D-liste (`brett[rad][kol]`).
+- Gravitasjon: brikker faller til nederste ledige plass.
+- Vinnersjekk i alle fire retninger.
+- Poengtavle og turvisning.
+- En KI med flere vanskelighetsgrader.
+- Eget tema og fall-animasjon.
+
+## Hva jeg ville forbedret
+- (skriv inn én eller to ting du gjerne skulle rukket)
+
+## Laget av
+(navnet ditt) – sluttprosjekt i JavaScript-kurset, 2026</div>
+                <ol>
+                    <li>Bytt ut tekstene så de passer DITT spill (egne navn, egne farger, egne funksjoner).</li>
+                    <li>Vær ærlig i «Hva jeg ville forbedret» — det viser at du tenker som en utvikler.</li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 2: Test på en venn</h3>
+                <p>Du kjenner spillet ditt for godt til å se feilene. La noen andre prøve.</p>
+                <ol>
+                    <li>Be en venn, et søsken eller en forelder spille en runde — uten å forklare noe. Se hva de blir forvirret av.</li>
+                    <li>Skriv ned alt som går galt eller føles rart: knapper som ikke virker, uklare meldinger, en brikke som havner feil.</li>
+                    <li>Velg <strong>én</strong> feil og fiks den. Notér i README-en hva du fant og rettet.</li>
+                </ol>
+                <div class="tip notification-box">
+                    Står du fast på en feil? Åpne nettleserens konsoll med <strong>F12</strong> og se etter røde feilmeldinger — de peker ofte rett på linja som er gal.
+                </div>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 3: Del spillet</h3>
+                <p>Velg den måten som passer deg. Alle tre fungerer.</p>
+                <ol>
+                    <li><strong>Zip-fil:</strong> Høyreklikk på prosjektmappa → «Komprimer til ZIP-fil». Send zip-en til hvem som helst; de pakker den ut og åpner <code>index.html</code>.</li>
+                    <li><strong>Annen maskin:</strong> Kopier mappa over på en minnepenn eller del den i skyen, og åpne <code>index.html</code> der. Fordi spillet ikke trenger server, virker det overalt.</li>
+                    <li><strong>Gratis på nett med GitHub Pages:</strong>
+                        <ul>
+                            <li>Lag en gratis konto på <a href="https://github.com">github.com</a>.</li>
+                            <li>Lag et nytt «repository» og last opp de tre filene (+ README).</li>
+                            <li>Gå til <em>Settings → Pages</em>, velg <code>main</code>-grenen, og lagre.</li>
+                            <li>Etter et minutt får du en lenke (<code>dittnavn.github.io/...</code>) du kan dele med hele verden.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-guide">
+                <h3>Steg 4: Reflekter over hva du lærte</h3>
+                <p>Skriv noen setninger til deg selv (eller nederst i README-en) om disse fire tingene du har vært gjennom i kurset:</p>
+                <ol>
+                    <li><strong>Datamodell:</strong> Brettet er en 2D-liste i minnet (<code>brett[rad][kol]</code>) — selve spillet «bor» i dataene, ikke på skjermen.</li>
+                    <li><strong>DOM:</strong> <code>tegnBrett()</code> oversetter dataene til celler du ser. Skjermen er bare et speil av modellen.</li>
+                    <li><strong>Algoritmer:</strong> <code>sjekkVinner()</code> og <code>finnLedigRad()</code> er oppskrifter som løser en presis oppgave steg for steg.</li>
+                    <li><strong>KI:</strong> <code>kiVelgTrekk()</code> tar valg ved å late som («make/unmake») og se framover.</li>
+                </ol>
+                <p>Hvilken av disse var vanskeligst? Hvilken var mest gøy? Det er verdt å vite til neste prosjekt.</p>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Bonus-utfordringer</h3>
+                <ul>
+                    <li><strong>Skjermbilde i README:</strong> Ta et skjermbilde (eller en kort GIF) av spillet og legg det i README med <code>![Skjermbilde](skjermbilde.png)</code>.</li>
+                    <li><strong>Forklar vinnersjekken:</strong> Skriv et lite avsnitt med <em>dine egne ord</em> om hvordan <code>sjekkVinner()</code> teller i begge retninger fra den nye brikken og sjekker om summen blir fire eller mer. Å kunne forklare kode er et tegn på at du virkelig forstår den.</li>
+                    <li><strong>Lisens:</strong> Legg til en linje om at andre gjerne kan bruke og endre spillet ditt.</li>
+                </ul>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har skrevet en <code>README.md</code> som forklarer spillet mitt.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har latt noen andre teste spillet og notert det de fant.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har fikset minst én feil eller forbedret én ting.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg kan forklare hvordan minst én del av koden min fungerer.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer — du er i mål!</strong> Du har bygget et helt «Fire på rad»-spill fra bunnen av: datamodell, DOM, vinnersjekk og en KI. Du har lært å tenke som en programmerer, og du har et ekte prosjekt å vise fram. Vær stolt — og fortsett å bygge! 🏆</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul6_les3_readme';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

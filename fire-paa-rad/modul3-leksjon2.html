@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Sjekk vannrett</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 2: Sjekk vannrett</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hva en <strong>retning</strong> er som to tall: <code>dRad</code> og <code>dKol</code></li>
+                    <li>Skrive hjelpefunksjonen <code>tellRetning()</code> med en <code>while</code>-løkke som stega seg gjennom brettet</li>
+                    <li>Lage en første versjon av <code>sjekkVinner()</code> som finner fire på rad <strong>vannrett</strong></li>
+                    <li>Forstå hvorfor vi legger til 1 og teller <strong>begge</strong> veier</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>I forrige leksjon telte vi for hånd. Nå gjør vi tellingen om til kode. Vi bygger to ting: en liten hjelper <code>tellRetning()</code> som teller like brikker i <strong>én</strong> retning, og en <code>sjekkVinner()</code> som bruker hjelperen — først bare for den <strong>vannrette</strong> retningen.</p>
+
+            <h3>En retning er to tall</h3>
+            <p>For å «gå» fra en rute til naboruten trenger vi to tall: hvor mye <strong>raden</strong> endrer seg, og hvor mye <strong>kolonnen</strong> endrer seg. Vi kaller dem <code>dRad</code> og <code>dKol</code> (d-en betyr «delta» — endring).</p>
+            <table class="demo-table">
+                <thead><tr><th>Retning</th><th><code>dRad</code></th><th><code>dKol</code></th><th>Betydning</th></tr></thead>
+                <tbody>
+                    <tr><td>Mot høyre →</td><td><code>0</code></td><td><code>1</code></td><td>samme rad, én kolonne til høyre</td></tr>
+                    <tr><td>Mot venstre ←</td><td><code>0</code></td><td><code>-1</code></td><td>samme rad, én kolonne til venstre</td></tr>
+                </tbody>
+            </table>
+            <p>Husk at <code>rad 0</code> er øverst og <code>kol 0</code> er lengst til venstre. Å øke kolonnen med 1 (<code>dKol = 1</code>) flytter oss altså <strong>mot høyre</strong>. Raden er uendret (<code>dRad = 0</code>) fordi vannrett betyr «samme høyde».</p>
+
+            <h3>Hjelpefunksjonen <code>tellRetning()</code></h3>
+            <p>Idéen: start på naboruten i en retning, og fortsett å steg videre i <em>samme</em> retning så lenge (1) vi er innenfor brettet og (2) ruta har <strong>samme spiller</strong> sin brikke. Tell hvor mange steg vi klarte.</p>
+            <div class="code-example">function tellRetning(rad, kol, dRad, dKol, spiller) {
+    let antall = 0;
+    let r = rad + dRad;
+    let k = kol + dKol;
+    while (r &gt;= 0 &amp;&amp; r &lt; RADER &amp;&amp; k &gt;= 0 &amp;&amp; k &lt; KOLONNER &amp;&amp; brett[r][k] === spiller) {
+        antall++;
+        r += dRad;
+        k += dKol;
+    }
+    return antall;
+}</div>
+            <p>La oss lese den linje for linje:</p>
+            <ul>
+                <li><code>antall</code> starter på 0 — vi har ikke telt noen ennå.</li>
+                <li><code>r</code> og <code>k</code> starter på <strong>naboruten</strong> (<code>rad + dRad</code>, <code>kol + dKol</code>) — ikke selve brikken, den teller vi for seg senere.</li>
+                <li><code>while</code>-betingelsen har fire deler bundet med <code>&amp;&amp;</code> (og): <code>r</code> innenfor 0–5, <code>k</code> innenfor 0–6, og at <code>brett[r][k]</code> er samme <code>spiller</code>. Faller bare én av dem bort, stopper løkka.</li>
+                <li>Inni løkka: tell opp én (<code>antall++</code>), og <strong>steg videre</strong> i samme retning (<code>r += dRad; k += dKol;</code>).</li>
+            </ul>
+            <div class="tip notification-box">
+                <code>r += dRad</code> betyr <code>r = r + dRad</code>. Når <code>dRad</code> er 0, står raden stille. Når <code>dKol</code> er 1, flytter vi oss én kolonne til høyre for hvert steg. Det er hele trikset: <strong>samme to tall</strong> brukes om og om igjen for å bevege oss i en rett linje.</p>
+            </div>
+            <div class="checkpoint notification-box">
+                Rekkefølgen inni løkka er viktig: vi <em>teller</em> ruta vi står på (den er allerede sjekket av <code>while</code>), og <em>deretter</em> stega videre. Sjekken på toppen av <code>while</code> avgjør om det neste steget i det hele tatt skal telles.
+            </div>
+
+            <h3>Et eksempel: tell mot høyre</h3>
+            <p>Si at rød nettopp la en brikke på <code>rad 5</code>, <code>kol 1</code> (hvitmarkert), og rad 5 ser slik ut:</p>
+            <div class="c4-demo">
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle rod vinner"></div><div class="c4-celle rod"></div><div class="c4-celle rod"></div><div class="c4-celle gul"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+            </div>
+            <p>Vi kaller <code>tellRetning(5, 1, 0, 1, ROD)</code> — altså «tell mot høyre fra (5,1)»:</p>
+            <div class="code-example">Start: r = 5, k = 2   →  brett[5][2] er ROD? Ja  → antall = 1, gå til k = 3
+       r = 5, k = 3   →  brett[5][3] er ROD? Ja  → antall = 2, gå til k = 4
+       r = 5, k = 4   →  brett[5][4] er GUL      → STOPP (ikke ROD)
+Resultat: tellRetning returnerer 2</div>
+            <p>Den fant 2 like røde til høyre. Mot venstre (<code>tellRetning(5, 1, 0, -1, ROD)</code>) finner den 0, for kolonne 0 er tom. Snart legger vi disse sammen.</p>
+
+            <h3>Første versjon av <code>sjekkVinner()</code> — bare vannrett</h3>
+            <p>Nå bygger vi <code>sjekkVinner(rad, kol)</code>. Den får inn raden og kolonnen til brikken som nettopp ble lagt, finner ut hvilken <code>spiller</code> det er, og teller vannrett <strong>begge veier</strong>:</p>
+            <div class="code-example">function sjekkVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    const total = 1
+        + tellRetning(rad, kol, 0, 1, spiller)
+        + tellRetning(rad, kol, 0, -1, spiller);
+    if (total &gt;= 4) return true;
+    return false;
+}</div>
+            <ul>
+                <li><code>const spiller = brett[rad][kol];</code> — vi henter fargen til brikken som ble lagt, så vi vet hva vi teller etter.</li>
+                <li><code>1 + ...</code> — den ene-tallet er <strong>brikken selv</strong>. <code>tellRetning</code> teller jo bare <em>naboene</em>, ikke startbrikken, så vi må legge den til manuelt.</li>
+                <li>Vi legger sammen <strong>høyre</strong> (<code>0, 1</code>) og <strong>venstre</strong> (<code>0, -1</code>), fordi rekka kan strekke seg til begge sider av brikken.</li>
+                <li>Er <code>total</code> minst 4, returnerer vi <code>true</code> (noen vant). Ellers <code>false</code>.</li>
+            </ul>
+            <div class="checkpoint notification-box">
+                Med eksempelet over: <code>total = 1 (brikken) + 2 (høyre) + 0 (venstre) = 3</code>. Det er ikke fire på rad ennå. Legger rød en brikke til i kolonne 0, blir venstre-tellingen 1, og <code>total = 1 + 2 + 1 = 4</code> → seier!
+            </div>
+            <p>Denne versjonen finner foreløpig <strong>bare</strong> vannrette seire. Loddrett og diagonal legger vi til i de neste leksjonene — men mønsteret blir akkurat det samme: tell begge veier i en retning, legg til 1.</p>
+
+            <div class="exercise">
+                <h3>Liten øvelse: spor tellingen</h3>
+                <p>Den hvitmarkerte gule brikken ligger på <code>rad 5, kol 2</code>. Hva returnerer <code>tellRetning(5, 2, 0, 1, GUL)</code> (mot høyre)? Og hva blir <code>total</code> i <code>sjekkVinner(5, 2)</code>?</p>
+                <div class="c4-demo">
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                    <div class="c4-celle"></div><div class="c4-celle gul"></div><div class="c4-celle gul vinner"></div><div class="c4-celle gul"></div><div class="c4-celle gul"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                </div>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p><code>tellRetning(5, 2, 0, 1, GUL)</code> teller mot høyre: kol 3 er gul (1), kol 4 er gul (2), kol 5 er tom → stopp. Den returnerer <strong>2</strong>.</p>
+                    <p>Mot venstre (<code>0, -1</code>): kol 1 er gul (1), kol 0 er tom → stopp. Den returnerer <strong>1</strong>.</p>
+                    <p><code>total = 1 + 2 + 1 = 4</code> → <code>sjekkVinner</code> returnerer <strong>true</strong>. Gul har fire på rad vannrett!</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg funksjonen <code>tellRetning(rad, kol, dRad, dKol, spiller)</code> inn i <code>spill.js</code>, akkurat som i fagstoffet.</li>
+                    <li>Legg inn den første versjonen av <code>sjekkVinner(rad, kol)</code> som teller <strong>vannrett</strong> (begge veier + 1).</li>
+                    <li><strong>Test:</strong> du har foreløpig ingen automatisk vinnermelding (den kommer i leksjon 5). Test derfor manuelt: åpne <code>index.html</code>, slipp fire røde brikker etter hverandre i fire kolonner ved siden av hverandre på nederste rad.</li>
+                    <li>Åpne nettleserkonsollen og skriv <code>sjekkVinner(5, 3);</code> (bytt ut tallene med raden og kolonnen til en av de fire brikkene). Den skal returnere <code>true</code>.</li>
+                    <li>Prøv også med bare tre brikker på rad — da skal <code>sjekkVinner</code> returnere <code>false</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">function tellRetning(rad, kol, dRad, dKol, spiller) {
+    let antall = 0;
+    let r = rad + dRad;
+    let k = kol + dKol;
+    while (r &gt;= 0 &amp;&amp; r &lt; RADER &amp;&amp; k &gt;= 0 &amp;&amp; k &lt; KOLONNER &amp;&amp; brett[r][k] === spiller) {
+        antall++;
+        r += dRad;
+        k += dKol;
+    }
+    return antall;
+}
+
+function sjekkVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    const total = 1
+        + tellRetning(rad, kol, 0, 1, spiller)
+        + tellRetning(rad, kol, 0, -1, spiller);
+    if (total &gt;= 4) return true;
+    return false;
+}</div>
+                    <p>Med fire røde på nederste rad (kol 0–3) og <code>sjekkVinner(5, 0)</code>: høyre gir 3, venstre gir 0, <code>total = 1 + 3 + 0 = 4</code> → <code>true</code>. Kaller du den fra en av de midterste brikkene, f.eks. <code>sjekkVinner(5, 2)</code>, blir det høyre 1 + venstre 2 + 1 = 4 → også <code>true</code>. Uansett hvilken av de fire brikkene du sjekker, finner den rekka.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg forstår at en retning er to tall: <code>dRad</code> og <code>dKol</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har skrevet <code>tellRetning()</code> med <code>while</code>-løkka som stega <code>r += dRad; k += dKol;</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg vet hvorfor vi legger til 1 (brikken selv) og teller begge veier.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har en <code>sjekkVinner()</code> som finner vannrett fire på rad, og testet den i konsollen.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Den vannrette sjekken virker. I neste leksjon legger vi til den loddrette retningen — og rydder opp med en smart liste over retninger.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul3_les2_vannrett';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

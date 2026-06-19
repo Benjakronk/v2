@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lærer · Elevrapport — Benjamins kodeskole</title>
+    <style>
+        :root {
+            --ink: #0f1428;
+            --muted: #6b7390;
+            --line: #e4e8f2;
+            --bg: #f4f6fc;
+            --brand: #2a1b6e;
+            --ok: #1c8c4a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.55;
+        }
+
+        .top {
+            background: linear-gradient(135deg, #1b1140, #2a1b6e 60%, #14123a);
+            color: #fff;
+            padding: 34px 24px;
+        }
+
+        .top .wrap,
+        .main {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .top h1 {
+            margin: 0;
+            font-size: 1.7rem;
+        }
+
+        .top p {
+            margin: 6px 0 0;
+            opacity: .85;
+            font-size: .95rem;
+        }
+
+        .main {
+            padding: 24px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(20, 18, 58, .05);
+        }
+
+        .card h2 {
+            margin: 0 0 14px;
+            font-size: 1.15rem;
+        }
+
+        label {
+            display: block;
+            font-size: .85rem;
+            font-weight: 600;
+            color: #445;
+            margin: 10px 0 4px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid var(--line);
+            border-radius: 9px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #7c3aed;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .row>div {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 9px;
+            font-size: .95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: filter .15s ease, transform .15s ease;
+        }
+
+        button:hover:not(:disabled) {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: default;
+        }
+
+        .btn-go {
+            background: #7c3aed;
+            color: #fff;
+        }
+
+        .btn-alt {
+            background: #eef0f7;
+            color: #2a1b6e;
+        }
+
+        .btn-dl {
+            background: #1c8c4a;
+            color: #fff;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 6px 0 0;
+        }
+
+        .msg {
+            font-size: .9rem;
+            margin-top: 10px;
+            min-height: 1em;
+        }
+
+        .msg.err {
+            color: #dc3545;
+        }
+
+        .msg.ok {
+            color: var(--ok);
+        }
+
+        .hint {
+            font-size: .82rem;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .report-meta {
+            display: flex;
+            gap: 26px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .report-meta b {
+            font-size: 1.5rem;
+            display: block;
+        }
+
+        .report-meta span {
+            font-size: .8rem;
+            color: var(--muted);
+        }
+
+        /* Rapport-innhold */
+        #report {
+            display: none;
+        }
+
+        .rcourse {
+            margin: 26px 0;
+        }
+
+        .rcourse>h3 {
+            border-bottom: 3px solid var(--line);
+            padding-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .rcourse>h3 .p {
+            font-size: .85rem;
+            color: var(--muted);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .rmod {
+            margin: 14px 0 14px;
+        }
+
+        .rmod h4 {
+            margin: 0 0 6px;
+            color: #2a1b6e;
+        }
+
+        .rlesson {
+            margin: 0 0 12px 0;
+            padding: 10px 14px;
+            background: #f8f9fd;
+            border-left: 4px solid var(--ok);
+            border-radius: 8px;
+        }
+
+        .rlesson .lt {
+            font-weight: 700;
+        }
+
+        .rlesson ul {
+            margin: 6px 0 0;
+            padding-left: 22px;
+        }
+
+        .rlesson li {
+            margin: 2px 0;
+        }
+
+        .rgap {
+            font-size: .9rem;
+            color: var(--muted);
+            margin: 6px 0 0;
+        }
+
+        .rgap em {
+            font-style: normal;
+        }
+
+        .notstarted {
+            color: var(--muted);
+            font-size: .92rem;
+        }
+
+        .empty {
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        @media print {
+
+            .top,
+            .controls,
+            .actions,
+            .hint {
+                display: none !important;
+            }
+
+            body {
+                background: #fff;
+            }
+
+            #report {
+                display: block !important;
+            }
+
+            .card {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top">
+        <div class="wrap">
+            <h1>👩‍🏫 Elevrapport</h1>
+            <p>Hent en elevs fremgang og last ned en rapport med alle avkryssede læringsmål — til bruk i tilpassede
+                vurderinger.</p>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="card controls">
+            <h2>1 · Logg på som lærer</h2>
+            <div class="row">
+                <div>
+                    <label for="adminKey">Lærer-nøkkel</label>
+                    <input type="password" id="adminKey" placeholder="Nøkkelen du satte i apps-script.gs">
+                </div>
+                <div style="flex:0 0 auto;">
+                    <button class="btn-go" id="btnList">Hent elevliste</button>
+                </div>
+            </div>
+            <div class="msg" id="listMsg"></div>
+            <!-- <p class="hint">Nøkkelen må være den samme som <code>ADMIN_KEY</code> i <code>apps-script.gs</code>. Den lagres lokalt i denne nettleseren.</p> -->
+        </div>
+
+        <div class="card controls" id="pickCard" style="display:none;">
+            <h2>2 · Velg elev</h2>
+            <div class="row">
+                <div>
+                    <label for="student">Elev</label>
+                    <select id="student"></select>
+                </div>
+                <div style="flex:0 0 auto;">
+                    <button class="btn-go" id="btnReport">Lag rapport</button>
+                </div>
+            </div>
+            <div class="msg" id="reportMsg"></div>
+        </div>
+
+        <div class="card" id="reportCard" style="display:none;">
+            <div class="actions">
+                <button class="btn-dl" id="btnDlHtml">⬇ Last ned som HTML</button>
+                <button class="btn-dl" id="btnDlText">⬇ Last ned som tekst</button>
+                <button class="btn-alt" id="btnPrint">🖨 Skriv ut / PDF</button>
+            </div>
+            <div id="report"></div>
+        </div>
+    </div>
+
+    <script src="shared/config.js"></script>
+    <script src="shared/courses.js"></script>
+    <script src="shared/checklists.js"></script>
+    <script>
+        (function () {
+            var CFG = window.SUITE_CONFIG || {};
+            var keyInput = document.getElementById('adminKey');
+            var listMsg = document.getElementById('listMsg');
+            var reportMsg = document.getElementById('reportMsg');
+            var pickCard = document.getElementById('pickCard');
+            var studentSel = document.getElementById('student');
+            var reportCard = document.getElementById('reportCard');
+            var reportEl = document.getElementById('report');
+
+            var currentModel = null;
+
+            // husk nøkkelen lokalt
+            keyInput.value = localStorage.getItem('suite_admin_key') || '';
+
+            function api(params) {
+                if (!CFG.appsScriptUrl) return Promise.reject('Ingen appsScriptUrl satt i shared/config.js.');
+                var qs = Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+                return fetch(CFG.appsScriptUrl + '?' + qs, { method: 'GET', redirect: 'follow' }).then(function (r) { return r.json(); });
+            }
+
+            document.getElementById('btnList').addEventListener('click', function () {
+                var key = keyInput.value.trim();
+                if (!key) { listMsg.className = 'msg err'; listMsg.textContent = 'Skriv inn lærer-nøkkelen.'; return; }
+                localStorage.setItem('suite_admin_key', key);
+                listMsg.className = 'msg'; listMsg.textContent = 'Henter …';
+                api({ action: 'admin_list', key: key }).then(function (res) {
+                    if (!res.success) { listMsg.className = 'msg err'; listMsg.textContent = res.error || 'Kunne ikke hente.'; return; }
+                    var s = res.students || [];
+                    if (!s.length) { listMsg.className = 'msg'; listMsg.textContent = 'Ingen elever registrert ennå.'; pickCard.style.display = 'none'; return; }
+                    s.sort(function (a, b) { return a.name.localeCompare(b.name, 'no'); });
+                    studentSel.innerHTML = s.map(function (st) {
+                        var u = st.updated ? (' — sist: ' + formatDate(st.updated)) : '';
+                        return '<option value="' + escapeAttr(st.name) + '">' + escapeHtml(st.name) + u + '</option>';
+                    }).join('');
+                    listMsg.className = 'msg ok'; listMsg.textContent = s.length + ' elev(er) funnet.';
+                    pickCard.style.display = '';
+                }).catch(function (e) {
+                    listMsg.className = 'msg err'; listMsg.textContent = 'Nettverksfeil: ' + e;
+                });
+            });
+
+            document.getElementById('btnReport').addEventListener('click', function () {
+                var name = studentSel.value;
+                var key = keyInput.value.trim();
+                if (!name) return;
+                reportMsg.className = 'msg'; reportMsg.textContent = 'Henter fremgang …';
+                api({ action: 'admin_get', key: key, name: name }).then(function (res) {
+                    if (!res.success) { reportMsg.className = 'msg err'; reportMsg.textContent = res.error || 'Kunne ikke hente.'; return; }
+                    var progress = {};
+                    try { progress = JSON.parse(res.progress || '{}'); } catch (e) { }
+                    currentModel = buildModel(name, progress, res.updated);
+                    reportEl.innerHTML = renderHTML(currentModel);
+                    reportEl.style.display = 'block';
+                    reportCard.style.display = '';
+                    reportMsg.className = 'msg ok'; reportMsg.textContent = 'Rapport laget.';
+                    reportCard.scrollIntoView({ behavior: 'smooth' });
+                }).catch(function (e) {
+                    reportMsg.className = 'msg err'; reportMsg.textContent = 'Nettverksfeil: ' + e;
+                });
+            });
+
+            // ---- bygg datamodell fra fremgang + manifest + sjekklister ----
+            function buildModel(name, progress, updated) {
+                var CL = window.SUITE_CHECKLISTS || {};
+                var courses = [];
+                var totalDone = 0, totalAll = 0;
+
+                window.SUITE_COURSES.forEach(function (c) {
+                    var cp = progress[c.id] || {};
+                    var cDone = 0, cAll = 0;
+                    var modules = [];
+                    c.modules.forEach(function (m, mi) {
+                        var done = [], gaps = [];
+                        m.lessons.forEach(function (l) {
+                            cAll++; totalAll++;
+                            if (cp[l.id]) {
+                                cDone++; totalDone++;
+                                done.push({ title: l.t, statements: CL[c.id + '::' + l.id] || [] });
+                            } else {
+                                gaps.push(l.t);
+                            }
+                        });
+                        if (done.length) modules.push({ title: 'Modul ' + mi + ' · ' + m.title, done: done, gaps: gaps });
+                    });
+                    courses.push({ name: c.name, icon: c.icon, done: cDone, all: cAll, modules: modules });
+                });
+
+                return {
+                    name: name, updated: updated, totalDone: totalDone, totalAll: totalAll,
+                    pct: totalAll ? Math.round(totalDone / totalAll * 100) : 0, courses: courses,
+                    generated: new Date().toLocaleString('no-NO')
+                };
+            }
+
+            // ---- render til HTML (vises i siden og brukes i nedlasting) ----
+            function renderHTML(m) {
+                var out = '';
+                out += '<h2 style="margin:0 0 4px;">Rapport for ' + escapeHtml(m.name) + '</h2>';
+                out += '<div class="report-meta">' +
+                    '<div><b>' + m.pct + '%</b><span>total fremgang</span></div>' +
+                    '<div><b>' + m.totalDone + ' / ' + m.totalAll + '</b><span>fullførte leksjoner</span></div>' +
+                    '<div><b style="font-size:1rem;font-weight:600;">' + escapeHtml(m.generated) + '</b><span>rapport laget</span></div>' +
+                    (m.updated ? '<div><b style="font-size:1rem;font-weight:600;">' + escapeHtml(formatDate(m.updated)) + '</b><span>elevens siste aktivitet</span></div>' : '') +
+                    '</div>';
+                out += '<p class="hint">Punktene under er læringsmålene eleven selv har krysset av som fullført. Bruk dem til å lage tilpassede vurderingsspørsmål.</p>';
+
+                var notStarted = [];
+                m.courses.forEach(function (c) {
+                    if (!c.modules.length) { notStarted.push(c.icon + ' ' + c.name); return; }
+                    out += '<div class="rcourse"><h3>' + c.icon + ' ' + escapeHtml(c.name) +
+                        '<span class="p">' + c.done + ' / ' + c.all + ' leksjoner</span></h3>';
+                    c.modules.forEach(function (mod) {
+                        out += '<div class="rmod"><h4>' + escapeHtml(mod.title) + '</h4>';
+                        mod.done.forEach(function (l) {
+                            out += '<div class="rlesson"><div class="lt">✓ ' + escapeHtml(l.title) + '</div>';
+                            if (l.statements.length) {
+                                out += '<ul>' + l.statements.map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') + '</ul>';
+                            }
+                            out += '</div>';
+                        });
+                        if (mod.gaps.length) {
+                            out += '<div class="rgap"><em>Gjenstår i modulen:</em> ' + mod.gaps.map(escapeHtml).join(' · ') + '</div>';
+                        }
+                        out += '</div>';
+                    });
+                    out += '</div>';
+                });
+
+                if (notStarted.length) {
+                    out += '<div class="rcourse"><h3>Ikke begynt</h3><p class="notstarted">' +
+                        notStarted.map(escapeHtml).join('<br>') + '</p></div>';
+                }
+                if (m.totalDone === 0) {
+                    out += '<p class="empty">Eleven har ikke fullført noen leksjoner ennå.</p>';
+                }
+                return out;
+            }
+
+            // ---- ren tekst-variant ----
+            function renderText(m) {
+                var L = [];
+                L.push('ELEVRAPPORT — ' + m.name);
+                L.push('Total fremgang: ' + m.pct + '%  (' + m.totalDone + ' / ' + m.totalAll + ' leksjoner)');
+                L.push('Rapport laget: ' + m.generated + (m.updated ? '   Elevens siste aktivitet: ' + formatDate(m.updated) : ''));
+                L.push('Punktene er læringsmål eleven har krysset av som fullført.');
+                L.push('');
+                var notStarted = [];
+                m.courses.forEach(function (c) {
+                    if (!c.modules.length) { notStarted.push(c.name); return; }
+                    L.push('=================================================');
+                    L.push(c.name.toUpperCase() + '  (' + c.done + '/' + c.all + ')');
+                    L.push('=================================================');
+                    c.modules.forEach(function (mod) {
+                        L.push('');
+                        L.push('-- ' + mod.title + ' --');
+                        mod.done.forEach(function (l) {
+                            L.push('  [x] ' + l.title);
+                            l.statements.forEach(function (s) { L.push('       • ' + s); });
+                        });
+                        if (mod.gaps.length) L.push('  Gjenstår: ' + mod.gaps.join('; '));
+                    });
+                    L.push('');
+                });
+                if (notStarted.length) { L.push('IKKE BEGYNT: ' + notStarted.join(', ')); }
+                if (m.totalDone === 0) L.push('(Ingen fullførte leksjoner ennå.)');
+                return L.join('\n');
+            }
+
+            function download(filename, text, mime) {
+                var blob = new Blob([text], { type: mime + ';charset=utf-8' });
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = filename;
+                document.body.appendChild(a); a.click();
+                setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+            }
+
+            document.getElementById('btnDlHtml').addEventListener('click', function () {
+                if (!currentModel) return;
+                // NB: lukketagger bygges med '<' + '/...' slik at HTML-parseren aldri
+                // kan avslutte dette skriptet for tidlig.
+                var C = '<' + '/';
+                var css =
+                    'body{font-family:Segoe UI,Tahoma,sans-serif;color:#0f1428;max-width:820px;margin:30px auto;padding:0 20px;line-height:1.55;}' +
+                    'h2{margin:0 0 4px;}h3{border-bottom:3px solid #e4e8f2;padding-bottom:6px;display:flex;justify-content:space-between;}' +
+                    '.report-meta{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:8px;}.report-meta b{font-size:1.5rem;display:block;}.report-meta span{font-size:.8rem;color:#6b7390;}' +
+                    '.rmod h4{margin:14px 0 6px;color:#2a1b6e;}.rlesson{margin:0 0 12px;padding:10px 14px;background:#f8f9fd;border-left:4px solid #1c8c4a;border-radius:8px;}' +
+                    '.rlesson .lt{font-weight:700;}.rlesson ul{margin:6px 0 0;padding-left:22px;}.rgap{font-size:.9rem;color:#6b7390;}.notstarted{color:#6b7390;}.hint{color:#6b7390;font-size:.85rem;}';
+                var doc = '<!DOCTYPE html><html lang="no"><head><meta charset="UTF-8"><title>Rapport — ' +
+                    escapeHtml(currentModel.name) + C + 'title><style>' + css + C + 'style>' + C + 'head><body>' +
+                    renderHTML(currentModel) + C + 'body>' + C + 'html>';
+                download('rapport-' + slug(currentModel.name) + '-' + today() + '.html', doc, 'text/html');
+            });
+
+            document.getElementById('btnDlText').addEventListener('click', function () {
+                if (!currentModel) return;
+                download('rapport-' + slug(currentModel.name) + '-' + today() + '.txt', renderText(currentModel), 'text/plain');
+            });
+
+            document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
+
+            // ---- hjelpere ----
+            function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+            function escapeAttr(s) { return escapeHtml(s); }
+            function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'elev'; }
+            function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+            function pad(n) { return (n < 10 ? '0' : '') + n; }
+            function formatDate(s) { var d = new Date(s); return isNaN(d) ? s : d.toLocaleDateString('no-NO') + ' ' + d.toLocaleTimeString('no-NO', { hour: '2-digit', minute: '2-digit' }); }
+        })();
+    </script>
+</body>
+
+</html>

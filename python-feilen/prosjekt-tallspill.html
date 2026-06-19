@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodeoppgave: Tallspillet</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>🎯 Kodeoppgave: Tallspillet</h1>
+
+            <div class="learning-goals">
+                <h2>Nå bygger du selv</h2>
+                <p>Du har funnet og fikset feil i mange små oppgaver. Nå setter du konseptene sammen til
+                ditt eget program: et spill der datamaskinen tenker på et tall, og du skal gjette det.
+                Du bruker <strong>variabler</strong>, <strong>input</strong>, <strong>if-test</strong> og
+                <strong>løkker</strong> — alt på én gang.</p>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <p>Lag en fil <code>tallspill.py</code> i VSCode og kjør den i terminalen med
+                <code>python tallspill.py</code>. Programmet skal:</p>
+                <ol>
+                    <li>Velge et hemmelig tall mellom 1 og 20.</li>
+                    <li>La spilleren gjette igjen og igjen til de treffer.</li>
+                    <li>Si <em>«For høyt!»</em> eller <em>«For lavt!»</em> etter hvert gjett.</li>
+                    <li>Telle hvor mange forsøk det tok, og gratulere til slutt.</li>
+                </ol>
+
+                <h3>Slik kan du begynne</h3>
+                <div class="code-example">import random
+
+tall = random.randint(1, 20)
+forsok = 0
+
+# Lag en while-løkke som fortsetter til tallet er gjettet.
+# Inni løkka: les inn et gjett med int(input(...)),
+# øk forsok med 1, og bruk if/elif/else til å sammenligne.</div>
+
+                <h3>Slik kan en kjøring se ut</h3>
+                <div class="code-example">$ python tallspill.py
+Gjett et tall mellom 1 og 20: 10
+For høyt!
+Gjett et tall mellom 1 og 20: 5
+For lavt!
+Gjett et tall mellom 1 og 20: 7
+🎉 Riktig! Du brukte 3 forsøk.</div>
+
+                <h3>Klarer du mer?</h3>
+                <ul>
+                    <li>La spilleren velge hvor stort tallet maks kan være.</li>
+                    <li>Gi en hyggelig melding hvis de klarer det på under 4 forsøk.</li>
+                </ul>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Programmet velger et hemmelig tall og lar meg gjette flere ganger</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Det sier «For høyt!» / «For lavt!» og stopper når jeg treffer</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Det teller og viser hvor mange forsøk jeg brukte</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg kan forklare hvordan while-løkka og if/elif henger sammen</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Råflott! Du har bygget ditt første lille spill i Python.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'prosjekt_tallspill';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

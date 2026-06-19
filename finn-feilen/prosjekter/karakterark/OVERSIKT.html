@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>⚔️ Karakter-editoren – Oversikt</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0d0d1a; color: #e2e8f0; max-width: 760px; margin: 0 auto; padding: 40px 24px; }
+    h1 { color: #f59e0b; font-size: 2rem; margin-bottom: 4px; }
+    .intro { color: #6b7280; margin-bottom: 32px; font-size: 0.95rem; line-height: 1.7; }
+    .gruppe { margin-bottom: 28px; }
+    .gruppe h2 { color: #a78bfa; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; border-bottom: 1px solid #1e1a3a; padding-bottom: 6px; }
+    .steg-rad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .steg-knapp {
+      display: block;
+      background: #111827;
+      border: 1px solid #1e1a3a;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      transition: all 0.15s;
+    }
+    .steg-knapp:hover { background: #1e1a3a; border-color: #7c3aed; }
+    .steg-knapp .nr { font-size: 1.1rem; font-weight: bold; color: #f59e0b; display: block; }
+    .steg-knapp.boss { border-color: #f59e0b; background: #1a1200; }
+    .steg-knapp.boss .nr { color: #f59e0b; }
+  </style>
+</head>
+<body>
+
+<h1>⚔️ Karakter-editoren</h1>
+<p class="intro">
+  30 steg der du bygger en spillkarakter-editor fra bunnen av.
+  Hvert steg er en komplett versjon av appen med én feil. Fiks feilen, gå til neste steg.
+  Fremdriftslinjen øverst i hver fil viser hvor langt du har kommet.
+</p>
+
+<div class="gruppe">
+  <h2>🏗️ Del 1 – Grunnmuren (Steg 1–5)</h2>
+  <p style="color:#6b7280;font-size:0.85rem;margin-bottom:10px">HTML/CSS, variabler og grunnleggende tekstvisning</p>
+  <div class="steg-rad">
+    <a href="steg-01.html" class="steg-knapp"><span class="nr">01</span>innerText</a>
+    <a href="steg-02.html" class="steg-knapp"><span class="nr">02</span>style.color</a>
+    <a href="steg-03.html" class="steg-knapp"><span class="nr">03</span>Variabel verdi</a>
+    <a href="steg-04.html" class="steg-knapp"><span class="nr">04</span>CSS-klassenavn</a>
+    <a href="steg-05.html" class="steg-knapp"><span class="nr">05</span>display:none</a>
+  </div>
+</div>
+
+<div class="gruppe">
+  <h2>📝 Del 2 – Inputfelt og skjemaer (Steg 6–10)</h2>
+  <p style="color:#6b7280;font-size:0.85rem;margin-bottom:10px">.value, validering, onchange, Number(), objekter</p>
+  <div class="steg-rad">
+    <a href="steg-06.html" class="steg-knapp"><span class="nr">06</span>.value mangler</a>
+    <a href="steg-07.html" class="steg-knapp"><span class="nr">07</span>Tom validering</a>
+    <a href="steg-08.html" class="steg-knapp"><span class="nr">08</span>onchange</a>
+    <a href="steg-09.html" class="steg-knapp"><span class="nr">09</span>Number()</a>
+    <a href="steg-10.html" class="steg-knapp"><span class="nr">10</span>Objekt-syntaks</a>
+  </div>
+</div>
+
+<div class="gruppe">
+  <h2>📊 Del 3 – Statistikk og objekter (Steg 11–15)</h2>
+  <p style="color:#6b7280;font-size:0.85rem;margin-bottom:10px">Egenskapsnavn, oppdatering, løkker, arrays</p>
+  <div class="steg-rad">
+    <a href="steg-11.html" class="steg-knapp"><span class="nr">11</span>Egenskap case</a>
+    <a href="steg-12.html" class="steg-knapp"><span class="nr">12</span>Oppdater objekt</a>
+    <a href="steg-13.html" class="steg-knapp"><span class="nr">13</span>[i] mangler</a>
+    <a href="steg-14.html" class="steg-knapp"><span class="nr">14</span>+= vs =</a>
+    <a href="steg-15.html" class="steg-knapp"><span class="nr">15</span>push-stavefeil</a>
+  </div>
+</div>
+
+<div class="gruppe">
+  <h2>🎒 Del 4 – Utstyrsliste og DOM (Steg 16–20)</h2>
+  <p style="color:#6b7280;font-size:0.85rem;margin-bottom:10px">innerHTML, onclick, classList, display</p>
+  <div class="steg-rad">
+    <a href="steg-16.html" class="steg-knapp"><span class="nr">16</span>innerHTML</a>
+    <a href="steg-17.html" class="steg-knapp"><span class="nr">17</span>onclick plassering</a>
+    <a href="steg-18.html" class="steg-knapp"><span class="nr">18</span>toggle-stavefeil</a>
+    <a href="steg-19.html" class="steg-knapp"><span class="nr">19</span>display-verdi</a>
+    <a href="steg-20.html" class="steg-knapp"><span class="nr">20</span>classList.remove</a>
+  </div>
+</div>
+
+<div class="gruppe">
+  <h2>🃏 Del 5 – Karakterkort og avansert (Steg 21–25)</h2>
+  <p style="color:#6b7280;font-size:0.85rem;margin-bottom:10px">Objekter, array-indeks, Object.keys, setTimeout, setInterval</p>
+  <div class="steg-rad">
+    <a href="steg-21.html" class="steg-knapp"><span class="nr">21</span>Objekt case</a>
+    <a href="steg-22.html" class="steg-knapp"><span class="nr">22</span>Array-indeks</a>
+    <a href="steg-23.html" class="steg-knapp"><span class="nr">23</span>Object.keys()</a>
+    <a href="steg-24.html" class="steg-knapp"><span class="nr">24</span>setTimeout ()</a>
+    <a href="steg-25.html" class="steg-knapp"><span class="nr">25</span>clearInterval</a>
+  </div>
+</div>
+
+<div class="gruppe">
+  <h2>🏁 Del 6 – Polering og finale (Steg 26–30)</h2>
+  <p style="color:#6b7280;font-size:0.85rem;margin-bottom:10px">Kombinerte feil, Enter-tast, return, input-reset</p>
+  <div class="steg-rad">
+    <a href="steg-26.html" class="steg-knapp"><span class="nr">26</span>length-stavefeil</a>
+    <a href="steg-27.html" class="steg-knapp"><span class="nr">27</span>Enter-tast</a>
+    <a href="steg-28.html" class="steg-knapp"><span class="nr">28</span>return mangler</a>
+    <a href="steg-29.html" class="steg-knapp"><span class="nr">29</span>Input tømmes</a>
+    <a href="steg-30.html" class="steg-knapp boss"><span class="nr">30 🏆</span>Tre feil!</a>
+  </div>
+</div>
+
+</body>
+</html>

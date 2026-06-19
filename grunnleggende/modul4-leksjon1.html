@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4 · Leksjon 1: Feil og feilsøking</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 1: Feil og feilsøking</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare hva en <strong>bug</strong> er, og hva <strong>feilsøking</strong> betyr</li>
+                    <li>Skille mellom <strong>syntaksfeil</strong> og <strong>logisk feil</strong></li>
+                    <li>Vite hva en <strong>feilmelding</strong> er for</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Alle som programmerer lager feil — hele tiden. Det er helt normalt, og en stor del av
+            jobben handler faktisk om å finne og rette feil. En feil i koden kalles en <strong>bug</strong>,
+            og arbeidet med å finne og rette feil kalles <strong>feilsøking</strong> (på engelsk <em>debugging</em>).</p>
+
+            <h3>Syntaksfeil</h3>
+            <p>En <strong>syntaksfeil</strong> er en feil i «grammatikken» til koden. Akkurat som en
+            setning kan ha skrivefeil, kan kode bryte reglene for hvordan den skal skrives. Da starter
+            ikke programmet i det hele tatt — maskinen forstår rett og slett ikke hva du mener.</p>
+
+            <h3>Logisk feil</h3>
+            <p>En <strong>logisk feil</strong> er mer lumsk. Da kjører koden helt fint, men den gir
+            <em>feil resultat</em>. Alt ser riktig ut, men programmet gjør noe annet enn det du ønsket.</p>
+
+            <div class="analogy">en syntaksfeil er som en skrivefeil i en oppskrift — setningen blir
+            uleselig. En logisk feil er når alle setningene er korrekte, men du har fulgt feil oppskrift:
+            du følger den helt riktig, men ender opp med pannekaker når du ville ha vafler.</div>
+
+            <h3>Unntak og feilmeldinger</h3>
+            <p>Et <strong>unntak</strong> (på engelsk <em>exception</em>) er en feil som oppstår mens
+            programmet kjører, og som kan stoppe det helt — for eksempel hvis du prøver å dele et tall
+            på null.</p>
+
+            <p>Når noe går galt, gir maskinen deg ofte en <strong>feilmelding</strong>: en tekst som
+            forklarer hva som gikk galt. Det er lett å bli stresset av en feilmelding, men den er
+            faktisk en <em>hjelp</em>, ikke en kjeftepreken. Les den rolig — den peker deg ofte rett mot
+            problemet.</p>
+
+            <div class="code-example">resultat = 10 / 0
+
+→ Feilmelding: "Kan ikke dele på null"
+
+Maskinen stopper og forteller deg nøyaktig hva som er galt.</div>
+
+            <div class="tip"><strong>Tips:</strong> Når du får en feilmelding, les den fra toppen og se
+            etter linjenummeret den nevner. Det er som regel der feilen gjemmer seg.</div>
+
+            <div class="ordbok">
+                <h3>📖 Nye ord i denne leksjonen</h3>
+                <dl>
+                    <dt>Bug <span class="en">(bug)</span></dt>
+                    <dd>En feil i koden som gjør at programmet ikke virker som det skal.</dd>
+
+                    <dt>Feilsøking <span class="en">(debugging)</span></dt>
+                    <dd>Arbeidet med å finne og rette feil i koden.</dd>
+
+                    <dt>Syntaksfeil <span class="en">(syntax error)</span></dt>
+                    <dd>En feil i «grammatikken» som gjør at koden ikke kan kjøre.</dd>
+
+                    <dt>Logisk feil <span class="en">(logic error)</span></dt>
+                    <dd>Koden kjører, men gir feil resultat.</dd>
+
+                    <dt>Unntak <span class="en">(exception)</span></dt>
+                    <dd>En feil som oppstår mens programmet kjører og kan stoppe det.</dd>
+
+                    <dt>Feilmelding <span class="en">(error message)</span></dt>
+                    <dd>Teksten datamaskinen gir for å forklare hva som gikk galt.</dd>
+                </dl>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva en <em>bug</em> er og hva <em>feilsøking</em> betyr</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan skille mellom en syntaksfeil og en logisk feil</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg forstår hva en <em>feilmelding</em> er for</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Bra jobbet! Leksjonen er fullført, og du har fått seks nye ord i ordboken.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul4_les1_feil';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

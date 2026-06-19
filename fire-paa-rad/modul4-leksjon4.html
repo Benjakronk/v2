@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4: Småfeil og finpuss (UX)</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 4: Småfeil og finpuss (UX)</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hva <em>brukeropplevelse</em> (UX) er, og hvorfor små detaljer betyr mye</li>
+                    <li>Gjøre kolonnene «klikkbare» med <code>cursor</code> og en liten hover-effekt</li>
+                    <li>Gi spilleren beskjed når en kolonne er full</li>
+                    <li>Forstå hvorfor «spillet er slutt»-vakten i <code>gjorTrekk</code> er viktig</li>
+                    <li>Se hele <code>spill.js</code> samlet som et ferdig to-spiller-spill</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Spillet virker nå fullstendig: man spiller, vinner, ser poeng og starter på nytt. Denne leksjonen handler ikke om ny funksjonalitet, men om <strong>finpuss</strong> — de små tingene som gjør at spillet føles <em>ferdig</em> i stedet for «nesten ferdig». Vi innfører ingen ny stor mekanikk her (KI-en kommer i Modul 5).</p>
+            <div class="checkpoint notification-box">
+                <strong>UX</strong> er kort for «brukeropplevelse». Det er forskjellen på et program som <em>virker</em> og ett som er <em>behagelig å bruke</em>. Tydelige tegn på hva som er klikkbart, og beskjeder når noe ikke går — det er ekte håndverk.
+            </div>
+
+            <h3>(a) Få kolonnene til å føles klikkbare</h3>
+            <p>Akkurat nå ser ikke spilleren at brettet er klikkbart. To enkle CSS-grep fikser det. Vi lar musepekeren bli en «hånd» over cellene, og lar cellen vokse bittelitt når man holder pekeren over. Begge ligger allerede i <code>.celle</code>-reglene:</p>
+            <div class="code-example">.celle { width: 60px; height: 60px; border-radius: 50%; background: #0a1f44; cursor: pointer; transition: transform 0.1s; }
+.celle:hover { transform: scale(1.05); }</div>
+            <ul>
+                <li><code>cursor: pointer;</code> gjør at pekeren blir en hånd over brettet — et universelt signal om «her kan du klikke».</li>
+                <li><code>transition: transform 0.1s;</code> gjør at endringer i størrelse skjer mykt, ikke i ett rykk.</li>
+                <li><code>.celle:hover { transform: scale(1.05); }</code> forstørrer cellen 5 % når pekeren er over den — en liten «den lever»-følelse.</li>
+            </ul>
+
+            <h3>(b) Beskjed når kolonnen er full</h3>
+            <p>Husk at <code>finnLedigRad(kol)</code> returnerer <code>-1</code> når kolonnen er helt full. I <code>gjorTrekk</code> stopper vi da bare stille:</p>
+            <div class="code-example">const rad = finnLedigRad(kol);
+if (rad === -1) return;</div>
+            <p>Det <em>virker</em>, men spilleren får ingen forklaring på hvorfor klikket «ikke gjorde noe». Vi kan gi en kort beskjed før vi returnerer:</p>
+            <div class="code-example">const rad = finnLedigRad(kol);
+if (rad === -1) {
+    meldingEl.textContent = "Den kolonnen er full — prøv en annen!";
+    return;
+}</div>
+            <div class="tip notification-box">
+                Dette er valgfri finpuss — du bestemmer ordlyden selv. Poenget er prinsippet: når programmet <em>ikke</em> gjør det brukeren forventet, er det høflig å si fra hvorfor.
+            </div>
+
+            <h3>(c) Hvorfor vakten mot «spillet er slutt» er viktig</h3>
+            <p>Helt øverst i <code>gjorTrekk</code> står denne lille linja:</p>
+            <div class="code-example">if (spilletErSlutt) return;</div>
+            <p>Den ser uskyldig ut, men gjør en viktig jobb. Uten den kunne spilleren fortsette å slippe brikker <em>etter</em> at noen allerede har vunnet. Tenk på følgeproblemene: poengtavla kunne telt opp en ny «vinner», meldingsteksten ville endret seg, og vinnerbrikkene fra den ekte seieren ville blitt forstyrret. Vakten sier rett og slett: «er runden over, ignorer klikket — vent på Nytt spill.»</p>
+            <div class="checkpoint notification-box">
+                En <em>vakt</em> (engelsk <em>guard</em>) er en tidlig <code>if (...) return;</code> som hopper ut av funksjonen når noe ikke skal gjøres. Vi har flere: spillet er slutt, kolonnen er full, og (snart) klikket landet utenfor en celle. Vakter holder resten av funksjonen ren.
+            </div>
+
+            <h3>(d) En vennlig startmelding</h3>
+            <p>Når spillet laster, er meldingsfeltet tomt. Du kan ønske spillerne velkommen ved å sette en liten startmelding nederst i <code>spill.js</code>, etter at <code>nyttSpill()</code> har kjørt:</p>
+            <div class="code-example">nyttSpill();
+meldingEl.textContent = "Rød begynner — lykke til!";</div>
+            <p>Siden <code>nyttSpill()</code> tømmer meldingsfeltet, må denne linja stå <em>etter</em> kallet. Neste gang noen trykker «Nytt spill» blir feltet tomt igjen — det er greit; velkomsthilsenen hører til oppstart.</p>
+
+            <h3>Hele <code>spill.js</code> — det ferdige to-spiller-spillet</h3>
+            <p>Som en oppsummering: her er <strong>hele</strong> <code>spill.js</code> slik den ser ut nå — et komplett, polert spill for to spillere. (KI-delene legger vi til i Modul 5; de er ikke med her ennå.)</p>
+            <div class="code-example">// ===== Konstanter =====
+const RADER = 6;
+const KOLONNER = 7;
+const TOM = 0;
+const ROD = 1;
+const GUL = 2;
+
+// ===== Tilstand =====
+let brett = [];
+let aktivSpiller = ROD;
+let spilletErSlutt = false;
+let poeng = { rod: 0, gul: 0 };
+
+// ===== HTML-elementer =====
+const brettEl = document.getElementById("brett");
+const turvisningEl = document.getElementById("turvisning");
+const meldingEl = document.getElementById("melding");
+
+// ===== Datamodellen =====
+function lagBrett() {
+    brett = [];
+    for (let rad = 0; rad &lt; RADER; rad++) {
+        const radListe = [];
+        for (let kol = 0; kol &lt; KOLONNER; kol++) {
+            radListe.push(TOM);
+        }
+        brett.push(radListe);
+    }
+}
+
+// ===== Tegn brettet =====
+function tegnBrett() {
+    brettEl.innerHTML = "";
+    for (let rad = 0; rad &lt; RADER; rad++) {
+        for (let kol = 0; kol &lt; KOLONNER; kol++) {
+            const celle = document.createElement("div");
+            celle.className = "celle";
+            if (brett[rad][kol] === ROD) celle.classList.add("rod");
+            else if (brett[rad][kol] === GUL) celle.classList.add("gul");
+            celle.dataset.rad = rad;
+            celle.dataset.kolonne = kol;
+            brettEl.appendChild(celle);
+        }
+    }
+}
+
+// ===== Gravitasjon =====
+function finnLedigRad(kol) {
+    for (let rad = RADER - 1; rad &gt;= 0; rad--) {
+        if (brett[rad][kol] === TOM) {
+            return rad;
+        }
+    }
+    return -1;   // kolonnen er full
+}
+
+// ===== Et trekk =====
+function gjorTrekk(kol) {
+    if (spilletErSlutt) return;
+    const rad = finnLedigRad(kol);
+    if (rad === -1) return;
+
+    brett[rad][kol] = aktivSpiller;
+    tegnBrett();
+
+    if (sjekkVinner(rad, kol)) {
+        spilletErSlutt = true;
+        markerVinner(rad, kol);
+        const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+        meldingEl.textContent = navn + " vant! 🎉";
+        if (aktivSpiller === ROD) poeng.rod++; else poeng.gul++;
+        oppdaterPoeng();
+        return;
+    }
+
+    if (brettErFullt()) {
+        spilletErSlutt = true;
+        meldingEl.textContent = "Uavgjort!";
+        return;
+    }
+
+    byttTur();
+}
+
+// ===== Bytt tur =====
+function byttTur() {
+    aktivSpiller = (aktivSpiller === ROD) ? GUL : ROD;
+    oppdaterTurvisning();
+}
+
+function oppdaterTurvisning() {
+    const navn = aktivSpiller === ROD ? "Rød" : "Gul";
+    turvisningEl.textContent = navn + " sin tur";
+}
+
+// ===== Vinnersjekk =====
+function tellRetning(rad, kol, dRad, dKol, spiller) {
+    let antall = 0;
+    let r = rad + dRad;
+    let k = kol + dKol;
+    while (r &gt;= 0 && r &lt; RADER && k &gt;= 0 && k &lt; KOLONNER && brett[r][k] === spiller) {
+        antall++;
+        r += dRad;
+        k += dKol;
+    }
+    return antall;
+}
+
+function sjekkVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    if (spiller === TOM) return false;
+    const retninger = [
+        [[0, 1], [0, -1]],    // vannrett
+        [[1, 0], [-1, 0]],    // loddrett
+        [[1, 1], [-1, -1]],   // diagonal ↘ / ↖
+        [[1, -1], [-1, 1]],   // diagonal ↙ / ↗
+    ];
+    for (const [a, b] of retninger) {
+        const total = 1
+            + tellRetning(rad, kol, a[0], a[1], spiller)
+            + tellRetning(rad, kol, b[0], b[1], spiller);
+        if (total &gt;= 4) return true;
+    }
+    return false;
+}
+
+function brettErFullt() {
+    for (let kol = 0; kol &lt; KOLONNER; kol++) {
+        if (brett[0][kol] === TOM) return false;
+    }
+    return true;
+}
+
+// ===== Marker vinnerbrikkene =====
+function markerVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    const retninger = [[0, 1], [1, 0], [1, 1], [1, -1]];
+    for (const [dRad, dKol] of retninger) {
+        const celler = [[rad, kol]];
+        let r = rad + dRad, k = kol + dKol;
+        while (r &gt;= 0 && r &lt; RADER && k &gt;= 0 && k &lt; KOLONNER && brett[r][k] === spiller) {
+            celler.push([r, k]); r += dRad; k += dKol;
+        }
+        r = rad - dRad; k = kol - dKol;
+        while (r &gt;= 0 && r &lt; RADER && k &gt;= 0 && k &lt; KOLONNER && brett[r][k] === spiller) {
+            celler.push([r, k]); r -= dRad; k -= dKol;
+        }
+        if (celler.length &gt;= 4) {
+            for (const [vr, vk] of celler) {
+                const celle = brettEl.querySelector(`[data-rad="${vr}"][data-kolonne="${vk}"]`);
+                if (celle) celle.classList.add("vinner");
+            }
+            return;
+        }
+    }
+}
+
+// ===== Poeng =====
+function oppdaterPoeng() {
+    document.getElementById("poengRod").textContent = poeng.rod;
+    document.getElementById("poengGul").textContent = poeng.gul;
+}
+
+// ===== Nytt spill =====
+function nyttSpill() {
+    lagBrett();
+    aktivSpiller = ROD;
+    spilletErSlutt = false;
+    meldingEl.textContent = "";
+    tegnBrett();
+    oppdaterTurvisning();
+}
+
+// ===== Klikk på brettet =====
+brettEl.addEventListener("click", (e) =&gt; {
+    if (spilletErSlutt) return;
+    const kol = Number(e.target.dataset.kolonne);
+    if (Number.isNaN(kol)) return;
+    gjorTrekk(kol);
+});
+
+// ===== Start =====
+nyttSpill();</div>
+            <p>Det er hele to-spiller-spillet på under 150 linjer. I Modul 5 utvider vi denne fila med en KI: en datamotstander du kan spille mot alene.</p>
+
+            <div class="exercise">
+                <h3>Liten øvelse: finn UX-feilen</h3>
+                <p>En elev la startmeldingen <em>over</em> kallet til <code>nyttSpill()</code>, slik:</p>
+                <div class="code-example">meldingEl.textContent = "Rød begynner — lykke til!";
+nyttSpill();</div>
+                <p>Spilleren ser aldri velkomsthilsenen. Hvorfor ikke?</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p><code>nyttSpill()</code> inneholder <code>meldingEl.textContent = "";</code>, som <strong>tømmer</strong> meldingsfeltet. Når hilsenen settes <em>før</em> <code>nyttSpill()</code> kjører, blir den slettet med en gang etterpå. Løsningen er å sette hilsenen <strong>etter</strong> kallet — da står den igjen når oppstarten er ferdig.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Sørg for at <code>cursor: pointer;</code> og <code>.celle:hover { transform: scale(1.05); }</code> er på plass i <code>style.css</code>.</li>
+                    <li>Velg og legg til <strong>minst to</strong> finpuss-grep av disse (eller egne):
+                        <ul>
+                            <li>beskjed når kolonnen er full,</li>
+                            <li>en vennlig startmelding,</li>
+                            <li>en farge eller emoji som matcher aktiv spiller i turvisningen,</li>
+                            <li>en liten tekst på «Nytt spill»-knappen som forklarer at poengene består.</li>
+                        </ul>
+                    </li>
+                    <li>Forklar med egne ord hvorfor <code>if (spilletErSlutt) return;</code> i <code>gjorTrekk</code> er viktig.</li>
+                    <li><strong>Test:</strong> fyll en kolonne helt opp og klikk i den — får du beskjed? Vinn en runde og prøv å klikke videre — ignoreres klikket?</li>
+                </ol>
+
+                <h3>Fasit (eksempel)</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Beskjed når kolonnen er full — i <code>gjorTrekk</code>:</p>
+                    <div class="code-example">const rad = finnLedigRad(kol);
+if (rad === -1) {
+    meldingEl.textContent = "Den kolonnen er full — prøv en annen!";
+    return;
+}</div>
+                    <p>Vennlig startmelding — nederst i <code>spill.js</code>, <em>etter</em> oppstarten:</p>
+                    <div class="code-example">nyttSpill();
+meldingEl.textContent = "Rød begynner — lykke til!";</div>
+                    <p>Vakten forklart: <code>if (spilletErSlutt) return;</code> hindrer at spilleren slipper flere brikker etter at runden er avgjort. Uten den ville poeng kunne telles feil, meldingsteksten overskrives, og vinnerbrikkene forstyrres. Når runden er over skal man trykke «Nytt spill» — ikke fortsette å spille på det avsluttede brettet.</p>
+                    <p>Dette er bare eksempler. Din egen finpuss teller like mye, så lenge spillet føles tydeligere og hyggeligere å bruke.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Cellene har <code>cursor: pointer</code> og en liten hover-effekt.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har lagt til minst to egne finpuss-grep.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kan forklare hvorfor <code>if (spilletErSlutt) return;</code> er viktig.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har lest gjennom hele <code>spill.js</code> og kjenner igjen alle delene.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Spillet føles ferdig: full kolonne gir beskjed, og klikk etter seier ignoreres.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Modul 4 er ferdig!</strong> Du har et komplett, polert to-spiller-spill: turvisning, glødende vinnerbrikker, poengtavle og finpuss. I Modul 5 bygger vi en KI så du kan utfordre datamaskinen helt alene.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul4_les4_finpuss';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

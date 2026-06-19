@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 4 · Leksjon 2: Kompilator, tolk og kjøring</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 4 · Leksjon 2: Kompilator, tolk og kjøring</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hvorfor kode må <strong>oversettes</strong></li>
+                    <li>Forklare forskjellen på en <strong>kompilator</strong> og en <strong>tolk</strong></li>
+                    <li>Forklare hva det betyr <strong>å kjøre</strong> et program</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Koden vi skriver ser nesten ut som vanlig språk — men det er ikke språket maskinen
+            egentlig forstår. I bunn og grunn forstår en datamaskin bare <strong>maskinkode</strong>:
+            tall, helt ned til 1 og 0. Derfor må koden vår <em>oversettes</em> før maskinen kan bruke den.</p>
+
+            <h3>Kompilator</h3>
+            <p>En <strong>kompilator</strong> oversetter <em>hele</em> programmet til maskinkode på forhånd.
+            Først blir alt oversatt, og deretter kjøres det ferdige resultatet. Det er litt som å oversette
+            en hel bok før noen får begynne å lese.</p>
+
+            <h3>Tolk</h3>
+            <p>En <strong>tolk</strong> (på engelsk <em>interpreter</em>) jobber annerledes: den oversetter
+            og kjører koden <em>linje for linje</em> mens programmet går. Den venter ikke til alt er oversatt
+            — den tar én bit om gangen.</p>
+
+            <div class="analogy">en kompilator er som en oversetter som setter seg ned og oversetter hele
+            boka før noen leser den. En tolk er som en simultantolk som står ved siden av deg og oversetter
+            setning for setning mens samtalen pågår.</div>
+
+            <h3>Å kjøre et program</h3>
+            <p>Å <strong>kjøre</strong> et program betyr rett og slett å få maskinen til å utføre det.
+            Tiden mens programmet faktisk jobber, kalles <strong>kjøretid</strong>. Når noen sier at en
+            feil oppstod «i kjøretid», mener de altså at det skjedde mens programmet var i gang.</p>
+
+            <div class="code-example">Vår kode:        skriv "Hei"
+
+Oversettes til:  maskinkode (tall som 0 og 1)
+
+Kjøres:          maskinen utfører det → "Hei" vises på skjermen</div>
+
+            <div class="tip"><strong>Tips:</strong> Du trenger ikke kunne maskinkode selv — kompilatoren
+            eller tolken gjør oversettelsen for deg. Du skriver bare den koden som er lett for mennesker å lese.</div>
+
+            <div class="ordbok">
+                <h3>📖 Nye ord i denne leksjonen</h3>
+                <dl>
+                    <dt>Maskinkode <span class="en">(machine code)</span></dt>
+                    <dd>Det laveste språket — tallene maskinen faktisk forstår.</dd>
+
+                    <dt>Kompilator <span class="en">(compiler)</span></dt>
+                    <dd>Et program som oversetter hele koden til maskinkode på forhånd.</dd>
+
+                    <dt>Tolk <span class="en">(interpreter)</span></dt>
+                    <dd>Et program som oversetter og kjører koden linje for linje.</dd>
+
+                    <dt>Å kjøre <span class="en">(to run / execute)</span></dt>
+                    <dd>Å få datamaskinen til å utføre programmet.</dd>
+
+                    <dt>Kjøretid <span class="en">(runtime)</span></dt>
+                    <dd>Tiden mens programmet kjører.</dd>
+                </dl>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg forstår hvorfor kode må oversettes til maskinkode</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan forklare forskjellen på en kompilator og en tolk</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kan forklare hva det betyr <em>å kjøre</em> et program</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Bra jobbet! Leksjonen er fullført, og du har fått fem nye ord i ordboken.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul4_les2_kjoring';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

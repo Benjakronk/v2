@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: «Hei verden» — første route</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 1: «Hei verden» — første route</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Skrive den minste mulige Flask-appen</li>
+                    <li>Starte serveren med <code>flask run</code></li>
+                    <li>Se svaret i nettleseren</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Lag <code>app.py</code></h3>
+            <p>I VS Code, lag en ny fil i <code>skapet-server</code>-mappa. Kall den <code>app.py</code>.</p>
+            <div class="code-example">from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def hjem():
+    return "Hei verden!"</div>
+
+            <h3>Forklart linje for linje</h3>
+            <ul>
+                <li><code>from flask import Flask</code> — vi importerer Flask-klassen.</li>
+                <li><code>app = Flask(__name__)</code> — lager <em>vår</em> Flask-app. Variabelen <code>app</code> er hele serveren.</li>
+                <li><code>@app.route("/")</code> — en <em>dekoratør</em> som sier: «når noen ber om <code>/</code> (forsiden), kjør funksjonen under».</li>
+                <li><code>def hjem():</code> — vanlig Python-funksjon. Returnerer det som skal sendes tilbake.</li>
+            </ul>
+
+            <h3>Start serveren</h3>
+            <p>I terminalen (med venv aktivt):</p>
+            <div class="terminal"><span class="prompt">(venv) PS&gt;</span> flask run
+<span class="output"> * Running on http://127.0.0.1:5000
+Press CTRL+C to quit</span></div>
+
+            <h3>Se siden</h3>
+            <p>Åpne nettleseren og gå til <code>http://127.0.0.1:5000</code>. Du skal se teksten <strong>«Hei verden!»</strong>.</p>
+
+            <div class="tip notification-box">
+                <code>127.0.0.1</code> betyr «denne maskinen». <code>localhost</code> betyr det samme. Begge fungerer i adresselinjen.
+            </div>
+
+            <h3>Stopp serveren</h3>
+            <p>Trykk <kbd>Ctrl + C</kbd> i terminalen. (Husker du fra PowerShell-kurset?)</p>
+
+            <h3>Hvor kjøres koden?</h3>
+            <p>Når nettleseren ber om <code>/</code>:</p>
+            <ol>
+                <li>Flask ser i listen over routes.</li>
+                <li>Finner <code>"/"</code>, kobler til <code>hjem()</code>.</li>
+                <li>Kjører <code>hjem()</code>.</li>
+                <li>Sender returverdien til nettleseren.</li>
+            </ol>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag <code>app.py</code> med koden over.</li>
+                    <li>Start serveren med <code>flask run</code>.</li>
+                    <li>Åpne <code>http://127.0.0.1:5000</code> i nettleseren — bekreft at du ser teksten.</li>
+                    <li>Endre teksten til ditt eget navn (f.eks. «Hei fra Anna!»). <strong>Stopp serveren</strong> med Ctrl+C, lagre, og start på nytt.</li>
+                    <li>Last siden i nettleseren — ser du den nye teksten?</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example"># app.py
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def hjem():
+    return "Hei fra Anna!"</div>
+                    <div class="terminal"><span class="prompt">(venv) PS&gt;</span> flask run
+<span class="output"> * Running on http://127.0.0.1:5000</span>
+<span class="comment"># Ctrl+C, endre tekst, lagre, flask run igjen.</span></div>
+                </div>
+            </div>
+
+            <div class="checkpoint notification-box">
+                Når denne fungerer, har du en kjørende webserver på maskinen din. Det er en milepæl.
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har laget <code>app.py</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har startet serveren med <code>flask run</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har sett «Hei verden!» i nettleseren.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har endret teksten og restartet serveren.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet hva <code>@app.route("/")</code> gjør.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har en ekte webserver kjørende!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul1_les1_hei';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

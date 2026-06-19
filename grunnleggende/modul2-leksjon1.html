@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2 · Leksjon 1: Betingelser og valg</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 1: Betingelser og valg</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare hva en <strong>betingelse</strong> er</li>
+                    <li>Forklare <strong>if</strong> og <strong>else</strong></li>
+                    <li>Forstå hva <strong>forgrening</strong> er</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Fram til nå har programmene våre gjort de samme stegene hver gang. Men ofte vil vi at
+            programmet skal ta <em>valg</em> — gjøre én ting i én situasjon og noe annet i en annen.
+            Til det bruker vi <strong>betingelser</strong>.</p>
+
+            <h3>Hva er en betingelse?</h3>
+            <p>En <strong>betingelse</strong> er et spørsmål som er enten <em>sant</em> eller <em>usant</em>.
+            Svaret styrer hva programmet gjør videre. «Er alderen minst 18?» er en betingelse — den er
+            enten sann eller usann, avhengig av verdien.</p>
+
+            <h3>if og else</h3>
+            <p>Med <strong>if</strong> (norsk: <em>hvis</em>) sier vi: «kjør denne koden bare hvis
+            betingelsen er sann». Med <strong>else</strong> (norsk: <em>ellers</em>) legger vi til:
+            «hvis ikke, kjør denne andre koden i stedet».</p>
+
+            <div class="code-example">hvis alder >= 18:
+    skriv "voksen"
+ellers:
+    skriv "barn"</div>
+
+            <p>Hvis verdien i <code>alder</code> er 18 eller mer, blir betingelsen sann og programmet
+            skriver «voksen». Er den lavere, hopper programmet til <em>ellers</em> og skriver «barn».
+            Bare én av delene kjører — aldri begge.</p>
+
+            <h3>Forgrening</h3>
+            <p>Når programmet velger mellom ulike veier på denne måten, kaller vi det
+            <strong>forgrening</strong>. Programmet «forgrener seg» ut fra om en betingelse er sann
+            eller usann.</p>
+
+            <div class="analogy">En betingelse er som et veikryss. Du kommer kjørende og leser skiltet:
+            «Er klokka over 16?» Er svaret ja, tar du veien til høyre; er svaret nei, tar du veien til
+            venstre. Du kan ikke kjøre begge veier samtidig.</div>
+
+            <div class="tip"><strong>Tips:</strong> Les koden høyt som en setning: «Hvis alder er minst
+            18, skriv voksen, ellers skriv barn.» Da blir det lett å forstå.</div>
+
+            <div class="ordbok">
+                <h3>📖 Nye ord i denne leksjonen</h3>
+                <dl>
+                    <dt>Betingelse <span class="en">(condition)</span></dt>
+                    <dd>Et spørsmål som er enten sant eller usant, og som styrer hva programmet gjør.</dd>
+
+                    <dt>if / hvis <span class="en">(if)</span></dt>
+                    <dd>Kjør kode bare hvis en betingelse er sann.</dd>
+
+                    <dt>else / ellers <span class="en">(else)</span></dt>
+                    <dd>Kjør annen kode hvis betingelsen var usann.</dd>
+
+                    <dt>Forgrening <span class="en">(branching)</span></dt>
+                    <dd>At programmet velger mellom ulike veier ut fra betingelser.</dd>
+                </dl>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva en <em>betingelse</em> er</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg forstår hva if og else gjør</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kan forklare hva forgrening er</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Bra jobbet! Leksjonen er fullført, og du har fått flere nye ord i ordboken.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul2_les1_betingelser';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

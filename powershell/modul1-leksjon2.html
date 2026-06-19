@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: Liste innhold</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 2: Liste innhold</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Vise innholdet i en mappe med <code>Get-ChildItem</code></li>
+                    <li>Filtrere med jokertegn (<code>*.txt</code>)</li>
+                    <li>Søke i undermapper med <code>-Recurse</code></li>
+                    <li>Vise skjulte filer med <code>-Force</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Du brukte <code>cd</code> i forrige leksjon for å bevege deg rundt. Men hvordan ser du <em>hva som er der</em>? Det er det <code>Get-ChildItem</code> gjør.</p>
+
+            <h3>Get-ChildItem (alias <code>ls</code>, <code>dir</code>, <code>gci</code>)</h3>
+            <div class="code-example"># Vis innhold i nåværende mappe
+Get-ChildItem
+
+# Korte varianter — alle gjør samme ting:
+ls
+dir
+gci</div>
+            <p>Du får en liste med <strong>Mode</strong>, <strong>LastWriteTime</strong>, <strong>Length</strong> (filstørrelse) og <strong>Name</strong>. Mappekolonnen <code>d----</code> betyr «mappe», <code>-a---</code> betyr «vanlig fil».</p>
+
+            <h3>Filtrer på filnavn med jokertegn</h3>
+            <p><code>*</code> betyr «hva som helst, hvor langt som helst». <code>?</code> betyr «akkurat ett tegn».</p>
+            <div class="code-example"># Bare .txt-filer
+ls *.txt
+
+# Filer som starter med "rapport"
+ls rapport*
+
+# Tre-bokstavers filtype
+ls *.???</div>
+
+            <h3>Liste innhold i en annen mappe</h3>
+            <p>Du trenger ikke å <em>gå</em> dit:</p>
+            <div class="code-example">ls C:\Windows\System32 *.dll</div>
+
+            <h3>-Recurse: gå inn i alle undermapper</h3>
+            <p>Vil du se <em>alle</em> filer i et mappetre, inkludert alt langt nede?</p>
+            <div class="code-example">ls C:\Users\elev\Documents -Recurse</div>
+            <div class="warning-box notification-box">
+                <code>-Recurse</code> kan ta lang tid på store mapper. Trykk <kbd>Ctrl + C</kbd> hvis det går for lenge.
+            </div>
+
+            <h3>-Filter er raskere enn jokertegn i navnet</h3>
+            <p>Når du kombinerer med <code>-Recurse</code> er <code>-Filter</code> mye raskere:</p>
+            <div class="code-example"># Finn alle .log-filer i hele Documents
+ls C:\Users\elev\Documents -Filter *.log -Recurse</div>
+
+            <h3>-Force: vis skjulte filer</h3>
+            <p>Operativsystemet skjuler en del filer som standard (f.eks. <code>.git</code>-mapper). For å se alt:</p>
+            <div class="code-example">ls -Force</div>
+
+            <h3>-File og -Directory: bare filer eller bare mapper</h3>
+            <div class="code-example">ls -File          # bare filer
+ls -Directory     # bare mapper</div>
+
+            <div class="tip notification-box">
+                Fra Modul 0 husker du <code>Get-Help</code>. Prøv <code>Get-Help Get-ChildItem -Examples</code> hvis du står fast — det er en gullgruve.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Utforsk filsystemet</h3>
+                <ol>
+                    <li>Liste alt i din egen brukermappe (<code>~</code>).</li>
+                    <li>Vis <em>kun mapper</em> i <code>C:\</code>.</li>
+                    <li>Finn alle filer med endelsen <code>.txt</code> i Documents-mappa, inkludert undermapper.</li>
+                    <li>Liste innhold i Windows-mappa, men bare <code>.exe</code>-filer.</li>
+                    <li>Vis <em>skjulte</em> filer i hjemmemappa di. Hvilke ser du som du ikke så før?</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS&gt;</span> ls ~
+<span class="ps-prompt">PS&gt;</span> ls C:\ -Directory
+<span class="ps-prompt">PS&gt;</span> ls ~\Documents -Filter *.txt -Recurse
+<span class="ps-prompt">PS&gt;</span> ls C:\Windows -Filter *.exe
+<span class="ps-prompt">PS&gt;</span> ls ~ -Force
+<span class="ps-comment"># Du ser bl.a. AppData, NTUSER.DAT, og .ssh hvis du bruker Git.</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Hvor mange <code>.dll</code>-filer er det i <code>C:\Windows\System32</code>? Tips: kombiner med <code>Measure-Object</code> som du møtte i forrige modul: <code>(ls C:\Windows\System32 -Filter *.dll).Count</code>.</li>
+                    <li>Bruk <code>-Depth 2</code> sammen med <code>-Recurse</code> for å begrense hvor langt ned du går.</li>
+                    <li>Prøv <code>tree</code> i mappa di. Det er en CMD-kommando som fungerer i PowerShell og lager en visuell mappe­struktur.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har listet innhold i nåværende mappe.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>*</code> for å filtrere på filnavn.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har søkt i undermapper med <code>-Recurse</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har sett skjulte filer med <code>-Force</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet forskjellen på <code>-File</code> og <code>-Directory</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul1_les2_liste';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

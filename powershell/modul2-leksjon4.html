@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2: Lese og skrive innhold</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 4: Lese og skrive innhold</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lese filinnhold med <code>Get-Content</code> / <code>cat</code></li>
+                    <li>Skrive innhold til en fil med <code>Set-Content</code></li>
+                    <li>Legge til på slutten av en fil med <code>Add-Content</code></li>
+                    <li>Sende kommando-utdata til en fil med <code>Out-File</code> og <code>&gt;</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Get-Content: les en fil</h3>
+            <div class="code-example">Get-Content notater.txt
+cat notater.txt        # alias
+gc notater.txt         # kortere alias</div>
+            <p>Hver linje i fila kommer ut som en egen linje i terminalen.</p>
+
+            <h3>Bare de første eller siste linjene</h3>
+            <div class="code-example">Get-Content stor-logg.txt -TotalCount 10   # første 10
+Get-Content stor-logg.txt -Tail 20         # siste 20</div>
+
+            <h3>Set-Content: skriv (overskriver)</h3>
+            <div class="code-example">Set-Content -Path huskeliste.txt -Value "Kjøpe melk"</div>
+            <div class="warning-box notification-box">
+                <code>Set-Content</code> erstatter <strong>alt</strong> i fila. Hvis det fantes innhold fra før — borte.
+            </div>
+
+            <h3>Add-Content: legg til på slutten</h3>
+            <div class="code-example">Add-Content huskeliste.txt -Value "Hente posten"
+Add-Content huskeliste.txt -Value "Lese matte"</div>
+
+            <h3>Skrive flere linjer på én gang</h3>
+            <div class="code-example"># Med en liste (mer i Modul 4)
+Set-Content notat.txt -Value "Linje 1", "Linje 2", "Linje 3"
+
+# Med en here-string
+Set-Content brev.txt -Value @"
+Hei!
+Hvordan går det?
+
+Hilsen Ola
+"@</code></div>
+            <p>En <em>here-string</em> (det med <code>@"</code> ... <code>"@</code>) lar deg skrive tekst over flere linjer i én verdi. Avslutnings­tegnet <code>"@</code> må stå helt til venstre, uten innrykk.</p>
+
+            <h3>Sende output til fil: <code>&gt;</code> og <code>&gt;&gt;</code></h3>
+            <p><code>&gt;</code> overskriver, <code>&gt;&gt;</code> legger til på slutten — likt som i CMD og Linux.</p>
+            <div class="code-example">Get-Date > tidsstempel.txt
+Get-Process > prosesser.txt
+ls *.log >> samling.txt</div>
+
+            <h3>Out-File: samme som <code>&gt;</code> men med flere muligheter</h3>
+            <div class="code-example">Get-Process | Out-File -FilePath prosesser.txt -Encoding utf8</div>
+
+            <h3>Encoding (tegnsett)</h3>
+            <p>Hvis du skriver norske tegn (æ, ø, å) til fil og åpner den i Notisblokk eller VS Code og ser <code>Ã¦</code> i stedet, er det encoding-feil. Bruk <code>-Encoding utf8</code> for å være på den sikre siden.</p>
+            <div class="warning-box notification-box">
+                Windows PowerShell 5.1 bruker <strong>UTF-16</strong> som standard for <code>Out-File</code> og <code>&gt;</code>. PowerShell 7 bruker UTF-8. Når du jobber med filer som skal leses av andre verktøy, sett alltid <code>-Encoding utf8</code> eksplisitt.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Bygg en personlig dagsoversikt</h3>
+                <p>Du skal lage en dagbokfil som logger systeminformasjon hver gang du «sjekker inn».</p>
+                <ol>
+                    <li>Lag en ny fil <code>dagbok.txt</code> med <code>Set-Content</code>. La den starte med teksten <em>«Min PowerShell-dagbok»</em>.</li>
+                    <li>Legg til dagens dato (bruk <code>Get-Date</code>) på en ny linje med <code>Add-Content</code>.</li>
+                    <li>Legg til en linje som beskriver hva du gjorde i dag.</li>
+                    <li>Send utdata fra <code>Get-Location</code> inn i fila med <code>&gt;&gt;</code>.</li>
+                    <li>Les hele fila med <code>cat</code> for å se resultatet.</li>
+                    <li>Vis kun de <em>siste 3</em> linjene med <code>-Tail 3</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS&gt;</span> Set-Content dagbok.txt -Value "Min PowerShell-dagbok"
+<span class="ps-prompt">PS&gt;</span> Add-Content dagbok.txt -Value (Get-Date)
+<span class="ps-prompt">PS&gt;</span> Add-Content dagbok.txt -Value "Lærte om Get-Content og Set-Content"
+<span class="ps-prompt">PS&gt;</span> Get-Location >> dagbok.txt
+<span class="ps-prompt">PS&gt;</span> cat dagbok.txt
+<span class="ps-output">Min PowerShell-dagbok
+05.05.2026 13:42:17
+Lærte om Get-Content og Set-Content
+C:\Users\elev\Desktop</span>
+<span class="ps-prompt">PS&gt;</span> Get-Content dagbok.txt -Tail 3</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Lag en fil <code>aliasliste.txt</code> som inneholder alle alias på maskinen din: <code>Get-Alias | Out-File aliasliste.txt</code>.</li>
+                    <li>Tell linjer i en fil: <code>(Get-Content fil.txt).Count</code>. Tell tegn også.</li>
+                    <li>Bruk <code>Get-Content -Wait</code> til å «følge» en fil som endrer seg (f.eks. en logg). Trykk Ctrl+C for å stoppe.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har lest en fil med <code>cat</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har skrevet til en fil med <code>Set-Content</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har lagt til linjer med <code>Add-Content</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt <code>&gt;</code> og <code>&gt;&gt;</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg vet hvorfor encoding kan bli et problem med æ/ø/å.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført Modul 2!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul2_les4_innhold';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

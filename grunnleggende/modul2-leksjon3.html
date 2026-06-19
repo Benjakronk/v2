@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 2 · Leksjon 3: Funksjoner</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 2 · Leksjon 3: Funksjoner</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare hva en <strong>funksjon</strong> er, og hvorfor gjenbruk er nyttig</li>
+                    <li>Skille mellom <strong>parameter</strong> og <strong>argument</strong></li>
+                    <li>Forklare hva en <strong>returverdi</strong> er</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>En <strong>funksjon</strong> er en navngitt kodeblokk som gjør én bestemt oppgave —
+            og som du kan bruke om igjen så mange ganger du vil. I stedet for å skrive den samme
+            koden flere steder, samler du den i en funksjon og gir den et navn.</p>
+
+            <h3>Å kalle en funksjon</h3>
+            <p>Å <strong>kalle</strong> en funksjon betyr rett og slett å be den om å kjøre.
+            Du skriver navnet på funksjonen, og maskinen utfører alt som står inni den.
+            Det fine er at du bare trenger å skrive koden <em>én gang</em>, men kan bruke den
+            <em>mange ganger</em>.</p>
+
+            <div class="analogy">en funksjon er som en kaffemaskin. Du trenger ikke vite alt
+            som skjer inni — du trykker bare på knappen (det er kallet), og ut kommer kaffen.
+            Du kan trykke på knappen så mange ganger du vil.</div>
+
+            <h3>Parameter og argument</h3>
+            <p>Ofte trenger en funksjon litt informasjon for å gjøre jobben sin. En
+            <strong>parameter</strong> er en navngitt plassholder for slik data — det er navnet
+            funksjonen bruker på det den får inn. Et <strong>argument</strong> er den konkrete
+            verdien du faktisk sender inn når du kaller funksjonen.</p>
+
+            <p>Tenk på det som en kaffemaskin med en knapp for «type kaffe». Parameteren er selve
+            knappen («type kaffe»); argumentet er det du velger akkurat nå («cappuccino»).</p>
+
+            <h3>Returverdi</h3>
+            <p>Når funksjonen er ferdig, kan den gi et svar tilbake. Dette svaret kalles
+            <strong>returverdien</strong>. Det er resultatet du får ut av funksjonen, og som du
+            kan bruke videre i programmet.</p>
+
+            <div class="code-example">funksjon hils(navn):
+    returner "Hei " + navn
+
+Her er "navn" en parameter.
+
+Når vi kaller funksjonen:
+
+    hils("Kari")
+
+så er "Kari" argumentet, og returverdien blir "Hei Kari".</div>
+
+            <div class="tip"><strong>Tips:</strong> En enkel huskeregel: <em>parameter</em> er
+            plassholderen i selve funksjonen, mens <em>argument</em> er den ekte verdien du gir
+            den når du kaller.</div>
+
+            <div class="ordbok">
+                <h3>📖 Nye ord i denne leksjonen</h3>
+                <dl>
+                    <dt>Funksjon <span class="en">(function)</span></dt>
+                    <dd>En navngitt kodeblokk som gjør en oppgave og kan brukes om igjen.</dd>
+
+                    <dt>Kall <span class="en">(function call)</span></dt>
+                    <dd>Å be en funksjon om å kjøre.</dd>
+
+                    <dt>Parameter <span class="en">(parameter)</span></dt>
+                    <dd>En navngitt plassholder for data en funksjon tar imot.</dd>
+
+                    <dt>Argument <span class="en">(argument)</span></dt>
+                    <dd>Den konkrete verdien du sender inn når du kaller funksjonen.</dd>
+
+                    <dt>Returverdi <span class="en">(return value)</span></dt>
+                    <dd>Verdien en funksjon gir tilbake når den er ferdig.</dd>
+                </dl>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva en <em>funksjon</em> er og hvorfor gjenbruk er nyttig</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan forklare forskjellen på en <em>parameter</em> og et <em>argument</em></li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg forstår hva en <em>returverdi</em> er</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Bra jobbet! Leksjonen er fullført, og du har fått fem nye ord i ordboken.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul2_les3_funksjoner';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

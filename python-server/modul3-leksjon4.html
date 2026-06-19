@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: SELECT — hent data</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 4: SELECT — hent data</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Hente alle rader med <code>SELECT * FROM ...</code></li>
+                    <li>Velge bestemte kolonner</li>
+                    <li>Lese resultatet med <code>fetchall()</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hent alt</h3>
+            <div class="code-example">cursor.execute("SELECT * FROM ting")
+rader = cursor.fetchall()
+for rad in rader:
+    print(rad)</div>
+            <p>Hver <code>rad</code> er en <strong>tuppel</strong>:</p>
+            <div class="terminal"><span class="output">(1, 'Norsk-bok', 'bok', None, None)
+(2, 'Gymsko', 'klær', None, None)
+...</span></div>
+            <p><code>None</code> er Python-versjonen av en tom verdi (<code>NULL</code> i SQL).</p>
+
+            <h3>Velg bare bestemte kolonner</h3>
+            <div class="code-example">cursor.execute("SELECT navn, kategori FROM ting")
+for navn, kategori in cursor.fetchall():
+    print(f"{navn} -- {kategori}")</div>
+
+            <h3>fetchone vs fetchall</h3>
+            <table class="demo-table">
+                <thead><tr><th>Metode</th><th>Returnerer</th></tr></thead>
+                <tbody>
+                    <tr><td><code>fetchone()</code></td><td>Én rad (eller <code>None</code>)</td></tr>
+                    <tr><td><code>fetchall()</code></td><td>Alle gjenværende rader (liste)</td></tr>
+                    <tr><td><code>fetchmany(5)</code></td><td>Inntil 5 rader</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Tellinger</h3>
+            <div class="code-example">cursor.execute("SELECT COUNT(*) FROM ting")
+antall = cursor.fetchone()[0]
+print(f"Det er {antall} ting i skapet.")</div>
+
+            <h3>Få ut som dict i stedet for tuppel</h3>
+            <p>Tupler er greit, men det er penere å skrive <code>rad["navn"]</code> enn <code>rad[1]</code>. Sett dette på <code>conn</code>:</p>
+            <div class="code-example">conn.row_factory = sqlite3.Row
+
+cursor = conn.cursor()
+cursor.execute("SELECT * FROM ting")
+for rad in cursor.fetchall():
+    print(rad["navn"], rad["kategori"])</div>
+
+            <p>Vi vil bruke dette i Modul 4 fordi <code>jsonify</code> liker dict-lignende objekter.</p>
+
+            <h3>Komplett lese-skript</h3>
+            <div class="code-example">import sqlite3
+
+conn = sqlite3.connect("skapet.db")
+conn.row_factory = sqlite3.Row
+cursor = conn.cursor()
+
+cursor.execute("SELECT id, navn, kategori FROM ting")
+for rad in cursor.fetchall():
+    print(f"{rad['id']:3d}  {rad['navn']:20s}  ({rad['kategori']})")
+
+conn.close()</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Lag <code>les_ut.py</code>.</li>
+                    <li>Koble til <code>skapet.db</code> og sett <code>row_factory = sqlite3.Row</code>.</li>
+                    <li>Hent og skriv ut alle rader med pent format.</li>
+                    <li>Skriv også ut totalt antall rader («Det er N ting i skapet.»).</li>
+                    <li>Lag også en variant som bare henter <em>navnene</em>, ikke noe annet.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">import sqlite3
+
+conn = sqlite3.connect("skapet.db")
+conn.row_factory = sqlite3.Row
+cursor = conn.cursor()
+
+# Total
+cursor.execute("SELECT COUNT(*) FROM ting")
+antall = cursor.fetchone()[0]
+print(f"Det er {antall} ting i skapet.\n")
+
+# Alle rader
+cursor.execute("SELECT id, navn, kategori FROM ting")
+for rad in cursor.fetchall():
+    print(f"  {rad['id']:3d}  {rad['navn']:20s}  ({rad['kategori']})")
+
+# Bare navn
+print("\nKun navn:")
+cursor.execute("SELECT navn FROM ting")
+for (navn,) in cursor.fetchall():
+    print(f"  - {navn}")
+
+conn.close()</div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har hentet alle rader med <code>SELECT *</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har hentet bare bestemte kolonner.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt <code>row_factory = sqlite3.Row</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har telt rader med <code>COUNT(*)</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul3_les4_select';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

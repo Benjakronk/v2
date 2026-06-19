@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Få hjelp selv</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 3: Få hjelp selv</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Bruke <code>Get-Help</code> for å lese om en kommando</li>
+                    <li>Bruke <code>Get-Command</code> for å finne kommandoer</li>
+                    <li>Forstå hva <code>-Examples</code> gjør</li>
+                    <li>Bli selvhjulpen — ikke be læreren først, slå opp først</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>PowerShell har <strong>tusenvis</strong> av kommandoer. Det er umulig å huske dem alle. Heldigvis er det bygd inn et fantastisk hjelpesystem. Når du har lært å bruke det, klarer du deg selv lenge.</p>
+
+            <h3>Get-Help: les om en kommando</h3>
+            <div class="code-example">Get-Help Get-Date</div>
+            <p>Du får en oversikt: hva kommandoen gjør, hvilke <em>parametere</em> (innstillinger) den tar, og syntaks.</p>
+
+            <h3>-Examples: vis bare eksemplene</h3>
+            <p>For nybegynnere er eksemplene oftest mest nyttig. Bruk:</p>
+            <div class="code-example">Get-Help Get-Date -Examples</div>
+
+            <h3>-Full og -Detailed</h3>
+            <p>Vil du ha all info? Bruk <code>-Full</code>. <code>-Detailed</code> ligger imellom.</p>
+            <div class="code-example">Get-Help Get-ChildItem -Detailed
+Get-Help Get-ChildItem -Full</div>
+
+            <div class="tip notification-box">
+                Første gang du kjører <code>Get-Help</code> kan PowerShell spørre om å laste ned hjelpe­filer. Svar <strong>Y</strong> (eller kjør <code>Update-Help</code> som administrator). Da får du fyldig norsk/engelsk dokumentasjon.
+            </div>
+
+            <h3>Get-Command: finn kommandoer</h3>
+            <p>Husker du ikke navnet? Søk:</p>
+            <div class="code-example"># Alle kommandoer som inneholder "process"
+Get-Command *process*
+
+# Alle kommandoer som starter med "Get-"
+Get-Command Get-*</div>
+            <p>Stjernen <code>*</code> betyr «hva som helst her». Vi kommer tilbake til dette i Modul 1 når vi leter etter filer.</p>
+
+            <h3>Snarvei: <code>help</code></h3>
+            <p><code>help</code> er det samme som <code>Get-Help</code>, men deler opp lange utganger side for side. Trykk <kbd>mellomrom</kbd> for å bla, <kbd>Q</kbd> for å avslutte.</p>
+            <div class="code-example">help Get-ChildItem -Examples</div>
+
+            <h3>Aliaser: kortnavn for kommandoer</h3>
+            <p>Mange kommandoer har korte navn (alias). For eksempel er <code>ls</code>, <code>dir</code> og <code>gci</code> alle alias for <code>Get-ChildItem</code>. Du kan slå opp:</p>
+            <div class="code-example">Get-Alias ls
+Get-Alias -Definition Get-ChildItem</div>
+
+            <div class="good-practice notification-box">
+                Bruk de fulle navnene (<code>Get-ChildItem</code>) når du <em>skriver</em> skript — andre forstår dem lettere. Bruk alias (<code>ls</code>) når du jobber interaktivt for å spare tid.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Lær fire nye kommandoer ved å hjelpe deg selv</h3>
+                <p>Du skal slå opp og kort beskrive (med egne ord) hva disse kommandoene gjør. <strong>Ikke google!</strong> Bruk kun <code>Get-Help</code> og <code>-Examples</code>.</p>
+                <ol>
+                    <li><code>Get-Random</code></li>
+                    <li><code>Measure-Object</code></li>
+                    <li><code>Get-Service</code></li>
+                    <li><code>Test-Path</code></li>
+                </ol>
+                <p>Bonus: bruk <code>Get-Command *random*</code> til å finne alle kommandoer som har med tilfeldighet å gjøre.</p>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="ps-terminal"><span class="ps-prompt">PS&gt;</span> Get-Help Get-Random -Examples
+<span class="ps-output"># Get-Random gir et tilfeldig tall, eller plukker tilfeldige elementer fra en liste.</span>
+
+<span class="ps-prompt">PS&gt;</span> Get-Help Measure-Object -Examples
+<span class="ps-output"># Measure-Object teller, summerer, finner gjennomsnitt/min/maks for objekter.</span>
+
+<span class="ps-prompt">PS&gt;</span> Get-Help Get-Service -Examples
+<span class="ps-output"># Get-Service viser status på Windows-tjenester (kjører/stoppet).</span>
+
+<span class="ps-prompt">PS&gt;</span> Get-Help Test-Path -Examples
+<span class="ps-output"># Test-Path sjekker om en fil eller mappe finnes — returnerer True/False.</span>
+
+<span class="ps-prompt">PS&gt;</span> Get-Command *random*
+<span class="ps-output">
+CommandType  Name
+-----------  ----
+Cmdlet       Get-Random
+Cmdlet       Get-SecureRandom
+</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Kjør <code>Update-Help</code> (i et PowerShell-vindu åpnet som administrator) for å laste ned siste hjelpetekster.</li>
+                    <li>Slå opp <code>about_*</code>-emner: <code>Get-Help about_Operators</code> gir en innføring i operatorer.</li>
+                    <li>Skriv <code>Get-Help</code> uten kommandonavn. Hva er det <em>første</em> det foreslår at du leser?</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har brukt <code>Get-Help</code> på en kommando.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>-Examples</code> for å se eksempler.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har søkt etter kommandoer med <code>Get-Command *...*</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg vet hva et alias er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har funnet ut hva fire nye kommandoer gjør på egen hånd.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført Modul 0!
+                </div>
+            </div>
+
+            <div class="tip notification-box">
+                Når du står fast resten av kurset: prøv <code>Get-Help &lt;kommando&gt; -Examples</code> <em>før</em> du spør læreren. 9 av 10 spørsmål er besvart der.
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul0_les3_hjelp';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

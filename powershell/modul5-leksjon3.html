@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: System og nettverk</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 3: System og nettverk</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Hente systeminformasjon med <code>Get-ComputerInfo</code> og <code>$PSVersionTable</code></li>
+                    <li>Lese og sette miljøvariabler med <code>$env:</code></li>
+                    <li>Sjekke nettverkstilkobling med <code>Test-Connection</code></li>
+                    <li>Lese diskinformasjon med <code>Get-Volume</code> / <code>Get-PSDrive</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Systeminformasjon</h3>
+            <div class="code-example">Get-ComputerInfo
+Get-ComputerInfo -Property "OsName", "OsVersion", "CsManufacturer"
+$PSVersionTable                            # PowerShell-versjon</div>
+
+            <h3>Maskinnavn og innlogget bruker</h3>
+            <div class="code-example">$env:COMPUTERNAME
+$env:USERNAME
+$env:USERDOMAIN</div>
+
+            <h3>Miljøvariabler: <code>$env:</code></h3>
+            <p>Windows har en haug variabler som beskriver miljøet ditt. List alle:</p>
+            <div class="code-example">ls Env:</div>
+            <p>Vanlige du møter:</p>
+            <table class="demo-table">
+                <thead><tr><th>Variabel</th><th>Innhold</th></tr></thead>
+                <tbody>
+                    <tr><td><code>$env:USERNAME</code></td><td>Brukernavn</td></tr>
+                    <tr><td><code>$env:USERPROFILE</code></td><td>Hjemmemappa di (<code>C:\Users\...</code>)</td></tr>
+                    <tr><td><code>$env:TEMP</code></td><td>Temp-mappe</td></tr>
+                    <tr><td><code>$env:PATH</code></td><td>Hvor Windows leter etter programmer</td></tr>
+                    <tr><td><code>$env:COMPUTERNAME</code></td><td>Maskinnavnet</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Sette en variabel midlertidig</h3>
+            <div class="code-example">$env:MITT_FLAGG = "test"
+$env:MITT_FLAGG               # "test"</div>
+            <p>Forsvinner når vinduet lukkes. For permanent — bruk <code>[Environment]::SetEnvironmentVariable(...)</code> eller GUI-en.</p>
+
+            <h3>Disker</h3>
+            <div class="code-example">Get-Volume
+Get-PSDrive -PSProvider FileSystem</div>
+            <p>Sjekk hvor mye plass du har igjen:</p>
+            <div class="code-example">Get-Volume | select DriveLetter, FileSystemLabel,
+    @{n="Free(GB)"; e={[math]::Round($_.SizeRemaining/1GB,1)}},
+    @{n="Total(GB)"; e={[math]::Round($_.Size/1GB,1)}}</div>
+
+            <h3>Test-Connection: er noen oppe der ute?</h3>
+            <div class="code-example">Test-Connection google.com -Count 2
+Test-Connection 8.8.8.8 -Count 2</div>
+            <p>Returnerer ping-respons. Bruker du PS 7? <code>Test-Connection ... -Quiet</code> gir bare True/False.</p>
+
+            <h3>Hente innholdet av en webside</h3>
+            <div class="code-example">$svar = Invoke-WebRequest "https://www.vg.no"
+$svar.StatusCode              # 200
+$svar.Content.Length          # antall tegn</div>
+
+            <h3>Dato og tid</h3>
+            <div class="code-example">Get-Date
+Get-Date -Format "yyyy-MM-dd HH:mm"
+(Get-Date).AddDays(7)         # om en uke
+(Get-Date).DayOfWeek           # ukedag</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Lag et systemkort</h3>
+                <p>Skriv en pipeline (eller liten blokk) som lager en pen rapport over PC-en din. Den skal vise:</p>
+                <ol>
+                    <li>Maskinnavn og brukernavn</li>
+                    <li>Operativsystem (fra <code>Get-ComputerInfo</code>)</li>
+                    <li>PowerShell-versjon</li>
+                    <li>Ledig plass på C:-disken (i GB)</li>
+                    <li>Om internett funker — ping <code>8.8.8.8</code> og rapporter «OK» eller «Nede»</li>
+                </ol>
+                <p>Lagre rapporten i en fil <code>systemkort.txt</code>.</p>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">$nettOk = Test-Connection 8.8.8.8 -Count 1 -Quiet -ErrorAction SilentlyContinue
+$cVol  = Get-Volume -DriveLetter C
+$os    = (Get-ComputerInfo).OsName
+
+$rapport = @"
+=== Systemkort ===
+Maskin     : $env:COMPUTERNAME
+Bruker     : $env:USERNAME
+OS         : $os
+PowerShell : $($PSVersionTable.PSVersion)
+C:-disk    : $([math]::Round($cVol.SizeRemaining/1GB,1)) GB ledig av $([math]::Round($cVol.Size/1GB,1)) GB
+Internett  : $(if ($nettOk) { "OK" } else { "Nede" })
+Tidspunkt  : $(Get-Date -Format 'yyyy-MM-dd HH:mm')
+"@
+
+$rapport | Set-Content systemkort.txt
+$rapport</div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Bruk <code>Get-NetIPAddress</code> til å vise IP-adressene dine.</li>
+                    <li>Bruk <code>Resolve-DnsName www.nrk.no</code> for å se hvilken IP NRK har.</li>
+                    <li>Lag et skript som logger til en fil hvert 5. minutt: tidsstempel, ledig diskplass og om nettet er oppe (pseudo-overvåkning).</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg har hentet maskinnavnet med <code>$env:COMPUTERNAME</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har sett ledig diskplass med <code>Get-Volume</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har pinget en server med <code>Test-Connection</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har laget et systemkort i en fil.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har brukt minst tre miljøvariabler (<code>$env:</code>).</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul5_les3_system';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

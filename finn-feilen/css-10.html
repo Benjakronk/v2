@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Oppgave 10 – Funksjonsnavnet er feil!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1a1a2e;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .oppgave-boks {
+      background: #16213e;
+      border: 2px solid #e94560;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+
+    .oppgave-boks h2 { color: #e94560; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.6; }
+
+    .seksjon {
+      background: #16213e;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 500px;
+      width: 100%;
+      margin-bottom: 20px;
+      border: 1px solid #333;
+    }
+
+    button {
+      background-color: #e91e8c;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .svar {
+      margin-top: 12px;
+      font-size: 1.1rem;
+      color: #ce93d8;
+      min-height: 28px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Oppgave 10 – Funksjonsnavnet er feil!</h2>
+    <p>
+      Det er to knapper. Den første viser en vits. Den andre gjør ingenting – 
+      og hvis du åpner konsollen i nettleseren, ser du en feilmelding!
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Se i HTML-koden på den andre knappen. 
+      <code>onclick</code> kaller en funksjon med feil navn. 
+      Rett opp skrivefeilene slik at den stemmer med funksjonsnavnet i JavaScript.
+    </p>
+    <p>💡 Funksjonen heter <code>visVits2()</code> i JavaScript. Hva står det i <code>onclick</code>?</p>
+  </div>
+
+  <!-- Eksempel som fungerer -->
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅</h3>
+    <button onclick="visVits1()">Fortell en vits</button>
+    <div id="vits1" class="svar"></div>
+  </div>
+
+  <!-- FEIL: Feil funksjonsnavn i onclick -->
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <button onclick="visVits22()">Fortell en vits</button>
+    <div id="vits2" class="svar"></div>
+  </div>
+
+  <script>
+    function visVits1() {
+      document.getElementById("vits1").innerText = "Hvorfor er skoleelever så slitne om våren? Fordi de nettopp har gått gjennom et helt år! 😄";
+    }
+
+    function visVits2() {
+      document.getElementById("vits2").innerText = "Hva kaller man en søvnig dinosaur? En Brøntosaurus! 🦕";
+    }
+  </script>
+
+
+<!-- Suite-fremgang + kopier-knapp (lagt til automatisk av import-challenges.js) -->
+<button type="button" onclick="suiteCopyLessonCode(this)" title="Kopier hele koden for å lime den inn i VSCode" style="position:fixed;top:14px;left:16px;z-index:9000;background:#f9a825;color:#0d1b2a;border:none;border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:bold;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:'Segoe UI',Tahoma,sans-serif;">📋 Kopier koden til VSCode</button>
+<script type="text/plain" id="suite-original-code"><!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Oppgave 10 – Funksjonsnavnet er feil!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1a1a2e;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .oppgave-boks {
+      background: #16213e;
+      border: 2px solid #e94560;
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 32px;
+    }
+
+    .oppgave-boks h2 { color: #e94560; margin-top: 0; }
+    .oppgave-boks p  { line-height: 1.6; }
+
+    .seksjon {
+      background: #16213e;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 500px;
+      width: 100%;
+      margin-bottom: 20px;
+      border: 1px solid #333;
+    }
+
+    button {
+      background-color: #e91e8c;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .svar {
+      margin-top: 12px;
+      font-size: 1.1rem;
+      color: #ce93d8;
+      min-height: 28px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="oppgave-boks">
+    <h2>🧩 Oppgave 10 – Funksjonsnavnet er feil!</h2>
+    <p>
+      Det er to knapper. Den første viser en vits. Den andre gjør ingenting – 
+      og hvis du åpner konsollen i nettleseren, ser du en feilmelding!
+    </p>
+    <p>
+      <strong>Din oppgave:</strong> Se i HTML-koden på den andre knappen. 
+      <code>onclick</code> kaller en funksjon med feil navn. 
+      Rett opp skrivefeilene slik at den stemmer med funksjonsnavnet i JavaScript.
+    </p>
+    <p>💡 Funksjonen heter <code>visVits2()</code> i JavaScript. Hva står det i <code>onclick</code>?</p>
+  </div>
+
+  <!-- Eksempel som fungerer -->
+  <div class="seksjon">
+    <h3>Eksempel som fungerer ✅</h3>
+    <button onclick="visVits1()">Fortell en vits</button>
+    <div id="vits1" class="svar"></div>
+  </div>
+
+  <!-- FEIL: Feil funksjonsnavn i onclick -->
+  <div class="seksjon">
+    <h3>Din oppgave 🔧</h3>
+    <button onclick="visVits22()">Fortell en vits</button>
+    <div id="vits2" class="svar"></div>
+  </div>
+
+  <script>
+    function visVits1() {
+      document.getElementById("vits1").innerText = "Hvorfor er skoleelever så slitne om våren? Fordi de nettopp har gått gjennom et helt år! 😄";
+    }
+
+    function visVits2() {
+      document.getElementById("vits2").innerText = "Hva kaller man en søvnig dinosaur? En Brøntosaurus! 🦕";
+    }
+  <\/script>
+
+</body>
+</html>
+</script>
+<div style="max-width:620px;width:100%;margin:10px auto 50px;background:#112233;border:1px solid #2e7d32;border-radius:12px;padding:16px 24px;">
+  <p style="color:#cfd8dc;margin:0 0 14px;font-size:.97rem;line-height:1.65;">🔧 <strong style="color:#f9a825;">Slik retter du feilen:</strong> Klikk <strong>«📋 Kopier koden til VSCode»</strong> øverst til venstre, lim koden inn i en ny <strong>.html</strong>-fil i VSCode, og finn og rett feilen <em>der</em>. Lagre fila og åpne den i nettleseren for å teste at den virker. (Konsollen, <strong>F12</strong>, viser deg feilen — men selve rettingen gjør du i VSCode.) Kryss av når den virker.</p>
+  <div class="checklist">
+    <ul style="list-style:none;padding:0;margin:0;">
+      <li style="color:#a5d6a7;font-size:1.05rem;"><label style="cursor:pointer;display:flex;gap:10px;align-items:center;"><input type="checkbox" onchange="saveChecklistProgress()" id="check1" style="width:18px;height:18px;"> Jeg fant og fikset feilen i «Oppgave 10 – Funksjonsnavnet er feil!»</label></li>
+    </ul>
+    <div class="completion-message" id="completionMessage" style="display:none;color:#a5d6a7;margin-top:10px;">🎉 Bra jobbet! Markert som fullført.</div>
+  </div>
+</div>
+<script>window.SUITE_COURSE='finn-feilen';window.SUITE_COURSE_NAME='Finn og fiks feilen';window.SUITE_LEGACY_MODE='prefix';window.SUITE_LEGACY_PREFIX='fix';window.LESSON_ID='css_10';</script>
+<script src="../shared/config.js"></script>
+<script src="../shared/suite.js"></script>
+
+</body>
+</html>

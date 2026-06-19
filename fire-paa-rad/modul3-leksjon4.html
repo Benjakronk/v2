@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Sjekk diagonalt</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 4: Sjekk diagonalt</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Finne <code>dRad</code> og <code>dKol</code> for de to diagonale retningene</li>
+                    <li>Fullføre <code>sjekkVinner()</code> med <strong>alle fire</strong> retningsparene</li>
+                    <li>Forstå <strong>array-destrukturering</strong> (<code>const [a, b] = ...</code>)</li>
+                    <li>Legge til en trygghetssjekk: <code>if (spiller === TOM) return false;</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Vinnersjekken finner allerede vannrett og loddrett. Nå legger vi til de to <strong>diagonale</strong> retningene — da er <code>sjekkVinner()</code> komplett og finner alle fire vinnertypene. Det fine er at vi takket være <code>retninger</code>-lista bare trenger å legge til to par til.</p>
+
+            <h3>Diagonaler er to tall som begge endrer seg</h3>
+            <p>Vannrett endret bare kolonnen, loddrett bare raden. En diagonal endrer <strong>begge</strong> samtidig — vi går på skrå. Det finnes to skrå-linjer:</p>
+            <table class="demo-table">
+                <thead><tr><th>Retning</th><th><code>dRad</code></th><th><code>dKol</code></th><th>Betydning</th></tr></thead>
+                <tbody>
+                    <tr><td>Ned-høyre ↘</td><td><code>1</code></td><td><code>1</code></td><td>én rad ned, én kolonne til høyre</td></tr>
+                    <tr><td>Opp-venstre ↖</td><td><code>-1</code></td><td><code>-1</code></td><td>én rad opp, én kolonne til venstre</td></tr>
+                    <tr><td>Ned-venstre ↙</td><td><code>1</code></td><td><code>-1</code></td><td>én rad ned, én kolonne til venstre</td></tr>
+                    <tr><td>Opp-høyre ↗</td><td><code>-1</code></td><td><code>1</code></td><td>én rad opp, én kolonne til høyre</td></tr>
+                </tbody>
+            </table>
+            <p>Legg merke til at ↘ og ↖ er <strong>motsatte ender</strong> av samme linje, og ↙ og ↗ er motsatte ender av den andre linja. Derfor blir de to nye parene <code>[[1, 1], [-1, -1]]</code> og <code>[[1, -1], [-1, 1]]</code>.</p>
+
+            <p>Slik ser ↗-diagonalen ut — fire røde på skrå opp mot høyre:</p>
+            <div class="c4-demo">
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle rod vinner"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle rod vinner"></div><div class="c4-celle gul"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle rod vinner"></div><div class="c4-celle gul"></div><div class="c4-celle gul"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+                <div class="c4-celle"></div><div class="c4-celle rod vinner"></div><div class="c4-celle gul"></div><div class="c4-celle rod"></div><div class="c4-celle gul"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+            </div>
+            <p>Følg de hvitmarkerte brikkene fra nederst til venstre: hver gang går vi <strong>én rad opp</strong> (<code>dRad = -1</code>) og <strong>én kolonne til høyre</strong> (<code>dKol = 1</code>). Det er nettopp ↗-retningen.</p>
+
+            <h3>Array-destrukturering: <code>const [a, b] = ...</code></h3>
+            <p>I løkka vår står det <code>for (const [a, b] of retninger)</code>. Den firkant-parentesen til venstre for <code>=</code> kalles <strong>destrukturering</strong>. Den pakker ut en liste i flere variabler på én gang:</p>
+            <div class="code-example">const par = [[1, 1], [-1, -1]];
+const [a, b] = par;
+// nå er a = [1, 1]  og  b = [-1, -1]</div>
+            <p>Uten destrukturering måtte vi skrevet <code>const a = par[0]; const b = par[1];</code> — destrukturering gjør det samme på én linje. Det virker på alle lister:</p>
+            <div class="code-example">const punkt = [3, 5];
+const [x, y] = punkt;   // x = 3, y = 5
+
+const retning = [-1, 1];
+const [dRad, dKol] = retning;   // dRad = -1, dKol = 1</div>
+            <div class="tip notification-box">
+                I <code>for (const [a, b] of retninger)</code> destruktureres <strong>hvert element</strong> i lista mens vi løkker. Siden hvert element er et par som <code>[[1, 1], [-1, -1]]</code>, blir <code>a = [1, 1]</code> og <code>b = [-1, -1]</code> for det paret.
+            </div>
+
+            <h3>Den komplette <code>sjekkVinner()</code></h3>
+            <p>Nå legger vi til begge diagonal-parene i lista, og en liten trygghetssjekk på toppen:</p>
+            <div class="code-example">function sjekkVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    if (spiller === TOM) return false;
+    const retninger = [
+        [[0, 1], [0, -1]],    // vannrett
+        [[1, 0], [-1, 0]],    // loddrett
+        [[1, 1], [-1, -1]],   // diagonal ↘ / ↖
+        [[1, -1], [-1, 1]],   // diagonal ↙ / ↗
+    ];
+    for (const [a, b] of retninger) {
+        const total = 1
+            + tellRetning(rad, kol, a[0], a[1], spiller)
+            + tellRetning(rad, kol, b[0], b[1], spiller);
+        if (total &gt;= 4) return true;
+    }
+    return false;
+}</div>
+            <ul>
+                <li><code>if (spiller === TOM) return false;</code> — en trygghetssjekk. Hvis ruta vi sjekker er <strong>tom</strong>, kan ingen ha vunnet der. Da slipper vi å telle videre, og vi unngår å telle «tomme på rad» ved et uhell.</li>
+                <li><code>retninger</code> har nå <strong>fire</strong> par — alle de fire vinnertypene.</li>
+                <li>Resten er nøyaktig som før: løkk over parene, tell begge veier + 1, returner <code>true</code> ved første treff.</li>
+            </ul>
+            <div class="checkpoint notification-box">
+                Dette er <strong>den ferdige vinnersjekken</strong>. Den finner alle fire typene fire på rad, uansett hvor på brettet brikken ligger. Fordi vi la dataene i en liste, ble det å legge til diagonalene bare to nye linjer — ikke to nye kopier av telle-koden.
+            </div>
+
+            <div class="exercise">
+                <h3>Liten øvelse: hvilket par er ↗?</h3>
+                <p>Hvilket <code>[dRad, dKol]</code>-tallpar betyr «↗ opp mot høyre»? Og hvilket helt par i <code>retninger</code>-lista dekker ↙↗-diagonalen?</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>«↗ opp-høyre» er <code>[-1, 1]</code>: raden minker (vi går opp), kolonnen øker (vi går til høyre). Det fulle paret i lista er <code>[[1, -1], [-1, 1]]</code> — altså ↙ (<code>[1, -1]</code>, ned-venstre) sammen med ↗ (<code>[-1, 1]</code>, opp-høyre). De er de to endene av samme skrå linje.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Utvid <code>retninger</code>-lista i <code>sjekkVinner()</code> med begge diagonal-parene: <code>[[1, 1], [-1, -1]]</code> og <code>[[1, -1], [-1, 1]]</code>.</li>
+                    <li>Legg til <code>if (spiller === TOM) return false;</code> rett etter at du har hentet <code>spiller</code>.</li>
+                    <li><strong>Test diagonalt:</strong> i konsollen, bygg en diagonal og sjekk den. For ↘ kan du kjøre: <code>brett[2][2] = GUL; brett[3][3] = GUL; brett[4][4] = GUL; brett[5][5] = GUL;</code> og deretter <code>sjekkVinner(5, 5);</code> — den skal gi <code>true</code>.</li>
+                    <li>Prøv også <code>sjekkVinner(0, 0);</code> på en tom rute — den skal gi <code>false</code> (trygghetssjekken).</li>
+                    <li>Sjekk at vannrett og loddrett fortsatt virker som før.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">function sjekkVinner(rad, kol) {
+    const spiller = brett[rad][kol];
+    if (spiller === TOM) return false;
+    const retninger = [
+        [[0, 1], [0, -1]],    // vannrett
+        [[1, 0], [-1, 0]],    // loddrett
+        [[1, 1], [-1, -1]],   // diagonal ↘ / ↖
+        [[1, -1], [-1, 1]],   // diagonal ↙ / ↗
+    ];
+    for (const [a, b] of retninger) {
+        const total = 1
+            + tellRetning(rad, kol, a[0], a[1], spiller)
+            + tellRetning(rad, kol, b[0], b[1], spiller);
+        if (total &gt;= 4) return true;
+    }
+    return false;
+}</div>
+                    <p>Med den gule ↘-diagonalen fra (2,2) til (5,5) og <code>sjekkVinner(5, 5)</code>: ↘↖-paret teller opp-venstre 3 + ned-høyre 0 + 1 = 4 → <code>true</code>. Og <code>sjekkVinner(0, 0)</code> på en tom rute stopper med en gang på <code>if (spiller === TOM) return false;</code>. Nå er vinnersjekken komplett — den finner alle fire vinnertypene.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet at en diagonal endrer både <code>dRad</code> og <code>dKol</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har lagt begge diagonal-parene inn i <code>retninger</code>-lista.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg forstår array-destrukturering <code>const [a, b] = ...</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har <code>if (spiller === TOM) return false;</code> og en <code>sjekkVinner()</code> som finner alle fire retninger.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Vinnersjekken er ferdig — den klarer alle fire vinnertypene! I siste leksjon kobler vi den inn i spillet og legger til uavgjort og «game over».</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul3_les4_diagonal';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: Lister (arrays)</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 1: Lister (arrays)</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage en liste (array) med firkantparentes <code>[]</code></li>
+                    <li>Forstå at lister telles fra <code>0</code>, og hente en verdi med <code>liste[indeks]</code></li>
+                    <li>Finne lengden med <code>.length</code>, endre en verdi og legge til med <code>.push()</code></li>
+                    <li>Se hvordan <strong>én rad</strong> i «Fire på rad»-brettet er en liste med 7 tall</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>I forrige modul lærte vi at en variabel holder på <em>én</em> verdi. Men en rad i brettet har <strong>7 plasser</strong> ved siden av hverandre. Vi vil ikke lage syv variabler! Vi trenger noe som holder på <strong>flere verdier i rekkefølge</strong>. Det er en <strong>liste</strong> (på engelsk: <em>array</em>).</p>
+
+            <h3>Hva er en liste?</h3>
+            <p>En liste er flere verdier samlet i én variabel, satt opp i rekkefølge. Vi lager den med <strong>firkantparenteser</strong> <code>[]</code> og skiller verdiene med komma:</p>
+            <div class="code-example">let tall = [10, 20, 30];
+console.log(tall);   // [10, 20, 30]</div>
+            <p>Her er <code>tall</code> én variabel som inneholder tre verdier. Tenk på det som en rekke esker som står på en hylle, alle med samme etikett, men nummerert.</p>
+
+            <h3>Lister telles fra 0</h3>
+            <p>Hver plass i lista har et <strong>nummer</strong> som vi kaller <em>indeks</em>. Det viktigste å huske: <strong>tellingen starter på 0</strong>, ikke på 1. Vi henter en verdi ved å skrive listenavnet og indeksen i firkantparentes:</p>
+            <div class="code-example">let tall = [10, 20, 30];
+console.log(tall[0]);   // 10  (den første)
+console.log(tall[1]);   // 20  (den andre)
+console.log(tall[2]);   // 30  (den tredje og siste)</div>
+            <div class="tip notification-box">
+                Den første verdien har indeks <code>0</code>. Det er den vanligste «fellen» for nye programmerere. Si til deg selv: «den første er null, den andre er én».
+            </div>
+
+            <h3>Lengden: <code>.length</code></h3>
+            <p>Vil du vite hvor mange verdier som ligger i lista, bruker du <code>.length</code>:</p>
+            <div class="code-example">let tall = [10, 20, 30];
+console.log(tall.length);   // 3</div>
+            <p>Legg merke til at lengden er <code>3</code>, men den siste indeksen er <code>2</code>. Det henger sammen: hvis det er 3 verdier og vi teller 0, 1, 2, så er den siste indeksen alltid <strong>én mindre enn lengden</strong>.</p>
+
+            <h3>Endre en verdi</h3>
+            <p>Du kan bytte ut verdien på en plass ved å sette inn en ny verdi der:</p>
+            <div class="code-example">let tall = [10, 20, 30];
+tall[2] = 99;
+console.log(tall);   // [10, 20, 99]</div>
+            <p>Her byttet vi ut verdien på indeks <code>2</code> (som var 30) med 99. Resten av lista ble ikke rørt.</p>
+
+            <h3>Legge til på slutten: <code>.push()</code></h3>
+            <p>Vil du legge en ny verdi <strong>bakerst</strong> i lista, bruker du <code>.push()</code>:</p>
+            <div class="code-example">let tall = [10, 20, 30];
+tall.push(40);
+console.log(tall);          // [10, 20, 30, 40]
+console.log(tall.length);   // 4</div>
+            <p>Lista ble lengre — nå er det fire verdier. <code>.push()</code> blir viktig i neste modul, der vi bygger brettet ved å «pushe» tomme plasser inn én etter én.</p>
+
+            <h3>Slik knytter det seg til brettet</h3>
+            <p>Husk: «Fire på rad»-brettet har <strong>7 kolonner</strong>. Én rad i brettet er altså en liste med <strong>7 tall</strong>. Vi lar tallet <code>0</code> bety «tom plass»:</p>
+            <div class="code-example">let rad = [0, 0, 0, 0, 0, 0, 0];   // 7 tomme plasser</div>
+            <p>Når en rød brikke (vi bruker tallet <code>1</code> for rød) lander i den fjerde kolonnen — som har indeks <code>3</code> — endrer vi rett og slett verdien der:</p>
+            <div class="code-example">rad[3] = 1;
+console.log(rad);   // [0, 0, 0, 1, 0, 0, 0]</div>
+            <div class="c4-demo">
+                <div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle rod"></div><div class="c4-celle"></div><div class="c4-celle"></div><div class="c4-celle"></div>
+            </div>
+            <div class="checkpoint notification-box">
+                En liste er en perfekt måte å lagre en rad på: 7 tall, der <code>0</code> = tom, <code>1</code> = rød, <code>2</code> = gul. Indeksen er kolonnenummeret (0–6).
+            </div>
+
+            <div class="exercise">
+                <h4>Liten øvelse: les en verdi</h4>
+                <p>Se på denne lista. Hva skriver hver linje ut?</p>
+                <div class="code-example">let rad = [0, 0, 2, 1, 0, 0, 0];
+console.log(rad[2]);
+console.log(rad[3]);
+console.log(rad.length);</div>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p><code>rad[2]</code> er <code>2</code> (den gule brikken), <code>rad[3]</code> er <code>1</code> (den røde), og <code>rad.length</code> er <code>7</code>. Husk at vi teller fra 0, så indeks 2 er den <em>tredje</em> plassen.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <p>Skriv i <code>spill.js</code> (slett gjerne koden fra forrige leksjon):</p>
+                <ol>
+                    <li>Lag en <code>let</code> som heter <code>rad</code> med syv nuller: <code>[0, 0, 0, 0, 0, 0, 0]</code>.</li>
+                    <li>Skriv ut hvor mange plasser raden har med <code>.length</code>.</li>
+                    <li>Sett en rød brikke i den fjerde kolonnen: <code>rad[3] = 1</code>.</li>
+                    <li>Skriv ut hele raden, så du ser at bare plass nummer 3 er endret.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">let rad = [0, 0, 0, 0, 0, 0, 0];
+console.log(rad.length);   // 7
+
+rad[3] = 1;
+console.log(rad);          // [0, 0, 0, 1, 0, 0, 0]</div>
+                    <p>Plass nummer <code>3</code> er den fjerde kolonnen (vi teller 0, 1, 2, 3). Bare den ble endret til <code>1</code> — resten er fortsatt <code>0</code> (tomme).</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan lage en liste med firkantparentes <code>[]</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet at den første verdien har indeks <code>0</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kan finne lengden med <code>.length</code> og endre en verdi med <code>rad[2] = ...</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg forstår at én rad i brettet er en liste med 7 tall.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg fikk skrevet ut raden <code>[0, 0, 0, 1, 0, 0, 0]</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du kan lister. Men en rad er bare én linje — neste leksjon stabler vi 6 rader oppå hverandre.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul1_les1_lister';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Variabler og console.log</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 3: Variabler og console.log</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Lage variabler med <code>const</code> og <code>let</code></li>
+                    <li>Kjenne de viktigste verditypene: tall, tekst og boolean</li>
+                    <li>Vite når du skal velge <code>const</code> og når du skal velge <code>let</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hva er en variabel?</h3>
+            <p>En variabel er et <strong>navn som peker på en verdi</strong>. Tenk på det som en eske med en etikett. I esken ligger en verdi; på etiketten står navnet du bruker for å finne den igjen.</p>
+            <div class="code-example">let poeng = 0;
+console.log(poeng);   // 0</div>
+            <p>Her lager vi en variabel som heter <code>poeng</code> og legger tallet <code>0</code> i den. Senere kan vi lese den, endre den, og skrive den ut.</p>
+
+            <h3><code>let</code> kan endres, <code>const</code> kan ikke</h3>
+            <p>Det finnes to ord for å lage variabler:</p>
+            <ul>
+                <li><code>let</code> — verdien kan <strong>endre seg</strong> senere. Bruk den til ting som forandrer seg, som poengsum eller hvem sin tur det er.</li>
+                <li><code>const</code> — verdien er <strong>fast</strong> (konstant) og skal aldri endres. Bruk den til ting som er låst, som antall rader på brettet.</li>
+            </ul>
+            <div class="code-example">let aktivSpiller = "rød";
+aktivSpiller = "gul";        // OK — let kan endres
+console.log(aktivSpiller);   // gul
+
+const RADER = 6;
+RADER = 7;                   // ❌ FEIL! const kan ikke endres</div>
+            <div class="terminal"><span class="error">Uncaught TypeError: Assignment to constant variable.</span></div>
+            <div class="good-practice notification-box">
+                Velg <code>const</code> som standard. Bruk bare <code>let</code> når du faktisk vet at verdien skal endre seg. Da forteller koden seg selv hva som er låst og hva som beveger seg.
+            </div>
+
+            <h3>Tre typer verdier vi bruker hele tiden</h3>
+            <table class="demo-table">
+                <thead><tr><th>Type</th><th>Eksempel</th><th>Brukt til i spillet</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Tall</strong> (number)</td><td><code>0</code>, <code>6</code>, <code>3.5</code></td><td>Antall rader, poeng, rad- og kolonnenummer</td></tr>
+                    <tr><td><strong>Tekst</strong> (string)</td><td><code>"rød"</code>, <code>"Gul vant!"</code></td><td>Meldinger til spilleren</td></tr>
+                    <tr><td><strong>Boolean</strong></td><td><code>true</code>, <code>false</code></td><td>«Er spillet slutt?» — ja eller nei</td></tr>
+                </tbody>
+            </table>
+            <p>Tekst (string) skrives alltid inni anførselstegn. Tall og boolean skrives uten:</p>
+            <div class="code-example">const navn = "Kari";         // tekst — med anførselstegn
+const alder = 14;            // tall — uten
+const erFerdig = false;      // boolean — uten</div>
+
+            <h3>Regne og slå sammen tekst</h3>
+            <p>Tegnet <code>+</code> gjør to ting, avhengig av hva som står rundt det. Mellom tall <em>legger det sammen</em>; mellom tekst <em>limer det sammen</em> (kalles <em>konkatenering</em>):</p>
+            <div class="code-example">let poeng = 3;
+poeng = poeng + 1;                     // nå er poeng 4
+console.log("Du har " + poeng + " poeng");   // Du har 4 poeng</div>
+            <div class="tip notification-box">
+                <code>poeng = poeng + 1</code> betyr «ta det poeng er nå, legg til 1, og legg svaret tilbake i poeng». Dette mønsteret bruker vi når en spiller scorer.
+            </div>
+
+            <div class="exercise">
+                <h4>Liten øvelse: hva skrives ut?</h4>
+                <p>Les koden i hodet før du sjekker svaret:</p>
+                <div class="code-example">let brikker = 2;
+brikker = brikker + 3;
+console.log("Det ligger " + brikker + " brikker");</div>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p><code>Det ligger 5 brikker</code>. Først er <code>brikker</code> lik 2, så blir den 2 + 3 = 5, og til slutt limes tallet 5 inn i teksten.</p>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <h4>Liten øvelse: const eller let?</h4>
+                <p>For hver verdi — bør den være <code>const</code> eller <code>let</code>?</p>
+                <ol>
+                    <li>Antall kolonner på brettet (alltid 7)</li>
+                    <li>Hvem sin tur det er</li>
+                    <li>Poengsummen til rød</li>
+                </ol>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>1: <code>const</code> (endres aldri). 2: <code>let</code> (bytter mellom rød og gul). 3: <code>let</code> (øker når rød vinner). Tommelregel: forandrer den seg under spillet? Da <code>let</code>.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <p>Skriv i <code>spill.js</code> (slett gjerne <code>console.log</code> fra forrige leksjon):</p>
+                <ol>
+                    <li>Lag en <code>const</code> som heter <code>RADER</code> med verdien 6, og en <code>const</code> <code>KOLONNER</code> med verdien 7.</li>
+                    <li>Skriv ut hvor mange ruter brettet har totalt, som tekst: <code>"Brettet har 42 ruter"</code>. (Hint: gang <code>RADER</code> med <code>KOLONNER</code> med <code>*</code>.)</li>
+                    <li>Lag en <code>let</code> som heter <code>aktivSpiller</code> med verdien <code>"rød"</code>. Skriv den ut.</li>
+                    <li>Endre <code>aktivSpiller</code> til <code>"gul"</code> og skriv den ut igjen.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">const RADER = 6;
+const KOLONNER = 7;
+console.log("Brettet har " + (RADER * KOLONNER) + " ruter");  // Brettet har 42 ruter
+
+let aktivSpiller = "rød";
+console.log(aktivSpiller);   // rød
+
+aktivSpiller = "gul";
+console.log(aktivSpiller);   // gul</div>
+                    <p>Parentesen rundt <code>RADER * KOLONNER</code> sørger for at regnestykket skjer <em>før</em> tallet limes inn i teksten.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan lage en variabel med <code>const</code> og en med <code>let</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg vet forskjellen på <code>const</code> og <code>let</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg kjenner igjen tall, tekst og boolean.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg fikk skrevet ut «Brettet har 42 ruter».</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har JavaScripts byggeklosser. Én ting til: funksjoner.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul0_les3_variabler';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

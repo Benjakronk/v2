@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kodeoppgave: Quiz</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>❓ Kodeoppgave: Quiz</h1>
+
+            <div class="learning-goals">
+                <h2>Nå bygger du selv</h2>
+                <p>Det største prosjektet: en quiz med flere spørsmål, poeng og et resultat til slutt. Her
+                kombinerer du <strong>lister</strong> (gjerne <strong>ordbøker</strong>), <strong>løkker</strong>,
+                <strong>input</strong>, <strong>if-test</strong> og <strong>funksjoner</strong> — alt du har øvd på.</p>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <p>Lag en fil <code>quiz.py</code> og kjør den med <code>python quiz.py</code>.
+                Programmet skal:</p>
+                <ol>
+                    <li>Ha minst tre spørsmål med riktige svar.</li>
+                    <li>Vise ett spørsmål om gangen og lese inn svaret.</li>
+                    <li>Telle poeng for hvert riktige svar.</li>
+                    <li>Vise resultatet til slutt, f.eks. «Du fikk 2 av 3 riktige».</li>
+                </ol>
+
+                <h3>Slik kan du begynne</h3>
+                <div class="code-example"># En liste med spørsmål og svar (hver rad er en ordbok):
+sporsmal = [
+    {"q": "Hva er 2 + 2?", "svar": "4"},
+    {"q": "Hovedstaden i Norge?", "svar": "Oslo"},
+    {"q": "Hvilket dyr sier mø?", "svar": "ku"},
+]
+
+poeng = 0
+# Lag en for-løkke over sporsmal.
+# For hver: skriv ut s["q"], les inn svar med input(...),
+# og hvis svaret stemmer (tips: .lower()), øk poeng.</div>
+
+                <h3>Slik kan en kjøring se ut</h3>
+                <div class="code-example">$ python quiz.py
+Hva er 2 + 2? 4
+Riktig! ✅
+Hovedstaden i Norge? oslo
+Riktig! ✅
+Hvilket dyr sier mø? hest
+Feil. Riktig svar var: ku
+Du fikk 2 av 3 riktige!</div>
+
+                <h3>Klarer du mer?</h3>
+                <ul>
+                    <li>Lag en <strong>funksjon</strong> <code>still_sporsmal(s)</code> som stiller ett spørsmål og returnerer 1 eller 0 poeng.</li>
+                    <li>Gi en hyggelig sluttmelding ut fra hvor mange poeng spilleren fikk.</li>
+                </ul>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Quizen stiller flere spørsmål, ett om gangen</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Den teller poeng og viser resultatet til slutt</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har brukt en liste (gjerne med ordbøker) til spørsmålene</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg kan forklare hvordan løkka går gjennom spørsmålene</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 Imponerende! Du har bygget en hel quiz i Python — og kombinert alt du har lært.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'prosjekt_quiz';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 0: Hva er en server og en database?</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 0 · Leksjon 1: Hva er en server og en database?</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forklare hva en webserver er, med egne ord</li>
+                    <li>Forklare hva en database er</li>
+                    <li>Tegne hvordan nettleser, server og database henger sammen</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Denne leksjonen er <strong>helt uten kode</strong>. Vi bygger først en mental modell. Når du forstår bildet, blir resten av kurset mye lettere.</p>
+
+            <h3>Hva skjer når du går inn på <code>vg.no</code>?</h3>
+            <ol>
+                <li>Du skriver <code>vg.no</code> i nettleseren.</li>
+                <li>Nettleseren sender en <strong>forespørsel</strong> over internett til en datamaskin et sted som heter «VGs server».</li>
+                <li>Serveren mottar forespørselen, finner ut hva du ber om (forsiden), og henter tekst og bilder fra sin <strong>database</strong>.</li>
+                <li>Serveren sender et <strong>svar</strong> tilbake — i form av HTML.</li>
+                <li>Nettleseren viser HTML-en som en pen forside.</li>
+            </ol>
+
+            <h3>Tre roller</h3>
+            <table class="demo-table">
+                <thead><tr><th>Rolle</th><th>Hva den gjør</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Frontend</strong> (nettleseren)</td><td>Viser ting til brukeren. Tar imot klikk og tastetrykk.</td></tr>
+                    <tr><td><strong>Server</strong> (et program)</td><td>Tar imot forespørsler, gjør logikken, snakker med databasen.</td></tr>
+                    <tr><td><strong>Database</strong> (et lagringssted)</td><td>Husker alt som skal overleve at programmet skrus av.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Hvorfor trenger vi en database?</h3>
+            <p>Et program kan holde data i variabler så lenge det kjører. Men når du skrur av programmet, er variablene borte.</p>
+            <p>En database <em>lagrer på disk</em> — så data overlever omstart. Det er der bøker, brukere, anmeldelser, bestillinger og alt annet «skikkelig» bor.</p>
+
+            <h3>Hvor er serveren?</h3>
+            <p>Når du går inn på <code>vg.no</code>, ligger serveren i et stort datasenter. Men under <em>utvikling</em> bruker vi vår egen PC som server: vi starter et lite Python-program som kun lytter på vår egen maskin (<code>localhost</code> / <code>127.0.0.1</code>). Det er fortsatt en ekte server — bare uten internett.</p>
+
+            <h3>Hva bygger vi i dette kurset?</h3>
+            <p><strong>Skapet mitt</strong> — en oversikt over hva du har i bokskapet ditt på skolen.</p>
+            <ul>
+                <li><strong>Frontend</strong>: en HTML-side med en liste over ting og et skjema for å legge til.</li>
+                <li><strong>Server</strong>: et Python-program (Flask) som tar imot forespørsler.</li>
+                <li><strong>Database</strong>: en SQLite-fil som husker tingene mellom omstarter.</li>
+            </ul>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Tegn modellen</h3>
+                <p>På et ark, eller i et tegneprogram:</p>
+                <ol>
+                    <li>Tegn tre bokser: <em>Nettleser</em>, <em>Server</em>, <em>Database</em>.</li>
+                    <li>Tegn piler som viser hvem som snakker med hvem.</li>
+                    <li>Skriv på pilene hva som sendes (f.eks. «forespørsel om forsiden», «liste over ting», «lagre ny ting»).</li>
+                    <li>Forklar tegningen høyt for deg selv eller en venn — uten å lese fra teksten over.</li>
+                </ol>
+
+                <h3>Fasit (eksempel-tegning)</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">┌─────────────┐    "Vis meg skapet mitt"    ┌──────────┐    "SELECT * FROM ting"    ┌──────────┐
+│  Nettleser  │ ──────────────────────────▶ │  Server  │ ─────────────────────────▶ │ Database │
+│   (HTML)    │                             │ (Python) │                            │ (SQLite) │
+│             │ ◀────── liste med ting ──── │          │ ◀──── 4 rader med data ─── │          │
+└─────────────┘                             └──────────┘                            └──────────┘
+       ▲
+       └─── viser listen for brukeren</div>
+                    <p>Hovedpoeng:</p>
+                    <ul>
+                        <li>Nettleseren snakker <em>aldri</em> direkte med databasen — den går alltid via serveren.</li>
+                        <li>Pilene går begge veier: forespørsel og svar.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg kan forklare hva en webserver er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg kan forklare hva en database er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har tegnet sammenhengen mellom de tre rollene.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg vet hva sluttprosjektet «Skapet mitt» går ut på.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul0_les1_konsept';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

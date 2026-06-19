@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 5: Spillmodus: 1 eller 2 spillere</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 5 · Leksjon 1: Spillmodus: 1 eller 2 spillere</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Forstå hva en spill-KI (kunstig intelligens) egentlig er</li>
+                    <li>Forstå idéen om å <em>vurdere mulige trekk</em> — et lite «spilltre»</li>
+                    <li>Lagre hvilken <strong>spillmodus</strong> vi er i med en variabel <code>modus</code></li>
+                    <li>Lage en meny med to knapper og funksjonen <code>settModus()</code></li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>Spillet ditt er nå et fint to-spiller-spill: to mennesker på samme maskin slipper brikker etter tur. I denne siste store modulen bygger vi en <strong>datamotstander</strong> — en KI — så du kan spille helt alene. Vi bygger den ett lite steg om gangen. I denne leksjonen lager vi <em>infrastrukturen</em>: en bryter som velger om du spiller mot et menneske eller mot maskinen. Selve KI-en kommer i de neste leksjonene.</p>
+
+            <h3>Hva er en spill-KI?</h3>
+            <p>«KI» står for <strong>kunstig intelligens</strong>. Det høres avansert ut, men en spill-KI er egentlig bare et stykke kode som svarer på ett spørsmål:</p>
+            <div class="checkpoint notification-box">
+                «Det er min tur. Hvilken kolonne bør jeg slippe brikken i?»
+            </div>
+            <p>En menneskelig spiller svarer på det spørsmålet ved å klikke. KI-en vår skal svare ved å <strong>regne seg fram</strong> til et godt valg. Den bruker akkurat de samme funksjonene som spillet allerede har — <code>finnLedigRad</code>, <code>gjorTrekk</code>, <code>sjekkVinner</code> — men i stedet for å vente på et klikk, velger den kolonnen selv.</p>
+
+            <h3>Idéen: vurder de mulige trekkene</h3>
+            <p>Hvordan velger man et godt trekk? Hovedidéen i nesten all spill-KI er denne: <strong>for hver lovlige kolonne, forestill deg brettet slik det ville blitt om du la en brikke der</strong>. Da kan du sammenligne mulighetene og velge den beste.</p>
+            <p>I «Fire på rad» har du som regel opp til 7 kolonner å velge mellom. Et lite «tre» av muligheter ser slik ut:</p>
+            <div class="code-example">Nå er det min tur. Brettet ser slik ut.
+        │
+        ├─ Kolonne 0 → tenk: hvordan ser brettet ut da? Bra eller dårlig?
+        ├─ Kolonne 1 → tenk: hvordan ser brettet ut da?
+        ├─ Kolonne 2 → ...
+        ├─ Kolonne 3 → ...
+        ├─ Kolonne 4 → ...
+        ├─ Kolonne 5 → ...
+        └─ Kolonne 6 → ...
+
+Velg den greinen som gir det beste brettet.</div>
+            <p>Dette kalles et <strong>spilltre</strong>: hver grein er et mulig trekk. Vår KI kommer til å se bare <em>ett</em> trekk fram (et lite tre med én greinrad). Ekte sjakk- og Fire på rad-motorer ser mange trekk fram — det møter du i Modul 6. Men prinsippet er det samme: prøv et trekk i tankene, vurder resultatet, velg det beste.</p>
+            <div class="tip notification-box">
+                Det fine er at vi <strong>allerede har</strong> verktøyene til å «forestille oss» et brett: vi kan legge en brikke i <code>brett</code>-arrayen, sjekke noe, og fjerne den igjen. Det lærer vi i leksjon 3.
+            </div>
+
+            <h3>To spillmoduser</h3>
+            <p>Før KI-en kan eksistere, må spillet vite <em>hvilken modus</em> vi er i:</p>
+            <ul>
+                <li><strong>«to-spillere»</strong> — to mennesker, akkurat slik spillet er nå.</li>
+                <li><strong>«mot-ki»</strong> — du (rød) mot datamaskinen (gul).</li>
+            </ul>
+            <p>Vi husker dette i en variabel. Legg den øverst i <code>spill.js</code>, sammen med de andre tilstandsvariablene:</p>
+            <div class="code-example">let modus = "to-spillere";   // "to-spillere" eller "mot-ki"</div>
+            <p>En tekst som dette kaller vi gjerne en <em>tilstand</em>. Resten av koden kan spørre <code>if (modus === "mot-ki")</code> for å oppføre seg ulikt i de to modusene. Vi bestemte at <strong>KI-en alltid spiller som GUL</strong> (spiller 2), og mennesket som ROD (spiller 1).</p>
+
+            <h3>En meny i HTML</h3>
+            <p>Spilleren må kunne velge modus. Vi legger to knapper i en meny i <code>index.html</code>, rett under overskriften og <strong>over</strong> turvisningen:</p>
+            <div class="code-example">&lt;h1&gt;Fire på rad&lt;/h1&gt;
+&lt;div id="meny"&gt;
+    &lt;button onclick="settModus('to-spillere')"&gt;2 spillere&lt;/button&gt;
+    &lt;button onclick="settModus('mot-ki')"&gt;Mot datamaskinen&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="turvisning"&gt;Rød sin tur&lt;/div&gt;</div>
+            <p>Hver knapp kaller funksjonen <code>settModus()</code> med teksten for modusen den skal bytte til. <code>onclick</code> i HTML kobler et klikk direkte til et funksjonskall.</p>
+
+            <h3>Funksjonen <code>settModus()</code></h3>
+            <p>Funksjonen gjør to ting: den setter den nye modusen, og starter et ferskt spill (så du ikke bytter modus midt i en pågående kamp):</p>
+            <div class="code-example">function settModus(nyModus) {
+    modus = nyModus;
+    nyttSpill();
+}</div>
+            <p><code>nyModus</code> er <em>parameteren</em> — verdien knappen sendte inn (<code>"to-spillere"</code> eller <code>"mot-ki"</code>). Vi lagrer den i <code>modus</code> og kaller <code>nyttSpill()</code>, som allerede tømmer brettet og setter rød som starter.</p>
+
+            <h3>Stopp menneske-klikk på KI-ens tur</h3>
+            <p>Til slutt legger vi inn én linje i klikk-lytteren på brettet. Den sier: <em>er vi mot KI-en, og er det gul (KI-en) sin tur — så skal et menneskeklikk ikke gjøre noe.</em></p>
+            <div class="code-example">brettEl.addEventListener("click", (e) =&gt; {
+    if (spilletErSlutt) return;
+    if (modus === "mot-ki" &amp;&amp; aktivSpiller === GUL) return;   // ny linje
+    const kol = Number(e.target.dataset.kolonne);
+    if (Number.isNaN(kol)) return;
+    gjorTrekk(kol);
+});</div>
+            <p>Akkurat nå gjør denne linjen «ingenting synlig», fordi vi ikke har laget KI-en ennå — men den er helt ufarlig. Når KI-en kommer (i neste leksjon), sørger denne vakten for at du ikke kan klikke på vegne av datamaskinen mens den «tenker». Vi legger den inn nå så vi slipper å huske den senere.</p>
+            <div class="checkpoint notification-box">
+                Etter denne leksjonen har spillet en meny og vet hvilken modus det er i — men «Mot datamaskinen» starter foreløpig bare et tomt spill der ingenting flytter gult. KI-en som faktisk spiller gult kommer i leksjon 2.
+            </div>
+
+            <div class="exercise">
+                <h3>Liten øvelse: hva skal skje i hver modus?</h3>
+                <p>Tenk gjennom: i hvilken modus skal et klikk på en celle <em>alltid</em> slippe en brikke? Og i hvilken modus skal et klikk noen ganger bli ignorert — og når?</p>
+                <details class="fasit-liten">
+                    <summary>Vis svar</summary>
+                    <p>I <strong>«to-spillere»</strong> skal et klikk alltid virke — begge spillerne er mennesker som klikker etter tur.</p>
+                    <p>I <strong>«mot-ki»</strong> skal klikket virke når det er <strong>rød</strong> (menneskets) sin tur, men bli ignorert når det er <strong>gul</strong> (KI-ens) sin tur. Det er nettopp dette linja <code>if (modus === "mot-ki" &amp;&amp; aktivSpiller === GUL) return;</code> sørger for.</p>
+                </details>
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Legg <code>let modus = "to-spillere";</code> øverst i <code>spill.js</code>, sammen med de andre <code>let</code>-variablene.</li>
+                    <li>Legg <code>&lt;div id="meny"&gt;</code> med de to knappene i <code>index.html</code>, rett under <code>&lt;h1&gt;</code> og over <code>#turvisning</code>.</li>
+                    <li>Skriv funksjonen <code>settModus(nyModus)</code> i <code>spill.js</code>.</li>
+                    <li>Legg vakt-linja <code>if (modus === "mot-ki" &amp;&amp; aktivSpiller === GUL) return;</code> i klikk-lytteren.</li>
+                    <li><strong>Test:</strong> spill et par trekk, trykk «2 spillere» og «Mot datamaskinen» — brettet skal nullstilles hver gang du bytter modus.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <p>Tilstandsvariabelen øverst i <code>spill.js</code>:</p>
+                    <div class="code-example">let modus = "to-spillere";   // "to-spillere" eller "mot-ki"</div>
+                    <p>Meny-HTML i <code>index.html</code> (rekkefølge: h1 → meny → turvisning):</p>
+                    <div class="code-example">&lt;h1&gt;Fire på rad&lt;/h1&gt;
+&lt;div id="meny"&gt;
+    &lt;button onclick="settModus('to-spillere')"&gt;2 spillere&lt;/button&gt;
+    &lt;button onclick="settModus('mot-ki')"&gt;Mot datamaskinen&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="turvisning"&gt;Rød sin tur&lt;/div&gt;</div>
+                    <p>Funksjonen <code>settModus()</code>:</p>
+                    <div class="code-example">function settModus(nyModus) {
+    modus = nyModus;
+    nyttSpill();
+}</div>
+                    <p>Vakt-linja i klikk-lytteren:</p>
+                    <div class="code-example">brettEl.addEventListener("click", (e) =&gt; {
+    if (spilletErSlutt) return;
+    if (modus === "mot-ki" &amp;&amp; aktivSpiller === GUL) return;
+    const kol = Number(e.target.dataset.kolonne);
+    if (Number.isNaN(kol)) return;
+    gjorTrekk(kol);
+});</div>
+                    <p>Når du bytter modus, kaller <code>settModus()</code> → <code>nyttSpill()</code>, som tømmer brettet. Derfor starter en fersk runde hver gang du trykker på en menyknapp.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet at en spill-KI bare svarer på «hvilken kolonne bør jeg velge?».</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg forstår idéen om å vurdere hvert mulig trekk (et lite spilltre).</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har lagt til <code>let modus = "to-spillere";</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har laget menyen og funksjonen <code>settModus()</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har lagt inn vakt-linja i klikk-lytteren, og bytte av modus starter et nytt spill.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Infrastrukturen er på plass. I neste leksjon lager vi den aller første KI-en — en som velger helt tilfeldig.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul5_les1_spillmodus';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 1: Hvor er jeg?</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <span>🏠</span>
+        <span class="home-button-text">Startside</span>
+    </a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 1 · Leksjon 1: Hvor er jeg?</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Vite hvilken mappe du står i (<code>pwd</code>)</li>
+                    <li>Bytte mappe med <code>cd</code></li>
+                    <li>Forstå snarveiene <code>..</code>, <code>~</code>, <code>-</code> og <code>/</code></li>
+                    <li>Bruke <code>pushd</code>/<code>popd</code> for å hoppe fram og tilbake</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <p>I et grafisk vindu ser du hvilken mappe du er i. I terminalen må du tenke på det selv. <strong>Den nåværende mappa</strong> bestemmer hva alle kommandoene dine jobber med.</p>
+
+            <h3>Hvor er jeg?</h3>
+            <div class="code-example">pwd</div>
+            <p><code>pwd</code> betyr <em>print working directory</em> og gir tilbake stien til mappa du står i, f.eks. <code>/home/elev/Documents</code> (Linux) eller <code>/Users/elev/Documents</code> (macOS).</p>
+
+            <h3>Bytte mappe: <code>cd</code></h3>
+            <div class="code-example"># Gå inn i en undermappe
+cd Documents
+
+# Gå opp ett nivå
+cd ..
+
+# Gå rett til en absolutt sti
+cd /etc
+
+# Gå hjem (til hjemmemappa di)
+cd ~
+cd            # cd uten argumenter går også hjem
+
+# Gå til roten av filsystemet
+cd /
+
+# Gå tilbake til forrige mappe
+cd -</div>
+
+            <div class="tip notification-box">
+                <code>cd -</code> er veldig praktisk: du kan hoppe fram og tilbake mellom to mapper bare ved å trykke det.
+            </div>
+
+            <h3>Snarveier i stier</h3>
+            <table class="demo-table">
+                <thead><tr><th>Symbol</th><th>Betyr</th></tr></thead>
+                <tbody>
+                    <tr><td><code>.</code></td><td>«denne mappa» (her jeg er nå)</td></tr>
+                    <tr><td><code>..</code></td><td>«mappa over» (foreldermappa)</td></tr>
+                    <tr><td><code>/</code></td><td>roten av filsystemet (alt henger under <code>/</code>)</td></tr>
+                    <tr><td><code>~</code></td><td>hjemmemappa di (<code>/home/&lt;navn&gt;</code> på Linux, <code>/Users/&lt;navn&gt;</code> på macOS)</td></tr>
+                    <tr><td><code>-</code></td><td>(med <code>cd</code>) forrige mappe du var i</td></tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box notification-box">
+                I motsetning til Windows finnes det ikke <code>C:</code> og <code>D:</code> i Unix. Alt er én tre-struktur som starter på <code>/</code>. En USB-pinne dukker opp som f.eks. <code>/Volumes/MinUSB</code> (macOS) eller <code>/media/elev/MinUSB</code> (Linux).
+            </div>
+
+            <h3>Tab-fullføring fungerer på stier!</h3>
+            <p>Skriv <code>cd Doc</code> og trykk <kbd>Tab</kbd> — skallet fullfører til <code>Documents/</code>. Hvis flere mapper passer, trykk <kbd>Tab</kbd> to ganger for å se alternativene.</p>
+
+            <h3><code>pushd</code> og <code>popd</code>: ta vare på mappa du var i</h3>
+            <p>Skal du ut og snu? Bruk <code>pushd</code> for å «huske» mappa, gjør det du skal, og <code>popd</code> for å hoppe tilbake.</p>
+            <div class="code-example">pushd /etc
+# ...gjør noe her...
+popd
+# Tilbake der du var</div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <h3>Kjenn deg igjen i filsystemet</h3>
+                <ol>
+                    <li>Sjekk hvor du er med <code>pwd</code>.</li>
+                    <li>Gå hjem med <code>cd ~</code>. Sjekk igjen.</li>
+                    <li>Gå inn i Documents (eller Skrivebord/Desktop). Bruk Tab-fullføring.</li>
+                    <li>Gå opp ett nivå med <code>cd ..</code>.</li>
+                    <li>Gå rett til <code>/etc</code> med absolutt sti.</li>
+                    <li>Bruk <code>pushd ~</code> for å hoppe hjem mens <code>/etc</code> er lagret, og <code>popd</code> for å gå tilbake.</li>
+                    <li>Hopp tilbake til forrige mappe med <code>cd -</code>.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="unix-terminal"><span class="unix-prompt">elev@laptop:~/Desktop$</span> pwd
+<span class="unix-output">/home/elev/Desktop</span>
+<span class="unix-prompt">elev@laptop:~/Desktop$</span> cd ~
+<span class="unix-prompt">elev@laptop:~$</span> pwd
+<span class="unix-output">/home/elev</span>
+<span class="unix-prompt">elev@laptop:~$</span> cd Doc<span class="unix-comment">[Tab]</span>
+<span class="unix-prompt">elev@laptop:~/Documents$</span> cd ..
+<span class="unix-prompt">elev@laptop:~$</span> cd /etc
+<span class="unix-prompt">elev@laptop:/etc$</span> pushd ~
+<span class="unix-output">~ /etc</span>
+<span class="unix-prompt">elev@laptop:~$</span> popd
+<span class="unix-output">/etc</span>
+<span class="unix-prompt">elev@laptop:/etc$</span> cd -
+<span class="unix-output">/home/elev</span></div>
+                </div>
+            </div>
+
+            <div class="extension-tasks">
+                <h3>Videre oppgaver</h3>
+                <ol>
+                    <li>Bruk <code>cd</code> uten argumenter — hva skjer?</li>
+                    <li>Skriv <code>echo $HOME</code> og <code>echo $OLDPWD</code>. Hva inneholder de?</li>
+                    <li>Lag en stier-snarvei: <code>cd ~/Documents/skole/2026</code>. Bruk Tab på hvert nivå.</li>
+                </ol>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Jeg vet alltid hvordan jeg kan se hvor jeg er.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Jeg har brukt <code>cd ..</code> for å gå opp et nivå.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Jeg har gått hjem med <code>cd ~</code>.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Jeg har brukt Tab-fullføring på en mappe.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Jeg har brukt <code>pushd</code> og <code>popd</code>.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">
+                    🎉 <strong>Gratulerer!</strong> Du har fullført leksjonen!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+
+    <script>window.LESSON_ID = 'modul1_les1_hvor';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>

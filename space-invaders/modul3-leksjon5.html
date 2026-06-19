@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul 3: Lyd og partikler</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <a href="index.html" class="home-button"><span>🏠</span><span class="home-button-text">Startside</span></a>
+
+    <div class="container">
+        <div class="course-container">
+            <h1>Modul 3 · Leksjon 5: Lyd og partikler</h1>
+
+            <div class="learning-goals">
+                <h2>Læringsmål</h2>
+                <ul>
+                    <li>Spille av korte lydfiler med <code>new Audio</code></li>
+                    <li>Lage en enkel partikkel-effekt ved fiende-eksplosjoner</li>
+                    <li>Polere helhetsopplevelsen</li>
+                </ul>
+            </div>
+
+            <h2>Fagstoff</h2>
+
+            <h3>Hvor finner jeg lydfiler?</h3>
+            <p>Last ned korte WAV/MP3-filer til en <code>lyder/</code>-undermappe i frontend-prosjektet. Anbefalt:</p>
+            <ul>
+                <li><a href="https://opengameart.org/" target="_blank">OpenGameArt.org</a> — gratis, mange retro-lyder.</li>
+                <li><a href="https://freesound.org/" target="_blank">Freesound.org</a> — krever konto, men har alt.</li>
+                <li>Eller lag selv på <a href="https://sfxr.me/" target="_blank">sfxr.me</a> — perfekt for arkadelyder.</li>
+            </ul>
+            <p>(Husker du <code>runni-html</code> hadde noe om Audio API? Det er samme idé.)</p>
+
+            <h3>Last lydene én gang</h3>
+            <div class="code-example">const lydSkudd     = new Audio("lyder/skudd.wav");
+const lydEksplosjon = new Audio("lyder/eksplosjon.wav");
+const lydGameOver   = new Audio("lyder/gameover.wav");
+
+// litt lavere volum så det ikke er forstyrrende
+lydSkudd.volume = 0.3;
+lydEksplosjon.volume = 0.5;</div>
+
+            <h3>Hvordan spille av</h3>
+            <p>Et lite triks: hvis du <code>play()</code> en lyd som allerede spilles, skjer ingenting. For raske skudd må vi resette tiden:</p>
+            <div class="code-example">function spillLyd(lyd) {
+    lyd.currentTime = 0;
+    lyd.play();
+}</div>
+
+            <h3>Hvor i koden?</h3>
+            <ul>
+                <li>Når du fyrer av en kule: <code>spillLyd(lydSkudd)</code></li>
+                <li>Når en fiende dør: <code>spillLyd(lydEksplosjon)</code></li>
+                <li>Når spillet er over: <code>spillLyd(lydGameOver)</code></li>
+            </ul>
+
+            <h3>Partikler</h3>
+            <p>En partikkel er bare en liten boks med fart i en retning. Vi lager en haug ved hvert treff og lar dem fly utover.</p>
+            <div class="code-example">const partikler = [];
+
+function lagPartikler(x, y, farge) {
+    for (let i = 0; i &lt; 10; i++) {
+        partikler.push({
+            x: x,
+            y: y,
+            dx: (Math.random() - 0.5) * 6,    // -3 til +3
+            dy: (Math.random() - 0.5) * 6,
+            levetid: 30,                      // antall rammer
+            farge: farge
+        });
+    }
+}
+
+function oppdaterPartikler() {
+    for (let i = partikler.length - 1; i &gt;= 0; i--) {
+        const p = partikler[i];
+        p.x += p.dx;
+        p.y += p.dy;
+        p.levetid -= 1;
+        if (p.levetid &lt;= 0) partikler.splice(i, 1);
+    }
+}
+
+function tegnPartikler() {
+    for (const p of partikler) {
+        ctx.fillStyle = p.farge;
+        ctx.fillRect(p.x, p.y, 3, 3);
+    }
+}</div>
+
+            <h3>Trigge partikler ved fiende-treff</h3>
+            <p>I <code>sjekkKollisjoner</code>:</p>
+            <div class="code-example">if (kolliderer(k, f)) {
+    f.levende = false;
+    kuler.splice(i, 1);
+    poeng += POENG_PER_RAD[f.rad];
+    lagPartikler(f.x + f.bredde / 2, f.y + f.høyde / 2, RAD_FARGER[f.rad]);
+    spillLyd(lydEksplosjon);
+    break;
+}</div>
+
+            <p>Og legg til <code>oppdaterPartikler</code> + <code>tegnPartikler</code> i <code>spillSteg</code>.</p>
+
+            <div class="tip notification-box">
+                Hvis du ikke har lydfiler ennå, er det helt OK å hoppe over <code>spillLyd</code>-kallene midlertidig. Partikkel-effekten alene gir et stort visuelt løft.
+            </div>
+
+            <h3>Hva med stjernehimmel-bakgrunn?</h3>
+            <p>Du kan lage en enkel rolig bakgrunn ved å tegne små hvite prikker tilfeldig — vi tar det i Modul 6. Foreløpig er det greit med svart.</p>
+
+            <div class="checkpoint notification-box">
+                Modul 3 er ferdig! Du har et komplett single-player Space Invaders med start-skjerm, pause, bølger, lyd og partikler. Hvis spillet ditt fungerer, er du klar for serverdelen i Modul 4.
+            </div>
+
+            <div class="project-box">
+                <h2>Oppgave</h2>
+                <ol>
+                    <li>Last ned eller lag tre lydfiler: skudd, eksplosjon, game over.</li>
+                    <li>Last dem inn i koden og koble dem til riktige hendelser.</li>
+                    <li>Implementer partikkel-systemet.</li>
+                    <li>Test at det føles bra å skyte og treffe.</li>
+                </ol>
+
+                <h3>Fasit</h3>
+                <button onclick="showPasswordModal()" class="solution-btn">🔒 Klikk her for å se fasiten</button>
+                <div id="solutionContent" style="display:none; margin-top:10px;">
+                    <div class="code-example">// game.js — nye deler
+const lydSkudd      = new Audio("lyder/skudd.wav");
+const lydEksplosjon = new Audio("lyder/eksplosjon.wav");
+const lydGameOver   = new Audio("lyder/gameover.wav");
+lydSkudd.volume = 0.3;
+lydEksplosjon.volume = 0.5;
+
+function spillLyd(lyd) {
+    lyd.currentTime = 0;
+    lyd.play().catch(() =&gt; {});  // ignorer "browser ikke tillatt"-feil
+}
+
+const partikler = [];
+
+function lagPartikler(x, y, farge) {
+    for (let i = 0; i &lt; 12; i++) {
+        partikler.push({
+            x, y,
+            dx: (Math.random() - 0.5) * 6,
+            dy: (Math.random() - 0.5) * 6,
+            levetid: 30,
+            farge
+        });
+    }
+}
+
+function oppdaterPartikler() {
+    for (let i = partikler.length - 1; i &gt;= 0; i--) {
+        const p = partikler[i];
+        p.x += p.dx; p.y += p.dy; p.levetid -= 1;
+        if (p.levetid &lt;= 0) partikler.splice(i, 1);
+    }
+}
+
+function tegnPartikler() {
+    for (const p of partikler) {
+        ctx.fillStyle = p.farge;
+        ctx.fillRect(p.x, p.y, 3, 3);
+    }
+}
+
+// I sjekkKollisjoner: legg til lagPartikler og spillLyd
+// I oppdaterSpiller når kule lages: spillLyd(lydSkudd)
+// Når tilstand =&gt; "over": spillLyd(lydGameOver)
+// I spillSteg: oppdaterPartikler() og tegnPartikler()</div>
+                    <p>Hele <code>game.js</code> er nå ca. 300 linjer. Du kan se en samlet versjon i klassen din eller ved å sammensette alt fra leksjonene.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>Sjekkliste</h3>
+                <ul>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check1"> Det spilles en lyd når jeg skyter.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check2"> Det spilles en lyd når en fiende dør.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check3"> Partikler spruter ut når en fiende dør.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check4"> Spillet føles polert.</li>
+                    <li><input type="checkbox" onchange="saveChecklistProgress()" id="check5"> Hele single-player-spillet fungerer fra start til game over.</li>
+                </ul>
+                <div class="completion-message" id="completionMessage">🎉 <strong>Gratulerer!</strong> Spillet er ferdig — nå skal vi koble på serveren!</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 Skriv inn passord for å se fasiten</h3>
+            <p style="color: #7f8c8d; margin-bottom: 20px;">Spør læreren om passordet når du har prøvd oppgaven selv først!</p>
+            <input type="password" id="passwordInput" placeholder="Skriv inn passord..." onkeypress="if(event.key==='Enter') checkPassword()">
+            <div>
+                <button onclick="checkPassword()" class="btn-submit">Åpne fasit</button>
+                <button onclick="closePasswordModal()" class="btn-cancel">Avbryt</button>
+            </div>
+            <div id="wrongPassword" class="error-message">❌ Feil passord! Prøv igjen eller spør læreren.</div>
+        </div>
+    </div>
+
+    <footer>Copyright © Benjamin Ensrud, 2026</footer>
+    <script>window.LESSON_ID = 'modul3_les5_polish';</script>
+    <script src="lesson.js"></script>
+</body>
+</html>
